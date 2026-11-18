@@ -86,13 +86,14 @@ public final class UnboundFieldPipelineCompat {
         if (!SKIP_PATHS.contains(id.getPath())) {
             return false;
         }
+        // 诊断：先无条件打日志，确认这条路径真的会被走到。
+        // 等修好之后改回 debug 级别。
+        SpaceJoyMod.LOGGER.info("[unbound-field] 命中 {}, shaders()={}", id.getPath(), isShaderPackActive());
         // 没开光影时这两条本来就走原版路径，别干预 Unbound 自己的处理。
         if (!isShaderPackActive()) {
             return false;
         }
-        if (SpaceJoyMod.LOGGER.isDebugEnabled()) {
-            SpaceJoyMod.LOGGER.debug("[unbound-field] 跳过 {} 的光影映射（力场管线改走原版渲染）", id.getPath());
-        }
+        SpaceJoyMod.LOGGER.info("[unbound-field] 跳过 {} 的光影映射", id.getPath());
         return true;
     }
 
