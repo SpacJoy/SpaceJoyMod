@@ -99,6 +99,13 @@ public final class SpaceJoyConfig {
      * <p>默认开：不修就是「开光影后飞船力场/射线/BOSS 光束炸成彩虹条纹」，属于看得见的画面故障。
      */
     public static final boolean DEFAULT_UNBOUND_FIELD_FIX = true;
+    /**
+     * 开光影时关掉 Unbound 特效的 OIT，默认开。
+     *
+     * <p>OIT（顺序无关透明）是 MC 26.3 新增的独立渲染通道，Iris 完全没有适配它 ——
+     * 光影接管帧缓冲后 OIT 的 accumul 目标对不上，特效就炸成彩色放射条纹。
+     */
+    public static final boolean DEFAULT_UNBOUND_OIT_FIX = true;
     /** 聊天记录上限的默认值：与原 More Chat History 的 16384 一致。 */
     public static final int DEFAULT_CHAT_HISTORY_LENGTH = 16384;
     /** 下限就是原版自己的 100，再小等于把记录砍到比原版还短，没有意义。 */
@@ -174,6 +181,7 @@ public final class SpaceJoyConfig {
     private static boolean projecteEmcCompat = DEFAULT_PROJECTE_EMC_COMPAT;
     private static boolean createEntryNullGuard = DEFAULT_CREATE_ENTRY_NULL_GUARD;
     private static boolean unboundFieldFix = DEFAULT_UNBOUND_FIELD_FIX;
+    private static boolean unboundOitFix = DEFAULT_UNBOUND_OIT_FIX;
 
     private SpaceJoyConfig() {
     }
@@ -224,6 +232,7 @@ public final class SpaceJoyConfig {
             projecteEmcCompat = readBool(root, "projecteEmcCompat", projecteEmcCompat);
             createEntryNullGuard = readBool(root, "createEntryNullGuard", createEntryNullGuard);
             unboundFieldFix = readBool(root, "unboundFieldFix", unboundFieldFix);
+            unboundOitFix = readBool(root, "unboundOitFix", unboundOitFix);
         } catch (Exception e) {
             // 配置文件坏了就退回默认值，不要让模组起不来。
             SpaceJoyMod.LOGGER.warn("spacejoy-mod config unreadable, using defaults", e);
@@ -266,6 +275,7 @@ public final class SpaceJoyConfig {
         root.addProperty("projecteEmcCompat", projecteEmcCompat);
         root.addProperty("createEntryNullGuard", createEntryNullGuard);
         root.addProperty("unboundFieldFix", unboundFieldFix);
+        root.addProperty("unboundOitFix", unboundOitFix);
         try {
             Files.createDirectories(path().getParent());
             Files.writeString(path(), GSON.toJson(root));
@@ -728,6 +738,21 @@ public final class SpaceJoyConfig {
     public static void setUnboundFieldFix(boolean value) {
         ensureLoaded();
         unboundFieldFix = value;
+    }
+
+    /**
+     * 开光影时关掉 Unbound 特效的 OIT 渲染。
+     *
+     * <p>不串 {@code enabled}：和另外几条画面级修复一致。
+     */
+    public static boolean isUnboundOitFix() {
+        ensureLoaded();
+        return unboundOitFix;
+    }
+
+    public static void setUnboundOitFix(boolean value) {
+        ensureLoaded();
+        unboundOitFix = value;
     }
 
     public static boolean isHideProjectEArmor() {

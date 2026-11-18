@@ -94,19 +94,19 @@ public final class UnboundFieldPipelineCompat {
      * @param location 管线 id（{@code RenderCompat.built} 收到的第一个参数）
      */
     public static boolean shouldSkip(Object location) {
-        if (!SpaceJoyConfig.isUnboundFieldFix()) {
-            return false;
-        }
         if (!(location instanceof net.minecraft.resources.Identifier id)) {
             return false;
         }
         if (!"unbound".equals(id.getNamespace())) {
             return false;
         }
+        if (!SpaceJoyConfig.isUnboundFieldFix()) {
+            return false;
+        }
         if (!SKIP_PATHS.contains(id.getPath())) {
             return false;
         }
-        SpaceJoyMod.LOGGER.info("[unbound-field] 跳过 {} 的光影映射（改走原版渲染）", id.getPath());
+        SpaceJoyMod.LOGGER.debug("[unbound-field] 跳过 {} 的光影映射", id.getPath());
         return true;
     }
 }

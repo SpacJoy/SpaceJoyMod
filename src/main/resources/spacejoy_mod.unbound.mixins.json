@@ -4,8 +4,9 @@
   "package": "net.spacejoy.mod.mixin.unbound",
   "compatibilityLevel": "JAVA_25",
   "plugin": "net.spacejoy.mod.mixin.SpaceJoyMixinPlugin",
-  "client": [
-    "UnboundFieldPipelineMixin"
+  "mixins": [
+    "UnboundFieldPipelineMixin",
+    "UnboundOitMixin"
   ],
   "injectors": {
     "defaultRequire": 1

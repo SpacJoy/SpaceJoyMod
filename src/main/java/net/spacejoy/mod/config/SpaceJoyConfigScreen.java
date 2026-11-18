@@ -288,6 +288,15 @@ public final class SpaceJoyConfigScreen {
                 .setTooltip(tooltip(K + "unboundFieldFix.tip", unbound, "Unbound"))
                 .build(), unbound));
 
+        // Unbound 特效的 OIT 在光影下没有被适配：关掉它改走普通透明。
+        category.addEntry(gate(eb.startBooleanToggle(
+                        Component.translatable(K + "unboundOitFix"),
+                        SpaceJoyConfig.isUnboundOitFix())
+                .setDefaultValue(SpaceJoyConfig.DEFAULT_UNBOUND_OIT_FIX)
+                .setSaveConsumer(SpaceJoyConfig::setUnboundOitFix)
+                .setTooltip(tooltip(K + "unboundOitFix.tip", unbound, "Unbound"))
+                .build(), unbound));
+
         // Create 同步数据 NPE 防护：掉落物品时对未注册的实体调 get 会崩。
         boolean create = CompatFlags.CREATE_LOADED;
         category.addEntry(gate(eb.startBooleanToggle(

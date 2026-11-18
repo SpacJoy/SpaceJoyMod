@@ -120,6 +120,8 @@
   "spacejoy_mod.config.unboundCreateRecipeFix.tip": "Unbound 的 74 个 Create 兼容配方把 ingredient 写成复数，会让整张配方表加载失败、进不去存档。这里在解析失败后改回单数重试，原本正常的配方一律不碰。",
   "spacejoy_mod.config.unboundFieldFix": "修复开光影时飞船特效花屏",
   "spacejoy_mod.config.unboundFieldFix.tip": "飞船力场、射线、BOSS 光束的顶点格式和光影的实体着色器对不上，会被渲染成彩虹条纹。这里让它们走原版渲染。",
+  "spacejoy_mod.config.unboundOitFix": "修复光影下飞船特效的彩色条纹",
+  "spacejoy_mod.config.unboundOitFix.tip": "Unbound 的特效用 OIT 透明通道渲染，光影包没适配这套通道，会读到错误数据变成彩色放射条纹。开光影时改走普通透明。",
   "spacejoy_mod.config.createEntryNullGuard": "修复 Create 掉落物崩溃",
   "spacejoy_mod.config.createEntryNullGuard.tip": "任何实体掉落物品时 Create 都会去读它没注册过的同步数据，读到空指针就崩。这里让它在没注册时返回默认值。",
   "spacejoy_mod.config.projecteEmcCompat": "补全 Unbound / Create 的 EMC",

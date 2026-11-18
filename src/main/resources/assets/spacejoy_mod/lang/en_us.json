@@ -120,6 +120,8 @@
   "spacejoy_mod.config.unboundCreateRecipeFix.tip": "Unbound ships 74 Create compat recipes with plural 'ingredients', which fails the whole recipe registry and blocks world loading. Retried with the singular field after a parse failure; recipes that already parse are never touched.",
   "spacejoy_mod.config.unboundFieldFix": "Fix Unbound's ship-effect glitch under shaders",
   "spacejoy_mod.config.unboundFieldFix.tip": "Ship force fields, rays and boss beams use a vertex format the shader pack's entity shader cannot read, so they blow out into rainbow streaks. This sends them through the vanilla pipeline.",
+  "spacejoy_mod.config.unboundOitFix": "Fix the coloured streaks on Unbound effects under shaders",
+  "spacejoy_mod.config.unboundOitFix.tip": "Unbound's effects render through the OIT transparency channel, which shader packs do not adapt; they read garbage and blow out into rainbow streaks. This routes them through plain translucency instead.",
   "spacejoy_mod.config.createEntryNullGuard": "Fix Create's item-drop crash",
   "spacejoy_mod.config.createEntryNullGuard.tip": "Whenever any entity drops an item, Create reads synched data that entity never registered and dereferences null. This returns the entry's default instead.",
   "spacejoy_mod.config.projecteEmcCompat": "Fill in EMC for Unbound / Create",

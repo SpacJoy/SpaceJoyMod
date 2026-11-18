@@ -4,36 +4,52 @@
 
 ***
 
-# V0.23.5 (2026-11-18)
+# V0.23.6 (2026-11-18)
 
-**重做 Unbound 光影修复：这次拦全 7 条管线（上版只拦了 2 条）**\
-Full Changelog (相对于 0.23.4): [https://github.com/SpacJoy/SpaceJoyMod/compare/v0.23.4...v0.23.5](https://github.com/SpacJoy/SpaceJoyMod/compare/v0.23.4...v0.23.5)
+**换方向修光影花屏：问题在 OIT 透明通道，不在 Iris 映射**\
+Full Changelog (相对于 0.23.5): [https://github.com/SpacJoy/SpaceJoyMod/compare/v0.23.5...v0.23.6](https://github.com/SpacJoy/SpaceJoyMod/compare/v0.23.5...v0.23.6)
 
-## 🐛 找到上版失败的真正原因
+## 🔍 之前为什么一直修不好
 
-- **0.23.3 只拦了 `field_glow` / `field_tint` 两条**，但 Unbound 映射到 `EMISSIVE_ENTITIES` 的管线**共 7 条**：
-  `boss_beam_glow` / `boss_beam_body` / `boss_beam_shade`、`ray_glow` / `ray_body`、`field_glow` / `field_tint`
-  （反汇编 `RenderCompat` 静态块逐条核对）
-- 漏掉的那批正是画面里最刺眼的：**`ray_*` 是飞船射线、`boss_beam_*` 是光束** —— 用户看到"拿在手上冒粉紫线条"就是它们
-- 日志佐证：0.23.3 那次 `field_*` 的 `fine` 匹配确实消失了（拦截生效），但 `ray_glow` / `ray_body` /
-  `boss_beam_*` 还在照常报 `Found fine program match`
+前四版都在改 **Iris 的 shader 映射**（`built` / `assign` / `PROGRAMS`），但诊断日志证明：
+41 条 unbound 管线都正常走完了 `built`，`field_glow`/`field_tint` 也被成功拦下，
+**7 条 `fine` 匹配全部消失** —— 可画面照样花。
 
-## 🔍 关于 `fine` 档的正确理解（之前判断反了）
+因为 **Iris 映射根本不是这条路径**。真正的原因是 MC 26.3 的 `RenderSetup` 里有两套独立管线：
 
-`ShaderKey.findBestMatch` 的档位从高到低：
-`perfect`（program + format + alphaTest）> `okay`（program + format）>
-**`fine`（只有 program，顶点格式对不上）** > `*decent*`（仅 program）
+```java
+final RenderPipeline pipeline;        // 普通管线，Iris 会劫持
+final OitPipelineSet oitPipelineSet;  // OIT 管线集，Iris 完全不碰
+```
 
-所以 `fine` **不是"很好"，而是"格式不匹配、只能硬套"**。同一次日志里 `space_sky` 报 `okay`（格式对）画面正常，
-只有那 7 条报 `fine` —— 这就是花屏与正常的分界线。
+**全包搜索确认 Iris 没有任何 OIT 适配**（`OitPipelineSet`/`OitStage` 只在 sodium 区块渲染和
+粒子引擎的 mixin 里各出现一次，与此无关）。而 Unbound 的特效全都挂了 OIT：
+`field_glow`→`OIT_ENERGY_SWIRL`、`field_tint`→`OIT_EYES`，`ray_*`/`boss_beam_*` 同理。
+
+OIT 的 accumulate 阶段会往多个渲染目标写数据，光影包接管帧缓冲后不知道这些附加目标存在，
+读到的是未初始化内容 —— 就是屏幕上那些彩色放射条纹。
+
+## ✅ 这个假设能解释所有现象
+
+- **特定角度才出现**：OIT 依赖 depth bounds 阶段，视角变了深度关系就变
+- **拿在手上稳定出现**：手持渲染走独立 pass，OIT 状态固定
+- **外太空/其他星球正常**：那些维度没有光影生效，OIT 按原版跑
+- **换任何光影包都一样**：与具体包无关，是通用冲突
 
 ## ✨ 修法
 
-- 在 `RenderCompat.built(Identifier, Object)` 的 HEAD 拦，命中 7 条之一的就 `ci.cancel()`
-- 为什么不用 `assign`：它的第三个参数是 `RenderCompat$Program`，本工程编译期拿不到该类型，
-  只能写 `Object`，而 Mixin 要求参数类型精确匹配（0.23.1 就是这么失败的）
-- 为什么去掉"是否开光影"的判断：`RenderCompat.shaders()` 的语义是"装了光影模组没"而非
-  "此刻有包在用"，误判会直接让修复失效（0.23.2）。删掉无害 —— 没开光影时 `built` 内部本来就会跳过
+在 `RenderKind.Builder#build()` 的 HEAD 把 `oit` 字段改成 `Oit.NONE`。
+`NONE` 在 `build()` 里走 `default` 分支（不调 `setOitPipelines`），产出的 `RenderType`
+天然是「无 OIT」的普通透明类型。
+
+选这个注入点的理由：它是所有自定义 `RenderType` 的唯一出口（力场/射线/光束/天空全走它），
+一处覆盖全部；签名 `()Lnet/minecraft/client/renderer/rendertype/RenderType;`
+不含任何 Unbound 类型，不会有之前 `RenderCompat$Program` 那种描述符对不上的问题。
+
+## 🛠️ 顺带
+
+- `UnboundFieldPipelineCompat` 的诊断日志收回 `debug` 级别（之前为了排查提到了 `info`，会刷屏）
+- OIT 修复的日志保留 `info`，方便下次确认它有没有生效
 
 <!-- @format -->
 
