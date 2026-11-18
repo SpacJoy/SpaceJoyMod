@@ -86,14 +86,17 @@ public final class UnboundFieldPipelineCompat {
         if (!SKIP_PATHS.contains(id.getPath())) {
             return false;
         }
-        // 诊断：先无条件打日志，确认这条路径真的会被走到。
-        // 等修好之后改回 debug 级别。
-        SpaceJoyMod.LOGGER.info("[unbound-field] 命中 {}, shaders()={}", id.getPath(), isShaderPackActive());
-        // 没开光影时这两条本来就走原版路径，别干预 Unbound 自己的处理。
-        if (!isShaderPackActive()) {
-            return false;
-        }
-        SpaceJoyMod.LOGGER.info("[unbound-field] 跳过 {} 的光影映射", id.getPath());
+        // 不再依赖 isShaderPackActive() 判断是否在开光影。
+        //
+        // 原因：RenderCompat.shaders() 问的是「装了光影模组没」，不一定等于
+        // 「此刻有包在用」；而 Iris 的 WorldRenderingPipeline 是进世界后才建的，
+        // 这条路径可能在更早的阶段就跑到。之前加了那个前置条件，很可能就是
+        // 「注入成功但画面照旧」的原因 —— 条件判了 false，直接放行。
+        //
+        // 去掉它也无害：没开光影时这两条管线本来就不会被交给 Iris
+        // （built 里还有 Services.RENDER.shaders() 一道判断），我们提前返回
+        // 只是少走一次查表，行为完全一致。
+        SpaceJoyMod.LOGGER.info("[unbound-field] 跳过 {} 的光影映射（力场管线改走原版渲染）", id.getPath());
         return true;
     }
 
