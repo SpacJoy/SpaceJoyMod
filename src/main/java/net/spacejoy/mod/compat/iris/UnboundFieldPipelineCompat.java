@@ -70,10 +70,10 @@ public final class UnboundFieldPipelineCompat {
     /**
      * 判断这条管线是不是我们该跳过的力场管线，并且当前确实在开光影。
      *
-     * <p>由 {@code UnboundFieldPipelineMixin} 在 {@code assign} 的 HEAD 调用；
-     * 返回 {@code true} 就取消原方法（等价于「不做映射」）。
+     * <p>由 {@code UnboundFieldPipelineMixin} 在 {@code RenderCompat.built} 的 HEAD 调用；
+     * 返回 {@code true} 就取消整个方法（等价于「不登记、不映射」）。
      */
-    public static boolean shouldSkipAssign(Object pipelineId) {
+    public static boolean shouldSkip(Object pipelineId) {
         if (!SpaceJoyConfig.isUnboundFieldFix()) {
             return false;
         }
