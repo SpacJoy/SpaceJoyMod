@@ -93,6 +93,12 @@ public final class SpaceJoyConfig {
      * <p>默认开：不修就是「创造模式翻物品栏时随机崩」，属于崩溃级故障。
      */
     public static final boolean DEFAULT_CREATE_ENTRY_NULL_GUARD = true;
+    /**
+     * Unbound 发光特效管线在光影下的修复，默认开。
+     *
+     * <p>默认开：不修就是「开光影后飞船力场/射线/BOSS 光束炸成彩虹条纹」，属于看得见的画面故障。
+     */
+    public static final boolean DEFAULT_UNBOUND_FIELD_FIX = true;
     /** 聊天记录上限的默认值：与原 More Chat History 的 16384 一致。 */
     public static final int DEFAULT_CHAT_HISTORY_LENGTH = 16384;
     /** 下限就是原版自己的 100，再小等于把记录砍到比原版还短，没有意义。 */
@@ -167,6 +173,7 @@ public final class SpaceJoyConfig {
     private static boolean unboundCreateRecipeFix = DEFAULT_UNBOUND_CREATE_RECIPE_FIX;
     private static boolean projecteEmcCompat = DEFAULT_PROJECTE_EMC_COMPAT;
     private static boolean createEntryNullGuard = DEFAULT_CREATE_ENTRY_NULL_GUARD;
+    private static boolean unboundFieldFix = DEFAULT_UNBOUND_FIELD_FIX;
 
     private SpaceJoyConfig() {
     }
@@ -216,6 +223,7 @@ public final class SpaceJoyConfig {
             unboundCreateRecipeFix = readBool(root, "unboundCreateRecipeFix", unboundCreateRecipeFix);
             projecteEmcCompat = readBool(root, "projecteEmcCompat", projecteEmcCompat);
             createEntryNullGuard = readBool(root, "createEntryNullGuard", createEntryNullGuard);
+            unboundFieldFix = readBool(root, "unboundFieldFix", unboundFieldFix);
         } catch (Exception e) {
             // 配置文件坏了就退回默认值，不要让模组起不来。
             SpaceJoyMod.LOGGER.warn("spacejoy-mod config unreadable, using defaults", e);
@@ -257,6 +265,7 @@ public final class SpaceJoyConfig {
         root.addProperty("unboundCreateRecipeFix", unboundCreateRecipeFix);
         root.addProperty("projecteEmcCompat", projecteEmcCompat);
         root.addProperty("createEntryNullGuard", createEntryNullGuard);
+        root.addProperty("unboundFieldFix", unboundFieldFix);
         try {
             Files.createDirectories(path().getParent());
             Files.writeString(path(), GSON.toJson(root));
@@ -703,6 +712,22 @@ public final class SpaceJoyConfig {
     public static void setCreateEntryNullGuard(boolean value) {
         ensureLoaded();
         createEntryNullGuard = value;
+    }
+
+    /**
+     * Unbound 发光特效管线在光影下的修复。
+     *
+     * <p>和另外几条崩溃/画面级修复一样不串 {@code enabled}：玩家关总开关图清静，
+     * 不该换来一屏彩虹。
+     */
+    public static boolean isUnboundFieldFix() {
+        ensureLoaded();
+        return unboundFieldFix;
+    }
+
+    public static void setUnboundFieldFix(boolean value) {
+        ensureLoaded();
+        unboundFieldFix = value;
     }
 
     public static boolean isHideProjectEArmor() {

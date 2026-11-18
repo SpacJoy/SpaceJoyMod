@@ -60,6 +60,8 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
      * 注入目标类只存在于 Create，没装时必须跳过。
      */
     private static final String CREATE_GUARD_PACKAGE = "net.spacejoy.mod.mixin.create.";
+    /** Unbound 发光管线修复：注入目标 {@code me.moltea.unbound.client.RenderCompat} 只存在于 Unbound。 */
+    private static final String UNBOUND_MIXIN_PACKAGE = "net.spacejoy.mod.mixin.unbound.";
 
 
     @Override
@@ -94,6 +96,9 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
         }
         if (mixinClassName.startsWith(CREATE_GUARD_PACKAGE)) {
             return FabricLoader.getInstance().isModLoaded("create");
+        }
+        if (mixinClassName.startsWith(UNBOUND_MIXIN_PACKAGE)) {
+            return FabricLoader.getInstance().isModLoaded("unbound");
         }
         if (UNBOUND_CREATE_RECIPE_FIX_MIXIN.equals(mixinClassName)) {
             // 注入目标 RegistryLoadTask 是原版类，永远存在；真正决定有没有意义的是数据来源，
