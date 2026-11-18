@@ -38,9 +38,11 @@
       "environment": "client"
     }
   ],
-  "projecte:recipe_type_mappers": [
-    "net.spacejoy.mod.compat.emc.SpaceJoyRecipeTypeMapper"
-  ],
+  "custom": {
+    "projecte:recipe_type_mappers": [
+      "net.spacejoy.mod.compat.emc.SpaceJoyRecipeTypeMapper"
+    ]
+  },
   "depends": {
     "fabricloader": ">=0.19.5",
     "minecraft": "~26.3",
