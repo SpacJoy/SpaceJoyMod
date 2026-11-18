@@ -118,8 +118,6 @@
   "spacejoy_mod.config.taczConcurrencyFix.tip": "Swap TaCZ's mob data map for a thread-safe one, so c2me cannot crash it.",
   "spacejoy_mod.config.unboundCreateRecipeFix": "Fix Unbound's Create compat recipes",
   "spacejoy_mod.config.unboundCreateRecipeFix.tip": "Unbound ships 74 Create compat recipes with plural 'ingredients', which fails the whole recipe registry and blocks world loading. Retried with the singular field after a parse failure; recipes that already parse are never touched.",
-  "spacejoy_mod.config.unboundFieldFix": "Fix Unbound's force-field glitch under shaders",
-  "spacejoy_mod.config.unboundFieldFix.tip": "Unbound's force-field beams already blend additively; the shader pack's entity shader stacks another layer on top and blows out into rainbow streaks. This sends them through the vanilla pipeline instead.",
   "spacejoy_mod.config.createEntryNullGuard": "Fix Create's item-drop crash",
   "spacejoy_mod.config.createEntryNullGuard.tip": "Whenever any entity drops an item, Create reads synched data that entity never registered and dereferences null. This returns the entry's default instead.",
   "spacejoy_mod.config.projecteEmcCompat": "Fill in EMC for Unbound / Create",

@@ -279,15 +279,6 @@ public final class SpaceJoyConfigScreen {
                 .setTooltip(tooltip(K + "unboundCreateRecipeFix.tip", unbound, "Unbound"))
                 .build(), unbound));
 
-        // Unbound 力场在光影下花屏：把力场管线退回原版渲染。
-        category.addEntry(gate(eb.startBooleanToggle(
-                        Component.translatable(K + "unboundFieldFix"),
-                        SpaceJoyConfig.isUnboundFieldFix())
-                .setDefaultValue(SpaceJoyConfig.DEFAULT_UNBOUND_FIELD_FIX)
-                .setSaveConsumer(SpaceJoyConfig::setUnboundFieldFix)
-                .setTooltip(tooltip(K + "unboundFieldFix.tip", unbound, "Unbound"))
-                .build(), unbound));
-
         // Create 同步数据 NPE 防护：掉落物品时对未注册的实体调 get 会崩。
         boolean create = CompatFlags.CREATE_LOADED;
         category.addEntry(gate(eb.startBooleanToggle(
