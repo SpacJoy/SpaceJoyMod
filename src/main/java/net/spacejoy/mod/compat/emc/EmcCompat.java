@@ -36,10 +36,10 @@ import net.spacejoy.mod.config.SpaceJoyConfig;
  * 本模组 jar 的 {@code data/} 目录本身就是 Fabric 认可的内置数据包，会自动参与加载，
  * 不需要额外注册 ResourcePack。
  *
- * <h2>TaCZ 的特殊情况</h2>
+ * <h2>TaCZ 为什么不给 EMC</h2>
  * TaCZ 的子弹是<b>一个物品</b>（{@code tacz:ammo}）+ 数据组件区分型号，枪同理
  * （{@code tacz:modern_kinetic_gun}）。ProjectEF 按物品给值，同一物品不可能有多个 EMC ——
- * 所以只能给这些统一物品各一个值。这是 TaCZ 的数据结构决定的，不是实现偷懒。
+ * 给一个「代表值」既不准也没有意义（任何一颗子弹都能换成那个价）。用户明确要求不给，已移除。
  */
 public final class EmcCompat {
 

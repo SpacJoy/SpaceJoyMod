@@ -1,6 +1,6 @@
 {
   "replace": false,
-  "comment": "SpaceJoyMod: seed EMC for Create Fly / TaCZ base items that ProjectEF cannot derive. Create's encased blocks, toolboxes, creative items, contraptions, packages and incomplete intermediates are deliberately excluded — they are either craftable (so the recipe graph covers them), creative-only, or loot boxes that would become EMC farms.",
+  "comment": "SpaceJoyMod: seed EMC for Create Fly base items that ProjectEF cannot derive. Create's encased blocks, toolboxes, creative items, contraptions, packages and incomplete intermediates are deliberately excluded — they are either craftable (so the recipe graph covers them), creative-only, or loot boxes that would become EMC farms. TaCZ is intentionally not seeded: its guns and ammo are single items differentiated by data components, so a per-item EMC value would be misleading.",
   "values": {
     "before": [
       {
@@ -92,26 +92,6 @@
         "type": "projecte:item",
         "id": "create:zinc_ore",
         "emc_value": 576
-      },
-      {
-        "type": "projecte:item",
-        "id": "tacz:ammo",
-        "emc_value": 32
-      },
-      {
-        "type": "projecte:item",
-        "id": "tacz:attachment",
-        "emc_value": 4096
-      },
-      {
-        "type": "projecte:item",
-        "id": "tacz:modern_kinetic_gun",
-        "emc_value": 8192
-      },
-      {
-        "type": "projecte:item",
-        "id": "tacz:workbench_b",
-        "emc_value": 4096
       }
     ]
   }

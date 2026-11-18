@@ -55,6 +55,11 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
      */
     private static final String UNBOUND_CREATE_RECIPE_FIX_MIXIN =
             "net.spacejoy.mod.mixin.UnboundCreateRecipeFixMixin";
+    /**
+     * Create 同步数据 NPE 防护：{@code AllSynchedDatas$Entry#get} 对没注册过该数据的实体返默认值。
+     * 注入目标类只存在于 Create，没装时必须跳过。
+     */
+    private static final String CREATE_GUARD_PACKAGE = "net.spacejoy.mod.mixin.create.";
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -85,6 +90,9 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
         }
         if (mixinClassName.startsWith(BUFFMOBS_MIXIN_PACKAGE)) {
             return FabricLoader.getInstance().isModLoaded("buffmobs");
+        }
+        if (mixinClassName.startsWith(CREATE_GUARD_PACKAGE)) {
+            return FabricLoader.getInstance().isModLoaded("create");
         }
         if (UNBOUND_CREATE_RECIPE_FIX_MIXIN.equals(mixinClassName)) {
             // 注入目标 RegistryLoadTask 是原版类，永远存在；真正决定有没有意义的是数据来源，

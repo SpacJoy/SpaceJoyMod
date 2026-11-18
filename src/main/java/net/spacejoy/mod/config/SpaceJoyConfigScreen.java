@@ -279,6 +279,16 @@ public final class SpaceJoyConfigScreen {
                 .setTooltip(tooltip(K + "unboundCreateRecipeFix.tip", unbound, "Unbound"))
                 .build(), unbound));
 
+        // Create 同步数据 NPE 防护：掉落物品时对未注册的实体调 get 会崩。
+        boolean create = CompatFlags.CREATE_LOADED;
+        category.addEntry(gate(eb.startBooleanToggle(
+                        Component.translatable(K + "createEntryNullGuard"),
+                        SpaceJoyConfig.isCreateEntryNullGuard())
+                .setDefaultValue(SpaceJoyConfig.DEFAULT_CREATE_ENTRY_NULL_GUARD)
+                .setSaveConsumer(SpaceJoyConfig::setCreateEntryNullGuard)
+                .setTooltip(tooltip(K + "createEntryNullGuard.tip", create, "Create"))
+                .build(), create));
+
         // EMC 兼容：把 Create / Unbound 的机器配方教给 ProjectEF，再补基础材料的种子值。
         boolean projecte = CompatFlags.PROJECTE_LOADED;
         category.addEntry(gate(eb.startBooleanToggle(

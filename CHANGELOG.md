@@ -4,33 +4,30 @@
 
 ***
 
-# V0.21.0 (2026-11-18)
+# V0.22.0 (2026-11-18)
 
-**修复 Unbound 的 Create 兼容配方失配导致进不去存档，并让 ProjectEF 能给 Unbound / Create / TaCZ 的物品算 EMC**\
-Full Changelog (相对于 0.20.0): [https://github.com/SpacJoy/SpaceJoyMod/compare/v0.20.0...v0.21.0](https://github.com/SpacJoy/SpaceJoyMod/compare/v0.20.0...v0.21.0)
+**修 Create 的掉落物空指针崩溃，补全 Unbound 建筑方块的 EMC，并移除 TaCZ 的 EMC 种子值**\
+Full Changelog (相对于 0.21.0): [https://github.com/SpacJoy/SpaceJoyMod/compare/v0.21.0...v0.22.0](https://github.com/SpacJoy/SpaceJoyMod/compare/v0.21.0...v0.22.0)
 
-## 🐛 修复 Unbound 的 Create 兼容配方
+## 🐛 修复 Create 掉落物崩溃
 
-- **症状**：进存档时卡在加载，日志里 74 条 `Errors in element unbound:compat/create/...`，最终 `Failed to load registries due to errors`
-- **根因**：Unbound 的 JiJ 内嵌包 `unbound_pack.jar` 里，74 个 Create 兼容配方把单数 `ingredient` 写成了复数数组 `ingredients`。Create 的 `CrushingRecipe` / `MillingRecipe` codec 只认单数（对照 Create 本体 `data/create/recipe/crushing/` 全是单数），于是整张 `minecraft:recipe` 注册表加载失败
-- **修在运行时而不是改 jar**：配方全在 98 MB 的内嵌包里，改 jar 意味着每次 Unbound 更新都要重打一遍。这里挂在 `RegistryLoadTask$PendingRegistration#loadFromResource` 的 RETURN 上，**只在解析失败时**改写重试——Create 里 `compacting` / `mixing` 和原版 `crafting_shapeless` 本来就用复数，无脑改写会把它们改坏，所以「失败后才补救」是这条修复不误伤正常配方的唯一保证
-- 补上 buffmobs 4.0.2 的 API 变动编译错误（`passiveAggressionEnraged` 在新版被移除）
+- **症状**：创造模式物品栏翻到 Unbound 页签时游戏崩，崩溃报告 `Ticking entity` + `NullPointerException: Cannot invoke "EntityDataAccessor.id()" because "accessor" is null`，实体是**一只鸡**，正在掉羽毛
+- **根因**：Create 的 `MixinEntity#captureDrops` 包了 `Entity#spawnAtLocation`，对掉落物品的实体无条件调 `CRUSH_DROP.get(this)` / `CAPTURE_DROPS.get(this)`。但 `Entry#get` 内部的 `get` 字段初值是 null，**只在 `Entry#add` 被调用后才赋值**，而 `add` 只在该实体构建自己的 SynchedEntityData 时才走。原版的鸡不在 Create 的注册表里 → 字段永远是 null → NPE
+- **为什么看起来像翻物品栏引起**：创造模式物品栏会让大量实体区块保持加载并 tick，鸡刚好在此时下蛋/掉羽毛。真正触发的是**任意实体的掉落时机**，与物品栏没有因果关系
+- **修法**：在 `get` 的 HEAD 判空，未初始化时返回该条目自己的默认值。**不能返回 null**——调用方紧接着把返回值当 `Boolean` 拆箱，返回 null 只是把一个 NPE 换成另一个。返回默认值后 `CRUSH_DROP.get(e)` 得 `false`、`CAPTURE_DROPS.get(e)` 得 `Optional.empty()`，语义正好等于「这个实体没有采集需求」
 
-## ✨ 补全 EMC
+## ✨ 补全 Unbound 建筑方块的 EMC
 
-- **能自动算的一律不写死**：ProjectEF 的 EMC 是从配方反推的图计算，但它只认原版的 crafting / smelting / stonecutting / smithing。Create 的 `create:crushing` / `milling` / `cutting` / `pressing` / `splashing` / `haunting` / `sandpaper_polishing` 和 Unbound 的 `unbound:crushing` / `zero_g_forging` 是它们自己的 Recipe 实现，一条都扫不到。新增 `SpaceJoyRecipeTypeMapper` 实现 ProjectEF 的 `IRecipeTypeMapper`，把「这条配方怎么读」教给它，剩下的图传播交给它自己算——上游改一个矿石的价，下游自动跟着变
-- **只给真正推不出来的补种子值**：Unbound 2240 个物品里 1042 个靠原版配方就能拿到值，Create 693 个里 1011 个出现在配方产物中。剩下既没配方、也不是矿石/原料 tag 成员的才需要种子值：Unbound 37 项（宝石、特殊粉尘、原料），Create 18 项（锌矿、粗碎矿石、巧克力桶等），TaCZ 4 项
-- **种子值有据可依**：Unbound 按 `placed_feature` 的生成 count 映射稀有度（越稀有价值越高），并对齐 ProjectEF 原版基准（铁 256 / 金 2048 / 钻石 8192）；原料取对应锭的 1/1.5，粉取原料的 1/2（对应 `unbound:crushing` 的 1 原料 → 2 粉）
-- **明确排除不该给值的**：工具、集装箱、创造专属（`creative_*` / `handheld_worldshaper`）、战利品盒（`rare_*_package`）、合成中间物（`incomplete_*`）一律不加——给战利品盒定价等于变成刷 EMC 的机器
-- **走数据包而不是 `custom_emc.json`**：后者是玩家自己的存档级配置，模组往里塞东西会让玩家分不清哪些是手改的。数据包随 jar 分发、更新时不会被覆盖
+- **637 个方块拿到了值**：这些地牢/星球结构方块既没有配方、也只掉自己，ProjectEF 的配方图完全推不出来
+- **按后缀族定价**：一个地牢的 9 个变体材质相同，共享同一个基准——bricks/tiles/pillar 64、cracked/loose/fragile 48、lamp 96、crystal 512。植物类压到 8（原版花是 16），外星冰 16（原版冰 1、蓝冰 9）
+- **矿石方块刻意排除**：ProjectEF 的 `OreBlacklistMapper` 会把 `c:ores` 里的东西全部置 0，在那里塞种子值等于白写（还会让人误以为生效了）
 
-## ⚠️ TaCZ 的子弹是结构限制
+## 🛠️ 移除 TaCZ 的 EMC
 
-- 子弹是**一个物品**（`tacz:ammo`）+ 数据组件区分型号，枪同理（`tacz:modern_kinetic_gun`）。ProjectEF 按物品给值，同一物品不可能有多个 EMC，所以只能给这个统一物品一个代表值。这不是实现偷懒，是 TaCZ 的数据结构决定的
+- 按用户要求不再给 TaCZ 任何 EMC 值。子弹是**一个物品**（`tacz:ammo`）+ 数据组件区分型号，ProjectEF 按物品给值，同一物品不可能有多个 EMC——给一个「代表值」既不准也没有意义，任何一颗子弹都能换成那个价
 
-## 🛠️ 构建
+<!-- @format -->
 
-- 编译期新增 `projecte-api.jar`（145 KB，只有 api 包）与 `forgeconfigapiport.jar`：ProjectEF 的 `AnnotationHelper` 用 `asSubclass` 校验，不实现接口直接 `ClassCastException`，所以这条不能用反射绕开
-- 两个新开关都在「兼容」页，缺 ProjectEF 时置灰并给出说明
+# CHANGELOG
 
-# V0.20.0 (2026-11-12)
+***

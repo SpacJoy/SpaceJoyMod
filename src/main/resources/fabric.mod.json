@@ -31,7 +31,8 @@
       "environment": "client"
     },
     "spacejoy_mod.tacz.mixins.json",
-    "spacejoy_mod.buffmobs.mixins.json"
+    "spacejoy_mod.buffmobs.mixins.json",
+    "spacejoy_mod.create.mixins.json"
   ],
   "projecte:recipe_type_mappers": [
     "net.spacejoy.mod.compat.emc.SpaceJoyRecipeTypeMapper"

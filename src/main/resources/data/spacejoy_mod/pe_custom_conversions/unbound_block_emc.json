@@ -1,0 +1,3193 @@
+{
+  "replace": false,
+  "comment": "SpaceJoyMod: seed EMC for Unbound building/decorative blocks. These blocks have no recipe and drop themselves, so ProjectEF's recipe graph cannot derive a value. Prices are assigned by suffix family (a dungeon's 9 variants share one material baseline: bricks/tiles/pillar 64, cracked/loose/fragile 48, lamp 96, crystal 512), with plants at 8 (vanilla flowers are 16) and alien ice at 16 (vanilla ice is 1, blue ice 9). Ore blocks are excluded on purpose: ProjectEF zeroes out everything in c:ores, so a seed there would be silently overridden.",
+  "values": {
+    "before": [
+      {
+        "type": "projecte:item",
+        "id": "unbound:abyss_vault_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:abyss_vault_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:abyss_vault_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:abyss_vault_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:abyss_vault_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:abyss_vault_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:abyss_vault_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:abyss_vault_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:abyss_vault_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:acid_cistern_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:acid_cistern_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:acid_cistern_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:acid_cistern_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:acid_cistern_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:acid_cistern_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:acid_cistern_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:acid_cistern_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:acid_cistern_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:amber_node",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ambush_bars",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ambush_core",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ammonia_bellbloom",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:anchor_iron",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:anchor_rune",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:archive_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:archive_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:archive_stone",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:archive_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ark_bell",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ash_rock",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:asteroid_regolith",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:band_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:beam_emitter",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:beam_receiver",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:beam_trap",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bladed_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bluefire",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bone_feathergrass",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bone_ossuary_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bone_ossuary_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bone_ossuary_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bone_ossuary_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bone_ossuary_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bone_ossuary_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bone_ossuary_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bone_ossuary_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bone_ossuary_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:boss_altar",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:breath_crust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:breath_haze",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:breath_vapour",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:breath_vapour_pink",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bridgmanite_crystal",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bridgmanite_seam",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:brine_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:broken_bell_winch",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:buried_masonry",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:buried_rock",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:buried_strata",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:burnt_heat_shield",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:cantaloupe_crust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:cap_gills",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:cap_wart",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:cap_wart_slab",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:cap_wart_stairs",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:carbonaceous_chondrite",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:casting_chute",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:casting_spout",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ceres_clay",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ceres_ejecta",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ceres_regolith",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ceres_rubble",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:charon_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:charred_plating",
+        "emc_value": 128
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:chondrite",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:chorus_sprout",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:comet_crust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:comet_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:core_facet",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:core_iron_crystal",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:core_seam",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:cracked_bell_crown",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:cracked_bell_skirt",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crimson_cap",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crimson_cap_slab",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crimson_cap_stairs",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crucible_anvil",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crucible_flue",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crucible_forge_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crucible_forge_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crucible_forge_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crucible_forge_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crucible_forge_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crucible_forge_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crucible_forge_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crucible_forge_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crucible_forge_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crucible_seal",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crushed_fuel_tank",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:crushed_helium_tank",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:dark_dune_sand",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:dark_plating",
+        "emc_value": 128
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:dark_tholin",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:dead_console",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:dead_crystal",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:deep_basalt",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:deep_magma",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:diamond_sundew",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:drift_cache",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:drift_stone",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:dry_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:dwarf_crust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:dwarf_crystal",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:eaten_cells",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:edge_core",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:edge_frame",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:edge_plating",
+        "emc_value": 128
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:edge_socket",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_basalt",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_cache",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_crust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_drip",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_hall_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_hall_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_hall_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_hall_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_hall_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_hall_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_hall_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_hall_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_hall_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_nest",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ember_obsidian",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:emergency_light",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:enceladus_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:enceladus_snow",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:europa_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:facet_crystal",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:facet_dust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ferropericlase",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fire_opal",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fire_rose_bed",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fire_rose_cluster",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:firemoss",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:firemoss_cap",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:firemoss_stem",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:first_breath",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:firstshell",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:focus_core",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:focus_dock",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:focus_field",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:focus_frame",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:focus_glass",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:focus_heart",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:focus_lens",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:focus_port",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:focus_stone",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:focus_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:focus_vault",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:forge_ash",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:forge_hearth",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:forge_slag",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fossil_seabed",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:frost_citadel_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:frost_citadel_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:frost_citadel_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:frost_citadel_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:frost_citadel_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:frost_citadel_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:frost_citadel_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:frost_citadel_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:frost_citadel_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:frozen_fuel",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fulgurite",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fulgurite_bush",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fulgurite_spire_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fulgurite_spire_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fulgurite_spire_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fulgurite_spire_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fulgurite_spire_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fulgurite_spire_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fulgurite_spire_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fulgurite_spire_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fulgurite_spire_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fumarole",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fungal_stalk",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fungal_stalk_slab",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:fungal_stalk_stairs",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:gas_vent",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:gaze_crystal",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:geode_rind",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:geyser_vent",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:giant_bone",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:gilded_furnace_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:gilded_furnace_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:gilded_furnace_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:gilded_furnace_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:gilded_furnace_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:gilded_furnace_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:gilded_furnace_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:gilded_furnace_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:gilded_furnace_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:gilded_slag",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:glass_shards",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:glimmer_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:glint_frost",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:glow_cap",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:glow_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:glow_thread",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:glyph_stone",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:gold_fern",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:golden_sulfide",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:goldfall",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:graphite_shrub",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:great_lens_glass",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hauler_plating",
+        "emc_value": 128
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hearth_soil",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hearth_stone",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:helix_ember",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:helix_veil",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hematite_gravel",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hexbloom",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hive_cap",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hive_purpur",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hive_wall",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hollow_ash",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hollow_salt",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hull_rib",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hunger_scar",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hunger_void",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hydrogen_frost",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hydrous_ringwoodite",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ice_cobbles",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:impact_glass",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ingot_stack",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:inkcap_bells",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:inner_core_crystal",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:io_basalt",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:io_red_sulfur",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:io_sulfur",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iris_chambers_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iris_chambers_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iris_chambers_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iris_chambers_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iris_chambers_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iris_chambers_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iris_chambers_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iris_chambers_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iris_chambers_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iris_collarette",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iris_fibre",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iris_groove",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iron_crust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iron_snow_block",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:jupiter_cloud_amber",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:jupiter_cloud_cream",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:jupiter_cloud_crimson",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:jupiter_cloud_rust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:jupiter_cloud_storm",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:jupiter_haze",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:keystone_socket",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:keystone_socket_filled",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:knot_cusp",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:knot_dust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:lantern_kelp",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:lashwort",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:lava_crust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:light_basin",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:light_moss",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:light_record",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:light_vein",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:limbal_stone",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:living_gold",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:loom_backstitch",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:loom_card",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:loom_cords",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:loom_darn",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:loom_frame",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:loom_heddle",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:loom_knot",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:loom_pattern",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:loom_seam",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:loom_tapestry_breath",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:loom_tapestry_eye",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:loom_tapestry_facet",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:loom_tapestry_hive",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:lower_mantle_rock",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:lying_stem",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:mare_basalt",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:mars_rock",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:mars_sand",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:mars_strata_dark",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:mars_strata_light",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:melt_gutter",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:mercury_regolith",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:mercury_rock",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:merope_frost",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:merope_haze",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:messenger_nacre",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:metal_frost",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:meteoric_iron",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:meteorite",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:meteorite_core",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:methane_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:miranda_bright",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:miranda_dark",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:miranda_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:miranda_regolith",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:mirror_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:moon_regolith",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:moon_rock",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:moonstone",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:mycel_crimson",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:mycel_felt",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:mycel_flesh",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:mycel_warped",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:neptune_cloud_azure",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:neptune_cloud_cobalt",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:neptune_cloud_indigo",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:neptune_cloud_white",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:neptune_haze",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:neutron_knot",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:neutron_slag",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:nickel_iron",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:nitrogen_frost",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:nitrogen_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:nitrogen_vent",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:occator_salt",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:opal_cauliflower",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:orange_glass_soil",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:organ_pipe",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:orion_veil",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:orphan_cache",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:orphan_carving",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:orphan_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:orphan_stone",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:pale_cap",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:pale_cap_slab",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:pale_cap_stairs",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:pallasite",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:pele_tear",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:petrified_frond",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:plasma_clump",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:plume_basalt",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:plume_dust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:pluto_bedrock",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:primordial_matter",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_deeps_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_deeps_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_deeps_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_deeps_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_deeps_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_deeps_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_deeps_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_deeps_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_deeps_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_glass",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_sanctum_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_sanctum_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_sanctum_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_sanctum_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_sanctum_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_sanctum_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_sanctum_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_sanctum_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_sanctum_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_shoot",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:prism_threshold",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:proplyd_dust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:proplyd_glow",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:pupil_glass",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:pupillary_fibre",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:quarry_cut",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:quench_trough",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:relict_ice_vein",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:rime_crust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ring_mold",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ring_observatory_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ring_observatory_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ring_observatory_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ring_observatory_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ring_observatory_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ring_observatory_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ring_observatory_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ring_observatory_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ring_observatory_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ringing_anvil",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ringwoodite_crystal",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ringwoodite_rock",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ringwoodite_vein",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ringwright_hallmark",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ringwright_knot",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ringwright_niche",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ringwright_vein",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:rose_core",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:rose_crystal",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:rose_heart",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:rust_bastion_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:rust_bastion_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:rust_bastion_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:rust_bastion_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:rust_bastion_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:rust_bastion_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:rust_bastion_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:rust_bastion_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:rust_bastion_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:saltbloom",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sampler_basket",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sampler_hoop",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sampler_plain",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sampler_satin",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sampler_seam",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sampler_swatch",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sampler_twill",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sampler_warp",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sargasso_floss",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sargasso_skein",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sargasso_snarl",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sargasso_tangle",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:saturn_cloud_cream",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:saturn_cloud_gold",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:saturn_cloud_peach",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:saturn_cloud_teal",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:saturn_haze",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:scar_fray",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:scar_knot",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:scar_pucker",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:scar_stitch",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:scar_tissue",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sclera",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sclera_vein",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:scorched_crust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:script_cache",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:script_seal",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sealed_stone",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:searing_glass",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:selenite_crypt_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:selenite_crypt_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:selenite_crypt_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:selenite_crypt_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:selenite_crypt_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:selenite_crypt_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:selenite_crypt_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:selenite_crypt_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:selenite_crypt_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:selenite_grass",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:semi_melt",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:serpentinite",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:shadow_growth",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:shard_glass",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:shard_sedge",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sheer_fray",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sheer_hem",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sheer_thread",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:shell_glass",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:shell_slag",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:shore_evaporite",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sister_ember",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sister_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sisters_casket",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:slag_cactus",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:slag_drain",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:smoker_sulfide",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:smoker_vent",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:so2_frost",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:soul_ash",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:soul_cinder",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:spider_lichen",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:spoke_lichen",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:spore_warren_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:spore_warren_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:spore_warren_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:spore_warren_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:spore_warren_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:spore_warren_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:spore_warren_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:spore_warren_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:spore_warren_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:spot_crust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sputnik_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sputnik_trough",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:star_seed_cradle",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:starship_plating",
+        "emc_value": 128
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:station_board",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:station_bunk",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:station_core",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:station_desk",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:station_dock",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:station_field",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:station_hangar",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:station_ladder",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:station_lift",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:station_socket",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:station_solar",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:station_vault",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:steam_bell",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:steam_blister",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_bastion_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_bastion_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_bastion_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_bastion_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_bastion_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_bastion_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_bastion_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_bastion_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_bastion_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_spire_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_spire_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_spire_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_spire_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_spire_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_spire_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_spire_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_spire_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:storm_spire_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:stream_gas",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:string_anchor",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:string_bead",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:string_core",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:string_fray",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sulfur_crust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sulfur_lichen",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sundered_core",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:sundered_record",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:swarm_cell",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:swarm_frame",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:swarm_mirror",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:swarm_node",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:swarm_plating",
+        "emc_value": 128
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:synchrotron_haze",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tangled_thread_reel",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_ash",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_breath",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_earth",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_end",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_eye",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_facet",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_forge",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_hive",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_jupiter",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_lament",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_mars",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_mycelium",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_saturn",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tapestry_venus",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tear_reliquary_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tear_reliquary_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tear_reliquary_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tear_reliquary_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tear_reliquary_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tear_reliquary_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tear_reliquary_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tear_reliquary_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tear_reliquary_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tear_vein",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tearweep",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tessera_rock",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:thaw_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tholin_crust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tholin_frost",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tholin_sand",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:thread_glimmer",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:threshold_plaque",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tiger_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tiger_vent",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:titan_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:torn_conduit",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:trim_plating",
+        "emc_value": 128
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:trojan_regolith",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:uranus_cloud_cyan",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:uranus_cloud_mint",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:uranus_cloud_white",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:uranus_haze",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:vent_mat",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:venus_basalt",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:venus_rock",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:verona_drift",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:vessel_ivy",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:vitriol_reed",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:void_crust",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:void_crystal",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:void_drip",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:void_leak",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:void_thread",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:walled_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wanderer_basalt",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wanderer_crystal",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wanderer_ice",
+        "emc_value": 16
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wanderer_vent",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warp_cloth",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warp_loom_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warp_loom_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warp_loom_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warp_loom_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warp_loom_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warp_loom_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warp_loom_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warp_loom_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warp_loom_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warp_weave",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warped_cap",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warped_cap_slab",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:warped_cap_stairs",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_deeps_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_deeps_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_deeps_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_deeps_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_deeps_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_deeps_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_deeps_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_deeps_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_deeps_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_growth",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_labyrinth_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_labyrinth_carved_bricks",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_labyrinth_cracked_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_labyrinth_fragile_tiles",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_labyrinth_lamp",
+        "emc_value": 96
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_labyrinth_lattice",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_labyrinth_loose_bricks",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_labyrinth_pillar",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wax_labyrinth_tiles",
+        "emc_value": 64
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:weeping_glass",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:whole_light",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:windcatcher",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:withered_stalk",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:withered_stalk_slab",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:withered_stalk_stairs",
+        "emc_value": 48
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wrecked_engine",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wrecked_fin",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wrecked_habitat",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wrecked_hull",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wrecked_nose_cone",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wrecked_shuttle_hull",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wrecked_shuttle_keel",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:wrecked_shuttle_prow",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:zero_g_crucible",
+        "emc_value": 32
+      }
+    ]
+  }
+}

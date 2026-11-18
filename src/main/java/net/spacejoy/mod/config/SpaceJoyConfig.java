@@ -87,6 +87,12 @@ public final class SpaceJoyConfig {
      * <p>这条自己会再判一次「ProjectEF 装没装」，没装时界面置灰、代码不碰任何东西。
      */
     public static final boolean DEFAULT_PROJECTE_EMC_COMPAT = true;
+    /**
+     * Create 同步数据 NPE 防护，默认开。
+     *
+     * <p>默认开：不修就是「创造模式翻物品栏时随机崩」，属于崩溃级故障。
+     */
+    public static final boolean DEFAULT_CREATE_ENTRY_NULL_GUARD = true;
     /** 聊天记录上限的默认值：与原 More Chat History 的 16384 一致。 */
     public static final int DEFAULT_CHAT_HISTORY_LENGTH = 16384;
     /** 下限就是原版自己的 100，再小等于把记录砍到比原版还短，没有意义。 */
@@ -160,6 +166,7 @@ public final class SpaceJoyConfig {
     // ---- 配方兼容 / EMC 兼容 ----
     private static boolean unboundCreateRecipeFix = DEFAULT_UNBOUND_CREATE_RECIPE_FIX;
     private static boolean projecteEmcCompat = DEFAULT_PROJECTE_EMC_COMPAT;
+    private static boolean createEntryNullGuard = DEFAULT_CREATE_ENTRY_NULL_GUARD;
 
     private SpaceJoyConfig() {
     }
@@ -208,6 +215,7 @@ public final class SpaceJoyConfig {
             hideProjectEArmor = readBool(root, "hideProjectEArmor", hideProjectEArmor);
             unboundCreateRecipeFix = readBool(root, "unboundCreateRecipeFix", unboundCreateRecipeFix);
             projecteEmcCompat = readBool(root, "projecteEmcCompat", projecteEmcCompat);
+            createEntryNullGuard = readBool(root, "createEntryNullGuard", createEntryNullGuard);
         } catch (Exception e) {
             // 配置文件坏了就退回默认值，不要让模组起不来。
             SpaceJoyMod.LOGGER.warn("spacejoy-mod config unreadable, using defaults", e);
@@ -248,6 +256,7 @@ public final class SpaceJoyConfig {
         root.addProperty("hideProjectEArmor", hideProjectEArmor);
         root.addProperty("unboundCreateRecipeFix", unboundCreateRecipeFix);
         root.addProperty("projecteEmcCompat", projecteEmcCompat);
+        root.addProperty("createEntryNullGuard", createEntryNullGuard);
         try {
             Files.createDirectories(path().getParent());
             Files.writeString(path(), GSON.toJson(root));
@@ -678,6 +687,22 @@ public final class SpaceJoyConfig {
     public static void setProjecteEmcCompat(boolean value) {
         ensureLoaded();
         projecteEmcCompat = value;
+    }
+
+    /**
+     * Create 同步数据 NPE 防护。
+     *
+     * <p>和 Unbound 配方修复一样<b>不串 {@code enabled}</b>：这是崩溃级修复，
+     * 玩家关总开关想图清静，不该换来随机崩游戏。
+     */
+    public static boolean isCreateEntryNullGuard() {
+        ensureLoaded();
+        return createEntryNullGuard;
+    }
+
+    public static void setCreateEntryNullGuard(boolean value) {
+        ensureLoaded();
+        createEntryNullGuard = value;
     }
 
     public static boolean isHideProjectEArmor() {

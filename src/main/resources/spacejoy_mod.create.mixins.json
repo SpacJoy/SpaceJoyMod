@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "net.spacejoy.mod.mixin.create",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "net.spacejoy.mod.mixin.SpaceJoyMixinPlugin",
+  "mixins": [
+    "CreateEntryNullGuardMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
