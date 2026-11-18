@@ -13,11 +13,11 @@ import net.spacejoy.mod.config.SpaceJoyConfig;
  * <ol>
  *   <li><b>原版配方类型</b>（crafting / smelting / stonecutting / smithing）它本来就认，
  *       这些不用我们管 —— Unbound 的 2240 个物品里有 1042 个靠这个就能拿到值，
- *       Create 的 693 个里有 1011 个出现在配方产物里。</li>
+ *       Create 的 693 个里有 1011 个出现在配方产物中。</li>
  *   <li><b>Create 的机器配方</b>（crushing / milling / cutting / pressing / splashing / haunting /
  *       sandpaper_polishing）和 <b>Unbound 自己的机器配方</b>（crushing / zero_g_forging）
  *       不是原版类，ProjectEF 一条都扫不到。这些由 {@link SpaceJoyRecipeTypeMapper} 教会它 ——
- *       走它的 {@code IRecipeTypeMapper} 注解接口，<b>用关系而不是写死值</b>，
+ *       走它的 {@code IRecipeTypeMapper} 接口，<b>用关系而不是写死值</b>，
  *       这样上游改价时下游自动跟着变。</li>
  *   <li><b>既没配方、也不是矿石/原料 tag 成员的基础材料</b>（宝石、特殊粉尘等）必须给种子值。
  *       这批数是穷举出来的：物品全集减去「原版或我们接管的配方能推导出来的」，
@@ -47,28 +47,29 @@ public final class EmcCompat {
     }
 
     /**
-     * 初始化。
+     * 初始化。在 {@code onInitialize} 里调。
      *
-     * <p>在 {@code onInitialize} 里调。这里只做两件事：把 {@link SpaceJoyRecipeTypeMapper}
-     * 的存在告诉 ProjectEF（实际靠 {@code fabric.mod.json} 的 custom 键，Fabric 没有跨模组
-     * 注解扫描），以及打一行诊断日志。数值注入靠数据包，它在资源加载时就位，
-     * 早于 ProjectEF 的 EMC 映射（那是服务端启动后 {@code RecipeManager} 就绪时才算），
-     * 时序上天然正确，不需要监听任何事件。
+     * <p>该方法<b>刻意不碰 {@link SpaceJoyRecipeTypeMapper}</b>：
+     * 那个类在字段/方法签名里引用了 {@code moze_intel.projecte.api.*}，
+     * 一旦被加载，没装 ProjectEF 的整合包就会撞上 {@code NoClassDefFoundError}。
+     * 它的实例化完全交给 ProjectEF 自己 —— 本项目在 {@code fabric.mod.json} 的
+     * {@code projecte:recipe_type_mappers} 里登记了类名，ProjectEF 存在时才会去读那个键
+     * （Fabric 没有跨模组注解扫描，这是 ProjectEF 约定的发现机制）。
      */
     public static void init() {
         if (!CompatFlags.PROJECTE_LOADED) {
-            // 没装 ProjectEF 就什么都不做：不读配置、不打日志。
+            // 没装 ProjectEF 就什么都不做。
             return;
         }
         if (SpaceJoyConfig.isDebugLog()) {
-            SpaceJoyMod.LOGGER.info("[emc] EMC 兼容已启用；ProjectEF 桥接 = {}", ProjectEBridge.describe());
+            SpaceJoyMod.LOGGER.info("[emc] EMC 兼容已启用（数据包 + 配方类型映射器，由 ProjectEF 自行发现）");
         }
     }
 
     /**
      * 诊断入口：把当前兼容状态汇总成一行。
      *
-     * @return 人类可读的状态串
+     * <p>同样不引用 {@link SpaceJoyRecipeTypeMapper} 的静态成员，理由见 {@link #init()}。
      */
     public static String status() {
         if (!CompatFlags.PROJECTE_LOADED) {
@@ -77,7 +78,6 @@ public final class EmcCompat {
         if (!SpaceJoyConfig.isProjecteEmcCompat()) {
             return "已在配置中关闭";
         }
-        return "启用中（" + SpaceJoyRecipeTypeMapper.describe().orElse("?")
-                + "，桥接=" + ProjectEBridge.describe() + "）";
+        return "启用中";
     }
 }

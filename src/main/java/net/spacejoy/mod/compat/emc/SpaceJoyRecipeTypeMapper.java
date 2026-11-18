@@ -3,7 +3,6 @@ package net.spacejoy.mod.compat.emc;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 
 import moze_intel.projecte.api.mapper.collector.IMappingCollector;
@@ -52,8 +51,9 @@ import net.spacejoy.mod.SpaceJoyMod;
  * 那条约定是为了「换 MC 线 / 换加载器时能整块丢掉」。这里不同：ProjectEF 的 api 包
  * 从 1.20 到 26.3 结构没变，而且这个 mapper 是<b>可选</b>的 ——
  * {@code fabric.mod.json} 里只在 {@code projecte:recipe_type_mappers} 登记，
- * ProjectEF 没装时这个类根本不会被加载（详见 {@code ProjectEBridge} 的解析路径）。
- * jar 里多几个 class 文件不影响启动。
+ * ProjectEF 自己读那个键才会加载本类；没装 ProjectEF 时没人碰它，
+ * jar 里多几个 class 文件不影响启动。这也是 {@link EmcCompat#init()} 刻意
+ * 不引用本类的原因（一旦引用就会被迫提前加载，进而 NoClassDefFoundError）。
  */
 @RecipeTypeMapper(priority = 100)
 public class SpaceJoyRecipeTypeMapper implements IRecipeTypeMapper {
@@ -317,8 +317,8 @@ public class SpaceJoyRecipeTypeMapper implements IRecipeTypeMapper {
         return null;
     }
 
-    /** 诊断用：ProjectEF 扫到这个类没有（静态字段在类加载时才初始化，这里只报常量）。 */
-    public static Optional<String> describe() {
-        return Optional.of("handled=" + HANDLED_TYPES.size());
+    /** 接管的配方类型数量，仅供日志排查。 */
+    public static int handledTypeCount() {
+        return HANDLED_TYPES.size();
     }
 }
