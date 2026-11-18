@@ -425,7 +425,16 @@ public final class BuffMobsStateGuard {
         return victims.size();
     }
 
-    /** 与 {@link #diskPriority} 同一套判据，只是换成读已经解码好的对象。 */
+    /**
+     * 与 {@link #diskPriority} 同一套判据，只是换成读已经解码好的对象。
+     *
+     * <p>注意两者不是逐字段照抄：磁盘侧走 {@code getBooleanOr(name, false)} 这类<b>按名字取值</b>，
+     * 字段在新版里被删掉也只会拿到默认值、不会编译失败；这里走的是 record 访问器，方法没了就编不过。
+     * buffmobs 从 4.0.1 升到 4.0.2 时就删掉了 {@code passiveAggressionEnraged}，
+     * 所以这一侧少一个判据 —— 影响仅仅是「只有这个状态的非默认值」的条目优先级从 1 降到 0，
+     * 会更容易被裁剪掉。这类条目本来就不带身份信息（没有精英/特性/护甲），
+     * 裁剪掉下次遇到这只生物会重新生成，属于可接受的取舍。
+     */
     private static int statePriority(BuffMobsWorldData.MobState state) {
         if (state == null) {
             return 0;
@@ -444,7 +453,6 @@ public final class BuffMobsStateGuard {
         if (state.summonedMinion()
                 || (minions != null && !minions.isEmpty())
                 || state.bloodMoonGlowing()
-                || state.passiveAggressionEnraged()
                 || state.lastStandUsed()
                 || state.nextSummonTick() != 0L
                 || state.lastTeleportTick() != -100000L

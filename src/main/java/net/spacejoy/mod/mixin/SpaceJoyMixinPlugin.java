@@ -46,6 +46,15 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
      * 没装 buffmobs 时目标类根本不存在。整包一起判，将来加同包混入不用再改这里。
      */
     private static final String BUFFMOBS_MIXIN_PACKAGE = "net.spacejoy.mod.mixin.buffmobs.";
+    /**
+     * Unbound 的 Create 兼容配方修复：把「失配的复数 ingredients 改回单数」重新解析。
+     *
+     * <p>两个前置缺一不可：目标配方来自 Unbound，而让它解析失败的 codec 来自 Create。
+     * 只装 Unbound 不装 Create 时那些 {@code compat/create/*} 配方根本不会加载
+     * （它们带 {@code fabric:all_mods_loaded: create} 条件），混入没有意义。
+     */
+    private static final String UNBOUND_CREATE_RECIPE_FIX_MIXIN =
+            "net.spacejoy.mod.mixin.UnboundCreateRecipeFixMixin";
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -76,6 +85,12 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
         }
         if (mixinClassName.startsWith(BUFFMOBS_MIXIN_PACKAGE)) {
             return FabricLoader.getInstance().isModLoaded("buffmobs");
+        }
+        if (UNBOUND_CREATE_RECIPE_FIX_MIXIN.equals(mixinClassName)) {
+            // 注入目标 RegistryLoadTask 是原版类，永远存在；真正决定有没有意义的是数据来源，
+            // 所以按「Unbound + Create 都在」判定。配置开关在混入内部判，热改配置能立刻生效。
+            return FabricLoader.getInstance().isModLoaded("unbound")
+                    && FabricLoader.getInstance().isModLoaded("create");
         }
         return true;
     }
