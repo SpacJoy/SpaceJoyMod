@@ -36,10 +36,15 @@ import net.spacejoy.mod.config.SpaceJoyConfig;
  * 本模组 jar 的 {@code data/} 目录本身就是 Fabric 认可的内置数据包，会自动参与加载，
  * 不需要额外注册 ResourcePack。
  *
- * <h2>TaCZ 为什么不给 EMC</h2>
- * TaCZ 的子弹是<b>一个物品</b>（{@code tacz:ammo}）+ 数据组件区分型号，枪同理
- * （{@code tacz:modern_kinetic_gun}）。ProjectEF 按物品给值，同一物品不可能有多个 EMC ——
- * 给一个「代表值」既不准也没有意义（任何一颗子弹都能换成那个价）。用户明确要求不给，已移除。
+ * <h2>TaCZ 只给子弹</h2>
+ * 子弹是<b>一个物品</b>（{@code tacz:ammo}）+ 数据组件区分型号，ProjectEF 按物品给值，
+ * 同一物品不可能有多个 EMC。但 TaCZ 的配方里根本没有子弹这一项（配方只覆盖弹药盒、工作台、
+ * 靶子这些），所以不给种子值的话子弹会永远「无来源」、堆在仓库里当垃圾。
+ * 这里只给一个代表值，让子弹不至于一文不值。
+ *
+ * <p>枪（{@code tacz:modern_kinetic_gun}）、配件、工作台<b>刻意不给</b>：
+ * 它们同样是「一个物品 + 组件区分型号」，一旦给了值，任何一把枪都能换成任何另一把枪，
+ * 这会彻底破坏枪械的获取难度。
  */
 public final class EmcCompat {
 

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "comment": "SpaceJoyMod: seed EMC for TaCZ ammo only. TaCZ registers a single 'tacz:ammo' item and distinguishes bullet types by data components, so ProjectEF (which values whole items) cannot derive any value for it and there is no recipe to walk. One representative value is given so ammo is not permanently worthless. Guns (tacz:modern_kinetic_gun), attachments and workbenches are deliberately NOT seeded: a per-item value there would let any gun be transmuted into any other, which is not what the user wants.",
+  "values": {
+    "before": [
+      {
+        "type": "projecte:item",
+        "id": "tacz:ammo",
+        "emc_value": 32
+      }
+    ]
+  }
+}

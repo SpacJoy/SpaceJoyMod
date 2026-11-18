@@ -118,6 +118,8 @@
   "spacejoy_mod.config.taczConcurrencyFix.tip": "把 TaCZ 的生物数据表换成线程安全的，防 c2me 下并发崩溃。",
   "spacejoy_mod.config.unboundCreateRecipeFix": "修复 Unbound 的 Create 兼容配方",
   "spacejoy_mod.config.unboundCreateRecipeFix.tip": "Unbound 的 74 个 Create 兼容配方把 ingredient 写成复数，会让整张配方表加载失败、进不去存档。这里在解析失败后改回单数重试，原本正常的配方一律不碰。",
+  "spacejoy_mod.config.unboundFieldFix": "修复开光影时力场花屏",
+  "spacejoy_mod.config.unboundFieldFix.tip": "Unbound 的力场光柱自带加色混合，光影的实体着色器又叠了一层，会炸成彩虹条纹。这里让它走原版渲染。",
   "spacejoy_mod.config.createEntryNullGuard": "修复 Create 掉落物崩溃",
   "spacejoy_mod.config.createEntryNullGuard.tip": "任何实体掉落物品时 Create 都会去读它没注册过的同步数据，读到空指针就崩。这里让它在没注册时返回默认值。",
   "spacejoy_mod.config.projecteEmcCompat": "补全 Unbound / Create 的 EMC",
