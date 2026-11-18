@@ -74,6 +74,19 @@ public final class SpaceJoyConfig {
     public static final boolean DEFAULT_CHAT_HISTORY = true;
     /** 隐藏 ProjectEF 盔甲：纯客户端渲染开关，默认关。 */
     public static final boolean DEFAULT_HIDE_PROJECTE_ARMOR = false;
+    /**
+     * Unbound 的 Create 兼容配方字段修复，默认开。
+     *
+     * <p>默认开而不是默认关：不修就是「进不去存档」，属于崩溃级故障，玩家没有不开的理由。
+     * 关掉只是为了对照排查 —— 万一哪天 Unbound 自己修好了、和本修复打架，能快速验证。
+     */
+    public static final boolean DEFAULT_UNBOUND_CREATE_RECIPE_FIX = true;
+    /**
+     * 给 Unbound / Create / TaCZ 补 EMC，默认开。
+     *
+     * <p>这条自己会再判一次「ProjectEF 装没装」，没装时界面置灰、代码不碰任何东西。
+     */
+    public static final boolean DEFAULT_PROJECTE_EMC_COMPAT = true;
     /** 聊天记录上限的默认值：与原 More Chat History 的 16384 一致。 */
     public static final int DEFAULT_CHAT_HISTORY_LENGTH = 16384;
     /** 下限就是原版自己的 100，再小等于把记录砍到比原版还短，没有意义。 */
@@ -144,6 +157,10 @@ public final class SpaceJoyConfig {
     // ---- 隐藏 ProjectEF 盔甲 ----
     private static boolean hideProjectEArmor = DEFAULT_HIDE_PROJECTE_ARMOR;
 
+    // ---- 配方兼容 / EMC 兼容 ----
+    private static boolean unboundCreateRecipeFix = DEFAULT_UNBOUND_CREATE_RECIPE_FIX;
+    private static boolean projecteEmcCompat = DEFAULT_PROJECTE_EMC_COMPAT;
+
     private SpaceJoyConfig() {
     }
 
@@ -189,6 +206,8 @@ public final class SpaceJoyConfig {
             chatHistory = readBool(root, "chatHistory", chatHistory);
             chatHistoryLength = clampChatHistory(readInt(root, "chatHistoryLength", chatHistoryLength));
             hideProjectEArmor = readBool(root, "hideProjectEArmor", hideProjectEArmor);
+            unboundCreateRecipeFix = readBool(root, "unboundCreateRecipeFix", unboundCreateRecipeFix);
+            projecteEmcCompat = readBool(root, "projecteEmcCompat", projecteEmcCompat);
         } catch (Exception e) {
             // 配置文件坏了就退回默认值，不要让模组起不来。
             SpaceJoyMod.LOGGER.warn("spacejoy-mod config unreadable, using defaults", e);
@@ -227,6 +246,8 @@ public final class SpaceJoyConfig {
         root.addProperty("chatHistory", chatHistory);
         root.addProperty("chatHistoryLength", chatHistoryLength);
         root.addProperty("hideProjectEArmor", hideProjectEArmor);
+        root.addProperty("unboundCreateRecipeFix", unboundCreateRecipeFix);
+        root.addProperty("projecteEmcCompat", projecteEmcCompat);
         try {
             Files.createDirectories(path().getParent());
             Files.writeString(path(), GSON.toJson(root));
@@ -631,6 +652,34 @@ public final class SpaceJoyConfig {
      * <p>纯客户端，只影响自己看到的画面，不改装备槽里的东西，也不影响减伤计算。
      * 判定按物品命名空间是否为 {@code projecte}，其它模组的盔甲不受影响。
      */
+    /**
+     * Unbound 的 Create 兼容配方字段修复。
+     *
+     * <p>和别的功能不同，这个**故意不串 {@code enabled}**：{@code enabled} 是「全部功能总开关」，
+     * 而这条修的是「存档进不去」，属于最基础的可用性。玩家关掉总开关想图个清静，
+     * 结果存档打不开就本末倒置了。要关请单独关这一项。
+     */
+    public static boolean isUnboundCreateRecipeFix() {
+        ensureLoaded();
+        return unboundCreateRecipeFix;
+    }
+
+    public static void setUnboundCreateRecipeFix(boolean value) {
+        ensureLoaded();
+        unboundCreateRecipeFix = value;
+    }
+
+    /** 给 Unbound / Create / TaCZ 补 EMC（需要 ProjectEF）。 */
+    public static boolean isProjecteEmcCompat() {
+        ensureLoaded();
+        return enabled && projecteEmcCompat;
+    }
+
+    public static void setProjecteEmcCompat(boolean value) {
+        ensureLoaded();
+        projecteEmcCompat = value;
+    }
+
     public static boolean isHideProjectEArmor() {
         ensureLoaded();
         return enabled && hideProjectEArmor;

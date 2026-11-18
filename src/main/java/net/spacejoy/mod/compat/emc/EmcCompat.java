@@ -1,0 +1,83 @@
+package net.spacejoy.mod.compat.emc;
+
+import net.spacejoy.mod.CompatFlags;
+import net.spacejoy.mod.SpaceJoyMod;
+import net.spacejoy.mod.config.SpaceJoyConfig;
+
+/**
+ * ProjectE 的 EMC 兼容层：让 Unbound / Create / TaCZ 里「有配方但 ProjectEF 推不出来」的物品拿到 EMC。
+ *
+ * <h2>思路</h2>
+ * ProjectEF 的 EMC 是<b>从配方反推</b>的图计算：它扫 {@code RecipeManager} 里每条配方，
+ * 把「输入 → 输出」当一次物质转换，输入有值就推出输出。所以：
+ * <ol>
+ *   <li><b>原版配方类型</b>（crafting / smelting / stonecutting / smithing）它本来就认，
+ *       这些不用我们管 —— Unbound 的 2240 个物品里有 1042 个靠这个就能拿到值，
+ *       Create 的 693 个里有 1011 个出现在配方产物里。</li>
+ *   <li><b>Create 的机器配方</b>（crushing / milling / cutting / pressing / splashing / haunting /
+ *       sandpaper_polishing）和 <b>Unbound 自己的机器配方</b>（crushing / zero_g_forging）
+ *       不是原版类，ProjectEF 一条都扫不到。这些由 {@link SpaceJoyRecipeTypeMapper} 教会它 ——
+ *       走它的 {@code IRecipeTypeMapper} 注解接口，<b>用关系而不是写死值</b>，
+ *       这样上游改价时下游自动跟着变。</li>
+ *   <li><b>既没配方、也不是矿石/原料 tag 成员的基础材料</b>（宝石、特殊粉尘等）必须给种子值。
+ *       这批数是穷举出来的：物品全集减去「原版或我们接管的配方能推导出来的」，
+ *       再人工剔除工具、集装箱、创造专属、战利品盒、合成中间物，
+ *       见 {@code data/spacejoy_mod/pe_custom_conversions/*_seed_emc.json}。</li>
+ * </ol>
+ *
+ * <h2>为什么种子值走数据包而不是配置文件</h2>
+ * ProjectEF 提供两条通道写死值：{@code config/ProjectE/custom_emc.json}（玩家存档级配置）
+ * 与数据包 {@code data/<ns>/pe_custom_conversions/*.json}。选数据包的理由：
+ * <ul>
+ *   <li>数据包随 jar 分发，玩家不用手动改文件，更新时也不会被覆盖；</li>
+ *   <li>{@code custom_emc.json} 是<b>玩家自己的</b>设置，模组不该往里塞东西 ——
+ *       塞了之后玩家没法区分「哪些是我定的、哪些是模组加的」，想改也无从下手。</li>
+ * </ul>
+ * 本模组 jar 的 {@code data/} 目录本身就是 Fabric 认可的内置数据包，会自动参与加载，
+ * 不需要额外注册 ResourcePack。
+ *
+ * <h2>TaCZ 的特殊情况</h2>
+ * TaCZ 的子弹是<b>一个物品</b>（{@code tacz:ammo}）+ 数据组件区分型号，枪同理
+ * （{@code tacz:modern_kinetic_gun}）。ProjectEF 按物品给值，同一物品不可能有多个 EMC ——
+ * 所以只能给这些统一物品各一个值。这是 TaCZ 的数据结构决定的，不是实现偷懒。
+ */
+public final class EmcCompat {
+
+    private EmcCompat() {
+    }
+
+    /**
+     * 初始化。
+     *
+     * <p>在 {@code onInitialize} 里调。这里只做两件事：把 {@link SpaceJoyRecipeTypeMapper}
+     * 的存在告诉 ProjectEF（实际靠 {@code fabric.mod.json} 的 custom 键，Fabric 没有跨模组
+     * 注解扫描），以及打一行诊断日志。数值注入靠数据包，它在资源加载时就位，
+     * 早于 ProjectEF 的 EMC 映射（那是服务端启动后 {@code RecipeManager} 就绪时才算），
+     * 时序上天然正确，不需要监听任何事件。
+     */
+    public static void init() {
+        if (!CompatFlags.PROJECTE_LOADED) {
+            // 没装 ProjectEF 就什么都不做：不读配置、不打日志。
+            return;
+        }
+        if (SpaceJoyConfig.isDebugLog()) {
+            SpaceJoyMod.LOGGER.info("[emc] EMC 兼容已启用；ProjectEF 桥接 = {}", ProjectEBridge.describe());
+        }
+    }
+
+    /**
+     * 诊断入口：把当前兼容状态汇总成一行。
+     *
+     * @return 人类可读的状态串
+     */
+    public static String status() {
+        if (!CompatFlags.PROJECTE_LOADED) {
+            return "ProjectEF 未安装";
+        }
+        if (!SpaceJoyConfig.isProjecteEmcCompat()) {
+            return "已在配置中关闭";
+        }
+        return "启用中（" + SpaceJoyRecipeTypeMapper.describe().orElse("?")
+                + "，桥接=" + ProjectEBridge.describe() + "）";
+    }
+}

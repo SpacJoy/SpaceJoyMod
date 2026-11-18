@@ -1,0 +1,118 @@
+{
+  "replace": false,
+  "comment": "SpaceJoyMod: seed EMC for Create Fly / TaCZ base items that ProjectEF cannot derive. Create's encased blocks, toolboxes, creative items, contraptions, packages and incomplete intermediates are deliberately excluded — they are either craftable (so the recipe graph covers them), creative-only, or loot boxes that would become EMC farms.",
+  "values": {
+    "before": [
+      {
+        "type": "projecte:item",
+        "id": "create:bar_of_chocolate",
+        "emc_value": 256
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:blaze_cake_base",
+        "emc_value": 1024
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:chocolate_bucket",
+        "emc_value": 2048
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:crushed_raw_aluminum",
+        "emc_value": 128
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:crushed_raw_lead",
+        "emc_value": 256
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:crushed_raw_nickel",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:crushed_raw_osmium",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:crushed_raw_platinum",
+        "emc_value": 4096
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:crushed_raw_quicksilver",
+        "emc_value": 256
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:crushed_raw_silver",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:crushed_raw_tin",
+        "emc_value": 192
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:crushed_raw_uranium",
+        "emc_value": 4096
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:deepslate_zinc_ore",
+        "emc_value": 576
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:elevator_contact",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:honey_bucket",
+        "emc_value": 2048
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:pulp",
+        "emc_value": 8
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:raw_zinc",
+        "emc_value": 192
+      },
+      {
+        "type": "projecte:item",
+        "id": "create:zinc_ore",
+        "emc_value": 576
+      },
+      {
+        "type": "projecte:item",
+        "id": "tacz:ammo",
+        "emc_value": 32
+      },
+      {
+        "type": "projecte:item",
+        "id": "tacz:attachment",
+        "emc_value": 4096
+      },
+      {
+        "type": "projecte:item",
+        "id": "tacz:modern_kinetic_gun",
+        "emc_value": 8192
+      },
+      {
+        "type": "projecte:item",
+        "id": "tacz:workbench_b",
+        "emc_value": 4096
+      }
+    ]
+  }
+}

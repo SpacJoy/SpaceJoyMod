@@ -268,11 +268,35 @@ public final class SpaceJoyConfigScreen {
                 .setTooltip(tooltip(K + "buffMobsStateTrimFactor.tip", buffmobs, "BuffMobs"))
                 .build(), buffmobs && SpaceJoyServerConfig.canEdit()));
 
+        // Unbound 的 Create 兼容配方修复。不需要 Create 也照样显示：
+        // 混入确实要两者都在才激活，但玩家看到一条「已开启」比看到「这项不存在」更容易理解。
+        boolean unbound = CompatFlags.UNBOUND_LOADED;
+        category.addEntry(gate(eb.startBooleanToggle(
+                        Component.translatable(K + "unboundCreateRecipeFix"),
+                        SpaceJoyConfig.isUnboundCreateRecipeFix())
+                .setDefaultValue(SpaceJoyConfig.DEFAULT_UNBOUND_CREATE_RECIPE_FIX)
+                .setSaveConsumer(SpaceJoyConfig::setUnboundCreateRecipeFix)
+                .setTooltip(tooltip(K + "unboundCreateRecipeFix.tip", unbound, "Unbound"))
+                .build(), unbound));
+
+        // EMC 兼容：把 Create / Unbound 的机器配方教给 ProjectEF，再补基础材料的种子值。
+        boolean projecte = CompatFlags.PROJECTE_LOADED;
+        category.addEntry(gate(eb.startBooleanToggle(
+                        Component.translatable(K + "projecteEmcCompat"),
+                        SpaceJoyConfig.isProjecteEmcCompat())
+                .setDefaultValue(SpaceJoyConfig.DEFAULT_PROJECTE_EMC_COMPAT)
+                .setSaveConsumer(SpaceJoyConfig::setProjecteEmcCompat)
+                .setTooltip(tooltip(K + "projecteEmcCompat.tip", projecte, "ProjectEF"))
+                .build(), projecte));
+
         if (!polymer) {
             category.addEntry(note(eb, K + "missing.polymer"));
         }
         if (!tacz) {
             category.addEntry(note(eb, K + "missing.tacz"));
+        }
+        if (!projecte) {
+            category.addEntry(note(eb, K + "missing.projecte"));
         }
         if (!iris) {
             category.addEntry(note(eb, K + "missing.iris"));

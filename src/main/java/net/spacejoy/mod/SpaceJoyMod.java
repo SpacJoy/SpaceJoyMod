@@ -5,6 +5,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.spacejoy.mod.compat.BuffMobsStateGuard;
 import net.spacejoy.mod.compat.EliteAbilityDrop;
 import net.spacejoy.mod.compat.MobGlow;
+import net.spacejoy.mod.compat.emc.EmcCompat;
 import net.spacejoy.mod.config.SpaceJoyConfig;
 import net.spacejoy.mod.config.SpaceJoyServerConfig;
 import net.spacejoy.mod.network.SpaceJoyNetwork;
@@ -26,6 +27,8 @@ import org.slf4j.LoggerFactory;
  *   <li>功能：给带能力的生物加头顶标签（走原版命名牌通道，标签挂在名字下方那一行，不动任何生物的名字）</li>
  *   <li>功能：BuffMobs 精英生物必掉高稀有度能力图腾（需要 BuffMobs + Everlasting Abilities）</li>
  *   <li>功能：按维度切换 Iris 光影包（需要 Iris）</li>
+ *   <li>修复：Unbound 的 Create 兼容配方字段写成复数，导致整张 recipe 注册表加载失败、进不去存档</li>
+ *   <li>兼容：让 ProjectEF 能给 Unbound / Create / TaCZ 的物品算 EMC（教它读自定义配方类型 + 补种子值）</li>
  * </ul>
  *
  * <p>每一项都能在 ModMenu 的配置界面里单独开关，配置存 {@code config/spacejoy-mod.json}；
@@ -42,7 +45,7 @@ public class SpaceJoyMod implements ModInitializer {
             String version = FabricLoader.getInstance().getModContainer(MOD_ID)
                     .map(c -> c.getMetadata().getVersion().getFriendlyString())
                     .orElse("?");
-            LOGGER.info("SpaceJoyMod {} loaded (enabled={}, polymer={}, tacz={}, jade={}, everlastingabilities={}, buffmobs={}, iris={})",
+            LOGGER.info("SpaceJoyMod {} loaded (enabled={}, polymer={}, tacz={}, jade={}, everlastingabilities={}, buffmobs={}, iris={}, projecte={}, unbound={}, create={})",
                     version,
                     SpaceJoyConfig.isEnabled(),
                     CompatFlags.POLYMER_LOADED,
@@ -50,11 +53,15 @@ public class SpaceJoyMod implements ModInitializer {
                     CompatFlags.JADE_LOADED,
                     CompatFlags.EA_LOADED,
                     CompatFlags.BUFFMOBS_LOADED,
-                    CompatFlags.IRIS_LOADED);
+                    CompatFlags.IRIS_LOADED,
+                    CompatFlags.PROJECTE_LOADED,
+                    CompatFlags.UNBOUND_LOADED,
+                    CompatFlags.CREATE_LOADED);
         }
         MobGlow.init();
         EliteAbilityDrop.init();
         BuffMobsStateGuard.init();
+        EmcCompat.init();
         // 副手火把是纯客户端功能，不在这里注册（见 SpaceJoyClient）。
         SpaceJoyServerConfig.load();
         SpaceJoyNetwork.init();

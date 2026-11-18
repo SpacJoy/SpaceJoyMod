@@ -1,0 +1,193 @@
+{
+  "replace": false,
+  "comment": "SpaceJoyMod: seed EMC for Unbound base materials that have neither a ProjectEF-supported recipe nor a canonical tag value. Derived from worldgen rarity (placed_feature count) and aligned with ProjectEF's vanilla baselines (iron=256, gold=2048, diamond=8192). Everything else is left to ProjectEF's recipe graph.",
+  "values": {
+    "before": [
+      {
+        "type": "projecte:item",
+        "id": "unbound:ammonia_crystal",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:bismuth_crystal",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:black_diamond",
+        "emc_value": 32768
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:captive_ice",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:chorus_quartz",
+        "emc_value": 1024
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:condensed_void",
+        "emc_value": 2048
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:great_fire_rose",
+        "emc_value": 4096
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:heart_ice",
+        "emc_value": 4096
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:hive_amber",
+        "emc_value": 1024
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:inclusion_diamond",
+        "emc_value": 4096
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:iris_pigment",
+        "emc_value": 256
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:lens_crystal",
+        "emc_value": 16384
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:merope_dust",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:neutron_dust",
+        "emc_value": 1024
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:pallasite_olivine",
+        "emc_value": 1024
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:peleite",
+        "emc_value": 1024
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:perchlorate_salt",
+        "emc_value": 128
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:peridot",
+        "emc_value": 2048
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:phosphate_salt",
+        "emc_value": 128
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:raw_adamant",
+        "emc_value": 4096
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:raw_cinnabar",
+        "emc_value": 256
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:raw_dense_iron",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:raw_ilmenite",
+        "emc_value": 512
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:raw_iridium",
+        "emc_value": 8192
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:raw_osmiridium",
+        "emc_value": 2048
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:raw_tetrataenite",
+        "emc_value": 2048
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:raw_verdigris",
+        "emc_value": 256
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:raw_wraith_iron",
+        "emc_value": 1024
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:red_phosphorus",
+        "emc_value": 128
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:resonant_shard",
+        "emc_value": 2048
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:ringwoodite",
+        "emc_value": 1024
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:salamander_crystal",
+        "emc_value": 2048
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:soul_marrow",
+        "emc_value": 1024
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:spore_gem",
+        "emc_value": 2048
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:superionic_shard",
+        "emc_value": 2048
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:tholin_amber",
+        "emc_value": 2048
+      },
+      {
+        "type": "projecte:item",
+        "id": "unbound:uraninite",
+        "emc_value": 2048
+      }
+    ]
+  }
+}

@@ -17,6 +17,12 @@ public final class CompatFlags {
     /** simple-warp-tpa-home-back：路径点传送要复用它记 /back 返回点、走它的传送通道。 */
     public static final boolean SWTHB_LOADED = FabricLoader.getInstance().isModLoaded("simple-warp-tpa-home-back");
     public static final boolean MODMENU_LOADED = FabricLoader.getInstance().isModLoaded("modmenu");
+    /** ProjectEF：EMC 兼容的目标。它才是提供 EMC 系统的那个模组（ProjectE 的 26.3 移植）。 */
+    public static final boolean PROJECTE_LOADED = FabricLoader.getInstance().isModLoaded("projecte");
+    /** Unbound：Create 兼容配方 bug 的来源。 */
+    public static final boolean UNBOUND_LOADED = FabricLoader.getInstance().isModLoaded("unbound");
+    /** Create（本整合包是 zurrtum 的 Create Fly 分支）。 */
+    public static final boolean CREATE_LOADED = FabricLoader.getInstance().isModLoaded("create");
 
     private CompatFlags() {
     }
