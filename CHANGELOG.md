@@ -4,52 +4,48 @@
 
 ***
 
-# V0.23.6 (2026-11-18)
+# V0.23.7 (2026-11-18)
 
-**换方向修光影花屏：问题在 OIT 透明通道，不在 Iris 映射**\
-Full Changelog (相对于 0.23.5): [https://github.com/SpacJoy/SpaceJoyMod/compare/v0.23.5...v0.23.6](https://github.com/SpacJoy/SpaceJoyMod/compare/v0.23.5...v0.23.6)
+**修掉一条一直存在的 mod json 非法条目 —— 它让 mixin 配置没能完整加载**\
+Full Changelog (相对于 0.23.6): [https://github.com/SpacJoy/SpaceJoyMod/compare/v0.23.6...v0.23.7](https://github.com/SpacJoy/SpaceJoyMod/compare/v0.23.6...v0.23.7)
 
-## 🔍 之前为什么一直修不好
+## 🐛 根因
 
-前四版都在改 **Iris 的 shader 映射**（`built` / `assign` / `PROGRAMS`），但诊断日志证明：
-41 条 unbound 管线都正常走完了 `built`，`field_glow`/`field_tint` 也被成功拦下，
-**7 条 `fine` 匹配全部消失** —— 可画面照样花。
+日志里一直有这条，我之前漏看了：
 
-因为 **Iris 映射根本不是这条路径**。真正的原因是 MC 26.3 的 `RenderSetup` 里有两套独立管线：
-
-```java
-final RenderPipeline pipeline;        // 普通管线，Iris 会劫持
-final OitPipelineSet oitPipelineSet;  // OIT 管线集，Iris 完全不碰
+```
+The mod "spacejoy_mod" contains invalid entries in its mod json:
+- Unsupported root entry "projecte:recipe_type_mappers" at line 41 column 33
 ```
 
-**全包搜索确认 Iris 没有任何 OIT 适配**（`OitPipelineSet`/`OitStage` 只在 sodium 区块渲染和
-粒子引擎的 mixin 里各出现一次，与此无关）。而 Unbound 的特效全都挂了 OIT：
-`field_glow`→`OIT_ENERGY_SWIRL`、`field_tint`→`OIT_EYES`，`ray_*`/`boss_beam_*` 同理。
+**Fabric 的 mod json 顶层 key 不允许带冒号**。这个 key 是给 ProjectEF 的
+`AnnotationHelper` 读的，而它用的是 `FabricLoader` 的 `getCustomValue(key)` ——
+读的正是 `fabric.mod.json` 的 `custom` 段，所以正确位置在 `custom` 里，不是顶层。
 
-OIT 的 accumulate 阶段会往多个渲染目标写数据，光影包接管帧缓冲后不知道这些附加目标存在，
-读到的是未初始化内容 —— 就是屏幕上那些彩色放射条纹。
+这条错误**从 0.22 加入 EMC 兼容时就已经存在**，一直让整个 mod json 非法。
 
-## ✅ 这个假设能解释所有现象
+## 为什么这解释了前面几版的行为飘忽
 
-- **特定角度才出现**：OIT 依赖 depth bounds 阶段，视角变了深度关系就变
-- **拿在手上稳定出现**：手持渲染走独立 pass，OIT 状态固定
-- **外太空/其他星球正常**：那些维度没有光影生效，OIT 按原版跑
-- **换任何光影包都一样**：与具体包无关，是通用冲突
+- 0.23.3：`[unbound-field]` 日志正常出现（拦截生效）
+- 0.23.6：完全没有任何 `[unbound-field]` / `[unbound-oit]` 日志
 
-## ✨ 修法
+配置完全相同、代码只多了一个混入，行为却完全不同 —— 因为 mod json 解析失败会影响
+`mixins` 数组的处理，具体加载到哪一步是不确定的。
 
-在 `RenderKind.Builder#build()` 的 HEAD 把 `oit` 字段改成 `Oit.NONE`。
-`NONE` 在 `build()` 里走 `default` 分支（不调 `setOitPipelines`），产出的 `RenderType`
-天然是「无 OIT」的普通透明类型。
+**顺带说明：EMC 映射器（`projecte:recipe_type_mappers`）很可能也一直没生效过** ——
+那个 key 从来没被 Fabric 接受过。
 
-选这个注入点的理由：它是所有自定义 `RenderType` 的唯一出口（力场/射线/光束/天空全走它），
-一处覆盖全部；签名 `()Lnet/minecraft/client/renderer/rendertype/RenderType;`
-不含任何 Unbound 类型，不会有之前 `RenderCompat$Program` 那种描述符对不上的问题。
+## ✅ 修复
 
-## 🛠️ 顺带
+把它从顶层挪进 `custom` 段：
 
-- `UnboundFieldPipelineCompat` 的诊断日志收回 `debug` 级别（之前为了排查提到了 `info`，会刷屏）
-- OIT 修复的日志保留 `info`，方便下次确认它有没有生效
+```json
+"custom": {
+  "projecte:recipe_type_mappers": [
+    "net.spacejoy.mod.compat.emc.SpaceJoyRecipeTypeMapper"
+  ]
+}
+```
 
 <!-- @format -->
 
