@@ -579,6 +579,31 @@ public final class SpaceJoyConfigScreen {
         if (!ea) {
             category.addEntry(note(eb, K + "missing.everlastingabilities"));
         }
+
+        // 图腾换经验瓶：只依赖 EA，和上面的精英掉落是两条独立玩法。
+        category.addEntry(section(eb, K + "section.totemBottle"));
+        category.addEntry(gate(eb.startBooleanToggle(
+                        Component.translatable(K + "totemBottle"),
+                        SpaceJoyServerConfig.isTotemBottle())
+                .setDefaultValue(SpaceJoyServerConfig.DEFAULT_TOTEM_BOTTLE)
+                .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("totemBottle", String.valueOf(v)))
+                .setTooltip(tooltip(K + "totemBottle.tip", ea, "Everlasting Abilities"))
+                .build(), ea && SpaceJoyServerConfig.canEdit()));
+
+        category.addEntry(gate(eb.startIntSlider(
+                        Component.translatable(K + "totemBottleRatioPercent"),
+                        SpaceJoyServerConfig.getTotemBottleRatioPercent(),
+                        SpaceJoyServerConfig.MIN_TOTEM_BOTTLE_RATIO_PERCENT,
+                        SpaceJoyServerConfig.MAX_TOTEM_BOTTLE_RATIO_PERCENT)
+                .setDefaultValue(SpaceJoyServerConfig.DEFAULT_TOTEM_BOTTLE_RATIO_PERCENT)
+                .setTextGetter(v -> Component.translatable(K + "totemBottleRatioPercent.value", v))
+                .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("totemBottleRatioPercent", String.valueOf(v)))
+                .setTooltip(tooltip(K + "totemBottleRatioPercent.tip", ea, "Everlasting Abilities"))
+                .build(), ea && SpaceJoyServerConfig.canEdit()));
+
+        if (!ea) {
+            category.addEntry(note(eb, K + "missing.totemBottle"));
+        }
     }
 
     // -------------------------------------------------------------------------------------

@@ -108,6 +108,7 @@
   "spacejoy_mod.config.section.mobInfo": "Mob info",
   "spacejoy_mod.config.section.fix": "Mod fixes",
   "spacejoy_mod.config.section.elite": "Elite integration",
+  "spacejoy_mod.config.section.totemBottle": "Totem recycling",
   "spacejoy_mod.config.hideProjectEArmor": "Hide ProjectEF armor",
   "spacejoy_mod.config.hideProjectEArmor.tip": "Stops rendering the ProjectEF armor you wear. Visual only; protection is unchanged.",
   "spacejoy_mod.config.polymerRecipeFix": "Polymer recipe encoding fix",
@@ -262,5 +263,13 @@
   "spacejoy_mod.config.buffMobsStateTrimFactor": "Runtime trim trigger (multiple of the limit)",
   "spacejoy_mod.config.buffMobsStateTrimFactor.value": "%sx the limit",
   "spacejoy_mod.config.buffMobsStateTrimFactor.tip": "While running, trim back to the limit only once it reaches limit x this factor. 1 is the old behaviour.",
-  "spacejoy_mod.config.missing.buffmobsStateGuard": "BuffMobs is not installed, so there is no state table to trim."
+  "spacejoy_mod.config.missing.buffmobsStateGuard": "BuffMobs is not installed, so there is no state table to trim.",
+  "item.spacejoy_mod.ability_experience_bottle": "Ability Experience Bottle",
+  "item.spacejoy_mod.ability_experience_bottle.xp": "Holds %s experience",
+  "spacejoy_mod.config.totemBottle": "Totem to experience bottle",
+  "spacejoy_mod.config.totemBottle.tip": "Craft a single ability totem into a bottle holding its experience value.",
+  "spacejoy_mod.config.totemBottleRatioPercent": "Totem recycling ratio",
+  "spacejoy_mod.config.totemBottleRatioPercent.value": "%s%%",
+  "spacejoy_mod.config.totemBottleRatioPercent.tip": "Percentage of a totem's experience that ends up in the bottle. 100% matches Everlasting Abilities' own recycle value.",
+  "spacejoy_mod.config.missing.totemBottle": "Everlasting Abilities is not installed, so there are no totems to recycle."
 }

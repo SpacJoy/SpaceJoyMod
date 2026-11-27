@@ -32,7 +32,8 @@ public final class SpaceJoyClientNetwork {
                     payload.eliteAbilityDrop(), payload.eliteAbilityMinRarity(),
                     payload.polymerRecipeFix(), payload.taczConcurrencyFix(),
                     payload.quietDisconnectEncodeError(), payload.buffMobsStateGuard(),
-                    payload.buffMobsStateLimit(), payload.buffMobsStateTrimFactor());
+                    payload.buffMobsStateLimit(), payload.buffMobsStateTrimFactor(),
+                    payload.totemBottle(), payload.totemBottleRatioPercent());
             if (changed) {
                 // 权限变了：界面开着的话重建一次，让置灰状态立刻跟上，不用关掉重开。
                 // 必须在客户端线程改界面，收包是在网络线程。

@@ -51,6 +51,18 @@ public final class SpaceJoyServerConfig {
     public static final int MIN_BUFF_MOBS_STATE_TRIM_FACTOR = 1;
     public static final int MAX_BUFF_MOBS_STATE_TRIM_FACTOR = 16;
 
+    /** 能力图腾换经验瓶功能总开关。 */
+    public static final boolean DEFAULT_TOTEM_BOTTLE = true;
+    /**
+     * 图腾经验转换成瓶装经验的百分比：100 = 等价回收（与 EA 自己的回收折算一致）。
+     *
+     * <p>做成整数百分比而不是浮点：配置界面是滑块，浮点在 JSON 里还会带来
+     * 0.1+0.2 这类显示误差，百分比整数足够表达玩家想要的任何档位。
+     */
+    public static final int DEFAULT_TOTEM_BOTTLE_RATIO_PERCENT = 100;
+    public static final int MIN_TOTEM_BOTTLE_RATIO_PERCENT = 1;
+    public static final int MAX_TOTEM_BOTTLE_RATIO_PERCENT = 1000;
+
     private static boolean loaded;
     private static boolean waypointEnabled = DEFAULT_WAYPOINT_ENABLED;
     private static boolean eliteAbilityDrop = DEFAULT_ELITE_ABILITY_DROP;
@@ -61,6 +73,8 @@ public final class SpaceJoyServerConfig {
     private static boolean buffMobsStateGuard = DEFAULT_BUFF_MOBS_STATE_GUARD;
     private static int buffMobsStateLimit = DEFAULT_BUFF_MOBS_STATE_LIMIT;
     private static int buffMobsStateTrimFactor = DEFAULT_BUFF_MOBS_STATE_TRIM_FACTOR;
+    private static boolean totemBottle = DEFAULT_TOTEM_BOTTLE;
+    private static int totemBottleRatioPercent = DEFAULT_TOTEM_BOTTLE_RATIO_PERCENT;
     /** 客户端能不能改服务端设置（由 S2C 下发的 isOp 决定；单人默认 true）。 */
     private static boolean canEdit = true;
 
@@ -89,6 +103,9 @@ public final class SpaceJoyServerConfig {
                 buffMobsStateLimit = clampLimit(intOr(r, "buffMobsStateLimit", buffMobsStateLimit));
                 buffMobsStateTrimFactor = clampFactor(
                         intOr(r, "buffMobsStateTrimFactor", buffMobsStateTrimFactor));
+                totemBottle = bool(r, "totemBottle", totemBottle);
+                totemBottleRatioPercent = clampRatio(
+                        intOr(r, "totemBottleRatioPercent", totemBottleRatioPercent));
             }
             Path wp = dir().resolve(WP_FILE);
             if (Files.isRegularFile(wp)) {
@@ -123,6 +140,8 @@ public final class SpaceJoyServerConfig {
             r.addProperty("buffMobsStateGuard", buffMobsStateGuard);
             r.addProperty("buffMobsStateLimit", buffMobsStateLimit);
             r.addProperty("buffMobsStateTrimFactor", buffMobsStateTrimFactor);
+            r.addProperty("totemBottle", totemBottle);
+            r.addProperty("totemBottleRatioPercent", totemBottleRatioPercent);
             Files.writeString(dir().resolve(FILE), GSON.toJson(r));
 
             JsonObject w = new JsonObject();
@@ -163,6 +182,14 @@ public final class SpaceJoyServerConfig {
                     return;
                 }
             }
+            case "totemBottle" -> totemBottle = Boolean.parseBoolean(value);
+            case "totemBottleRatioPercent" -> {
+                try {
+                    totemBottleRatioPercent = clampRatio(Integer.parseInt(value));
+                } catch (NumberFormatException e) {
+                    return;
+                }
+            }
             default -> {
                 return;
             }
@@ -174,13 +201,15 @@ public final class SpaceJoyServerConfig {
         load();
         return new ConfigS2C(op, waypointEnabled, eliteAbilityDrop, eliteAbilityMinRarity,
                 polymerRecipeFix, taczConcurrencyFix, quietDisconnectEncodeError,
-                buffMobsStateGuard, buffMobsStateLimit, buffMobsStateTrimFactor);
+                buffMobsStateGuard, buffMobsStateLimit, buffMobsStateTrimFactor,
+                totemBottle, totemBottleRatioPercent);
     }
 
     /** 客户端收到 S2C：把服务端的值覆盖到本地，同时记住自己有没有权限改。 */
     public static synchronized void setFromS2C(boolean edit, boolean we, boolean ead,
                                                 String rarity, boolean prf, boolean tcf, boolean qdee,
-                                                boolean bsg, int bsl, int bstf) {
+                                                boolean bsg, int bsl, int bstf,
+                                                boolean tb, int tbr) {
         loaded = true;
         canEdit = edit;
         waypointEnabled = we;
@@ -192,6 +221,8 @@ public final class SpaceJoyServerConfig {
         buffMobsStateGuard = bsg;
         buffMobsStateLimit = clampLimit(bsl);
         buffMobsStateTrimFactor = clampFactor(bstf);
+        totemBottle = tb;
+        totemBottleRatioPercent = clampRatio(tbr);
     }
 
     public static synchronized void addWaypoint(String uuid, String dim, int x, int y, int z) {
@@ -247,6 +278,11 @@ public final class SpaceJoyServerConfig {
     private static int clampFactor(int v) {
         return Math.max(MIN_BUFF_MOBS_STATE_TRIM_FACTOR,
                 Math.min(MAX_BUFF_MOBS_STATE_TRIM_FACTOR, v));
+    }
+
+    private static int clampRatio(int v) {
+        return Math.max(MIN_TOTEM_BOTTLE_RATIO_PERCENT,
+                Math.min(MAX_TOTEM_BOTTLE_RATIO_PERCENT, v));
     }
 
     private static int intOr(JsonObject r, String k, int f) {
@@ -313,6 +349,18 @@ public final class SpaceJoyServerConfig {
     public static synchronized String getEliteAbilityMinRarityName() {
         load();
         return eliteAbilityMinRarity;
+    }
+
+    /** 能力图腾换经验瓶功能总开关（服务端权威）。 */
+    public static synchronized boolean isTotemBottle() {
+        load();
+        return totemBottle;
+    }
+
+    /** 图腾经验转换成瓶装经验的百分比，100 = 等价回收。 */
+    public static synchronized int getTotemBottleRatioPercent() {
+        load();
+        return totemBottleRatioPercent;
     }
 
     public static synchronized Rarity getEliteAbilityMinRarity() {

@@ -83,4 +83,23 @@ public final class EACompat {
                 .map(abilityType -> helpers.getTotem(new Ability(abilityType, 1)))
                 .orElse(ItemStack.EMPTY);
     }
+
+    /**
+     * 图腾里所有能力折算成的总经验，按 EA 自己的公式算。
+     *
+     * <p>直接用 {@code getExperience(Ability)}（= {@code xpPerLevelScaled × level}），
+     * 也就是玩家在 EA 界面里把能力退回去时能拿到的那个数。这样「图腾 → 经验瓶」
+     * 和 EA 自己的回收口径完全一致，不会出现同一张图腾两处换出不同经验的情况。
+     *
+     * <p>空图腾（没写能力数据）返回 0，调用方据此拒绝合成，避免刷出 0 经验的瓶子。
+     */
+    public static int getTotemExperience(ItemStack totem) {
+        var helpers = EverlastingAbilitiesInstance.MOD.getAbilityHelpers();
+        return helpers.getItemAbilityStore(totem)
+                .map(store -> store.getAbilities().stream()
+                        .filter(ability -> !ability.isEmpty())
+                        .mapToInt(helpers::getExperience)
+                        .sum())
+                .orElse(0);
+    }
 }

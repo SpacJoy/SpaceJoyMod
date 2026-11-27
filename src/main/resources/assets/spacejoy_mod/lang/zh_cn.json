@@ -108,6 +108,7 @@
   "spacejoy_mod.config.section.mobInfo": "生物信息",
   "spacejoy_mod.config.section.fix": "模组修复",
   "spacejoy_mod.config.section.elite": "精英联动",
+  "spacejoy_mod.config.section.totemBottle": "图腾回收",
   "spacejoy_mod.config.hideProjectEArmor": "隐藏 ProjectEF 盔甲",
   "spacejoy_mod.config.hideProjectEArmor.tip": "不渲染自己穿的 ProjectEF 盔甲。只影响画面，防护照旧。",
   "spacejoy_mod.config.polymerRecipeFix": "polymer 配方编码修复",
@@ -262,5 +263,13 @@
   "spacejoy_mod.config.buffMobsStateTrimFactor": "运行期裁剪触发倍数",
   "spacejoy_mod.config.buffMobsStateTrimFactor.value": "上限的 %s 倍",
   "spacejoy_mod.config.buffMobsStateTrimFactor.tip": "运行中涨到「上限 × 该倍数」才一次性裁回上限。1 为旧行为。",
-  "spacejoy_mod.config.missing.buffmobsStateGuard": "没装 BuffMobs，没有状态表可以裁剪。"
+  "spacejoy_mod.config.missing.buffmobsStateGuard": "没装 BuffMobs，没有状态表可以裁剪。",
+  "item.spacejoy_mod.ability_experience_bottle": "能力经验瓶",
+  "item.spacejoy_mod.ability_experience_bottle.xp": "内含 %s 点经验",
+  "spacejoy_mod.config.totemBottle": "能力图腾换经验瓶",
+  "spacejoy_mod.config.totemBottle.tip": "把一张能力图腾单独放进工作台，合成出一瓶对应经验的经验瓶。",
+  "spacejoy_mod.config.totemBottleRatioPercent": "图腾回收比例",
+  "spacejoy_mod.config.totemBottleRatioPercent.value": "%s%%",
+  "spacejoy_mod.config.totemBottleRatioPercent.tip": "图腾经验换算成瓶装经验的百分比。100% 与 EA 自己的回收折算一致。",
+  "spacejoy_mod.config.missing.totemBottle": "没装永恒能力，没有能力图腾可以回收。"
 }

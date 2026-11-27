@@ -16,7 +16,8 @@ public final class SpaceJoyPackets {
                             boolean polymerRecipeFix, boolean taczConcurrencyFix,
                             boolean quietDisconnectEncodeError,
                             boolean buffMobsStateGuard, int buffMobsStateLimit,
-                            int buffMobsStateTrimFactor)
+                            int buffMobsStateTrimFactor,
+                            boolean totemBottle, int totemBottleRatioPercent)
             implements CustomPacketPayload {
         public static final Type<ConfigS2C> TYPE =
                 new Type<>(Identifier.fromNamespaceAndPath("spacejoy_mod", "config_s2c"));
@@ -33,10 +34,13 @@ public final class SpaceJoyPackets {
                             buf.writeBoolean(p.buffMobsStateGuard);
                             buf.writeVarInt(p.buffMobsStateLimit);
                             buf.writeVarInt(p.buffMobsStateTrimFactor);
+                            buf.writeBoolean(p.totemBottle);
+                            buf.writeVarInt(p.totemBottleRatioPercent);
                         },
                         buf -> new ConfigS2C(buf.readBoolean(), buf.readBoolean(), buf.readBoolean(),
                                 buf.readUtf(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean(),
-                                buf.readBoolean(), buf.readVarInt(), buf.readVarInt()));
+                                buf.readBoolean(), buf.readVarInt(), buf.readVarInt(),
+                                buf.readBoolean(), buf.readVarInt()));
 
         @Override
         public Type<ConfigS2C> type() {

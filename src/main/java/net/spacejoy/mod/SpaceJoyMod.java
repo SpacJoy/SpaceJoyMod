@@ -8,6 +8,7 @@ import net.spacejoy.mod.compat.MobGlow;
 import net.spacejoy.mod.compat.emc.EmcCompat;
 import net.spacejoy.mod.config.SpaceJoyConfig;
 import net.spacejoy.mod.config.SpaceJoyServerConfig;
+import net.spacejoy.mod.feature.totem.TotemBottleRegistries;
 import net.spacejoy.mod.network.SpaceJoyNetwork;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -62,6 +63,9 @@ public class SpaceJoyMod implements ModInitializer {
         EliteAbilityDrop.init();
         BuffMobsStateGuard.init();
         EmcCompat.init();
+        // 图腾换经验瓶：注册物品、组件、配方序列化器。注册本身无条件（注册表是静态的），
+        // 是否真正生效由配方在匹配时判断，见 AbilityTotemRecycle / TotemBottleRecipe。
+        TotemBottleRegistries.init();
         // 副手火把是纯客户端功能，不在这里注册（见 SpaceJoyClient）。
         SpaceJoyServerConfig.load();
         SpaceJoyNetwork.init();
