@@ -159,6 +159,7 @@ public final class SpaceJoyConfigScreen {
      * 这几项都纯客户端，不依赖任何前置模组，所以一律不置灰。
      */
     private static void buildGeneral(ConfigCategory category, ConfigEntryBuilder eb) {
+        category.addEntry(section(eb, K + "section.mod"));
         category.addEntry(toggle(eb, K + "enabled", SpaceJoyConfig.isEnabled(),
                 SpaceJoyConfig.DEFAULT_ENABLED,
                 SpaceJoyConfig::setEnabled, K + "enabled.tip"));
@@ -209,168 +210,177 @@ public final class SpaceJoyConfigScreen {
     // -------------------------------------------------------------------------------------
 
     private static void buildFixes(ConfigCategory category, ConfigEntryBuilder eb, boolean iris) {
-        // 合并进「兼容」页后，先说明这一段是修 bug，下面那一段才是联动玩法。
-        category.addEntry(section(eb, K + "section.fix"));
+        // 按「修的是哪一类问题」分三组，而不是按前置模组：TaCZ 的并发修复和弹药堆叠
+        // 一个是性能一个是数值，塞进同一个「TaCZ」组里反而更难找。每组只在至少装了一个
+        // 相关前置时才出现，默认折叠；一个前置都没装的组整组不显示，不再在页尾堆
+        // 「没装 XX」的提示 —— 看不到比看到一行灰字干净。
         boolean polymer = CompatFlags.POLYMER_LOADED;
-        category.addEntry(gate(eb.startBooleanToggle(
-                        Component.translatable(K + "polymerRecipeFix"),
-                        SpaceJoyServerConfig.isPolymerRecipeFix())
-                .setDefaultValue(SpaceJoyServerConfig.DEFAULT_POLYMER_RECIPE_FIX)
-                .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("polymerRecipeFix", String.valueOf(v)))
-                .setTooltip(tooltip(K + "polymerRecipeFix.tip", polymer, "polymer-core"))
-                .build(), polymer && SpaceJoyServerConfig.canEdit()));
-
         boolean tacz = CompatFlags.TACZ_LOADED;
-        category.addEntry(gate(eb.startBooleanToggle(
-                        Component.translatable(K + "taczConcurrencyFix"),
-                        SpaceJoyServerConfig.isTaczConcurrencyFix())
-                .setDefaultValue(SpaceJoyServerConfig.DEFAULT_TACZ_CONCURRENCY_FIX)
-                .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("taczConcurrencyFix", String.valueOf(v)))
-                .setTooltip(tooltip(K + "taczConcurrencyFix.tip", tacz, "TaCZ"))
-                .build(), tacz && SpaceJoyServerConfig.canEdit()));
-
-        category.addEntry(gate(eb.startBooleanToggle(
-                        Component.translatable(K + "irisOutlineFix"),
-                        SpaceJoyConfig.isIrisOutlineFix())
-                .setDefaultValue(SpaceJoyConfig.DEFAULT_IRIS_OUTLINE_FIX)
-                .setSaveConsumer(SpaceJoyConfig::setIrisOutlineFix)
-                .setTooltip(tooltip(K + "irisOutlineFix.tip", iris, "Iris"))
-                .build(), iris));
-
-        // BuffMobs 状态表裁剪：开关 + 上限 + 触发倍数是一组，单独看没意义，所以紧挨着放。
-        // 后两项都会写进服务端配置并广播，所以同样要按 canEdit 置灰。
         boolean buffmobs = CompatFlags.BUFFMOBS_LOADED;
-        category.addEntry(gate(eb.startBooleanToggle(
-                        Component.translatable(K + "buffMobsStateGuard"),
-                        SpaceJoyServerConfig.isBuffMobsStateGuard())
-                .setDefaultValue(SpaceJoyServerConfig.DEFAULT_BUFF_MOBS_STATE_GUARD)
-                .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("buffMobsStateGuard", String.valueOf(v)))
-                .setTooltip(tooltip(K + "buffMobsStateGuard.tip", buffmobs, "BuffMobs"))
-                .build(), buffmobs && SpaceJoyServerConfig.canEdit()));
-
-        category.addEntry(gate(eb.startIntSlider(
-                        Component.translatable(K + "buffMobsStateLimit"),
-                        SpaceJoyServerConfig.getBuffMobsStateLimit(),
-                        SpaceJoyServerConfig.MIN_BUFF_MOBS_STATE_LIMIT,
-                        SpaceJoyServerConfig.MAX_BUFF_MOBS_STATE_LIMIT)
-                .setDefaultValue(SpaceJoyServerConfig.DEFAULT_BUFF_MOBS_STATE_LIMIT)
-                .setTextGetter(v -> Component.translatable(K + "buffMobsStateLimit.value", v))
-                .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("buffMobsStateLimit", String.valueOf(v)))
-                .setTooltip(tooltip(K + "buffMobsStateLimit.tip", buffmobs, "BuffMobs"))
-                .build(), buffmobs && SpaceJoyServerConfig.canEdit()));
-
-        // 范围只有 1~16，滑块最直观：拖到 1 就是一过上限就裁（旧行为）。
-        category.addEntry(gate(eb.startIntSlider(
-                        Component.translatable(K + "buffMobsStateTrimFactor"),
-                        SpaceJoyServerConfig.getBuffMobsStateTrimFactor(),
-                        SpaceJoyServerConfig.MIN_BUFF_MOBS_STATE_TRIM_FACTOR,
-                        SpaceJoyServerConfig.MAX_BUFF_MOBS_STATE_TRIM_FACTOR)
-                .setDefaultValue(SpaceJoyServerConfig.DEFAULT_BUFF_MOBS_STATE_TRIM_FACTOR)
-                .setTextGetter(v -> Component.translatable(K + "buffMobsStateTrimFactor.value", v))
-                .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("buffMobsStateTrimFactor", String.valueOf(v)))
-                .setTooltip(tooltip(K + "buffMobsStateTrimFactor.tip", buffmobs, "BuffMobs"))
-                .build(), buffmobs && SpaceJoyServerConfig.canEdit()));
-
-        // Unbound 的 Create 兼容配方修复。不需要 Create 也照样显示：
-        // 混入确实要两者都在才激活，但玩家看到一条「已开启」比看到「这项不存在」更容易理解。
         boolean unbound = CompatFlags.UNBOUND_LOADED;
-        category.addEntry(gate(eb.startBooleanToggle(
-                        Component.translatable(K + "unboundCreateRecipeFix"),
-                        SpaceJoyConfig.isUnboundCreateRecipeFix())
-                .setDefaultValue(SpaceJoyConfig.DEFAULT_UNBOUND_CREATE_RECIPE_FIX)
-                .setSaveConsumer(SpaceJoyConfig::setUnboundCreateRecipeFix)
-                .setTooltip(tooltip(K + "unboundCreateRecipeFix.tip", unbound, "Unbound"))
-                .build(), unbound));
-
-
-
-        // Create 同步数据 NPE 防护：掉落物品时对未注册的实体调 get 会崩。
         boolean create = CompatFlags.CREATE_LOADED;
-        category.addEntry(gate(eb.startBooleanToggle(
-                        Component.translatable(K + "createEntryNullGuard"),
-                        SpaceJoyConfig.isCreateEntryNullGuard())
-                .setDefaultValue(SpaceJoyConfig.DEFAULT_CREATE_ENTRY_NULL_GUARD)
-                .setSaveConsumer(SpaceJoyConfig::setCreateEntryNullGuard)
-                .setTooltip(tooltip(K + "createEntryNullGuard.tip", create, "Create"))
-                .build(), create));
-
-        // Sodium 的 NVIDIA workaround 摘除：性能实验，关掉即回退 Sodium 原行为。
         boolean sodium = CompatFlags.SODIUM_LOADED;
-        category.addEntry(gate(eb.startBooleanToggle(
-                        Component.translatable(K + "sodiumNvidiaWorkaroundRemoval"),
-                        SpaceJoyConfig.isSodiumNvidiaWorkaroundRemoval())
-                .setDefaultValue(SpaceJoyConfig.DEFAULT_SODIUM_NVIDIA_WORKAROUND_REMOVAL)
-                .setSaveConsumer(SpaceJoyConfig::setSodiumNvidiaWorkaroundRemoval)
-                .setTooltip(tooltip(K + "sodiumNvidiaWorkaroundRemoval.tip", sodium, "Sodium"))
-                .build(), sodium));
-
-        // Punchy 黑名单剪枝：去掉未安装模组的死条目，省每帧的线性扫描。
         boolean punchy = CompatFlags.PUNCHY_LOADED;
-        category.addEntry(gate(eb.startBooleanToggle(
-                        Component.translatable(K + "punchyBlacklistPrune"),
-                        SpaceJoyConfig.isPunchyBlacklistPrune())
-                .setDefaultValue(SpaceJoyConfig.DEFAULT_PUNCHY_BLACKLIST_PRUNE)
-                .setSaveConsumer(SpaceJoyConfig::setPunchyBlacklistPrune)
-                .setTooltip(tooltip(K + "punchyBlacklistPrune.tip", punchy, "Punchy"))
-                .build(), punchy));
-
-        // EMC 兼容：把 Create / Unbound 的机器配方教给 ProjectEF，再补基础材料的种子值。
         boolean projecte = CompatFlags.PROJECTE_LOADED;
-        category.addEntry(gate(eb.startBooleanToggle(
-                        Component.translatable(K + "projecteEmcCompat"),
-                        SpaceJoyConfig.isProjecteEmcCompat())
-                .setDefaultValue(SpaceJoyConfig.DEFAULT_PROJECTE_EMC_COMPAT)
-                .setSaveConsumer(SpaceJoyConfig::setProjecteEmcCompat)
-                .setTooltip(tooltip(K + "projecteEmcCompat.tip", projecte, "ProjectEF"))
-                .build(), projecte));
+        boolean canEdit = SpaceJoyServerConfig.canEdit();
 
-        // TaCZ 弹药 EMC：单独一条，想让子弹一文不值时只关这个。
-        category.addEntry(gate(eb.startBooleanToggle(
-                        Component.translatable(K + "taczAmmoEmc"),
-                        SpaceJoyConfig.isTaczAmmoEmc())
-                .setDefaultValue(SpaceJoyConfig.DEFAULT_TACZ_AMMO_EMC)
-                .setSaveConsumer(SpaceJoyConfig::setTaczAmmoEmc)
-                .setTooltip(tooltip(K + "taczAmmoEmc.tip", projecte && tacz, "ProjectEF 和 TaCZ"))
-                .build(), projecte && tacz));
+        // ---- 渲染 ----
+        SubCategoryBuilder rendering = eb.startSubCategory(Component.translatable(K + "section.compat.rendering"))
+                .setExpanded(false);
+        if (iris) {
+            rendering.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "irisOutlineFix"),
+                            SpaceJoyConfig.isIrisOutlineFix())
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_IRIS_OUTLINE_FIX)
+                    .setSaveConsumer(SpaceJoyConfig::setIrisOutlineFix)
+                    .setTooltip(Component.translatable(K + "irisOutlineFix.tip"))
+                    .build(), iris));
+        }
+        if (sodium) {
+            rendering.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "sodiumNvidiaWorkaroundRemoval"),
+                            SpaceJoyConfig.isSodiumNvidiaWorkaroundRemoval())
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_SODIUM_NVIDIA_WORKAROUND_REMOVAL)
+                    .setSaveConsumer(SpaceJoyConfig::setSodiumNvidiaWorkaroundRemoval)
+                    .setTooltip(Component.translatable(K + "sodiumNvidiaWorkaroundRemoval.tip"))
+                    .build(), sodium));
+        }
+        if (!rendering.isEmpty()) {
+            category.addEntry(rendering.build());
+        }
 
-        // TaCZ 弹药堆叠上限：接管枪包里那个 clamp 之后的最终值。
-        category.addEntry(gate(eb.startBooleanToggle(
-                        Component.translatable(K + "taczAmmoStackOverride"),
-                        SpaceJoyConfig.isTaczAmmoStackOverride())
-                .setDefaultValue(SpaceJoyConfig.DEFAULT_TACZ_AMMO_STACK_OVERRIDE)
-                .setSaveConsumer(SpaceJoyConfig::setTaczAmmoStackOverride)
-                .setTooltip(tooltip(K + "taczAmmoStackOverride.tip", tacz, "TaCZ"))
-                .build(), tacz));
-        category.addEntry(gate(eb.startIntSlider(
-                        Component.translatable(K + "taczAmmoStackSize"),
-                        SpaceJoyConfig.getTaczAmmoStackSize(),
-                        SpaceJoyConfig.MIN_TACZ_AMMO_STACK_SIZE, SpaceJoyConfig.MAX_TACZ_AMMO_STACK_SIZE)
-                .setDefaultValue(SpaceJoyConfig.DEFAULT_TACZ_AMMO_STACK_SIZE)
-                .setTextGetter(v -> Component.translatable(K + "taczAmmoStackSize.value", v))
-                .setSaveConsumer(SpaceJoyConfig::setTaczAmmoStackSize)
-                .setTooltip(Component.translatable(K + "taczAmmoStackSize.tip"))
-                .build(), tacz));
+        // ---- 性能 ----
+        SubCategoryBuilder performance = eb.startSubCategory(Component.translatable(K + "section.compat.performance"))
+                .setExpanded(false);
+        if (buffmobs) {
+            // BuffMobs 状态表裁剪：开关 + 上限 + 触发倍数是一组，单独看没意义，所以紧挨着放。
+            // 三项都写服务端配置并广播，所以同样要按 canEdit 置灰。
+            performance.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "buffMobsStateGuard"),
+                            SpaceJoyServerConfig.isBuffMobsStateGuard())
+                    .setDefaultValue(SpaceJoyServerConfig.DEFAULT_BUFF_MOBS_STATE_GUARD)
+                    .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("buffMobsStateGuard", String.valueOf(v)))
+                    .setTooltip(Component.translatable(K + "buffMobsStateGuard.tip"))
+                    .build(), buffmobs && canEdit));
+            performance.add(gate(eb.startIntSlider(
+                            Component.translatable(K + "buffMobsStateLimit"),
+                            SpaceJoyServerConfig.getBuffMobsStateLimit(),
+                            SpaceJoyServerConfig.MIN_BUFF_MOBS_STATE_LIMIT,
+                            SpaceJoyServerConfig.MAX_BUFF_MOBS_STATE_LIMIT)
+                    .setDefaultValue(SpaceJoyServerConfig.DEFAULT_BUFF_MOBS_STATE_LIMIT)
+                    .setTextGetter(v -> Component.translatable(K + "buffMobsStateLimit.value", v))
+                    .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("buffMobsStateLimit", String.valueOf(v)))
+                    .setTooltip(Component.translatable(K + "buffMobsStateLimit.tip"))
+                    .build(), buffmobs && canEdit));
+            // 范围只有 1~16，滑块最直观：拖到 1 就是一过上限就裁（旧行为）。
+            performance.add(gate(eb.startIntSlider(
+                            Component.translatable(K + "buffMobsStateTrimFactor"),
+                            SpaceJoyServerConfig.getBuffMobsStateTrimFactor(),
+                            SpaceJoyServerConfig.MIN_BUFF_MOBS_STATE_TRIM_FACTOR,
+                            SpaceJoyServerConfig.MAX_BUFF_MOBS_STATE_TRIM_FACTOR)
+                    .setDefaultValue(SpaceJoyServerConfig.DEFAULT_BUFF_MOBS_STATE_TRIM_FACTOR)
+                    .setTextGetter(v -> Component.translatable(K + "buffMobsStateTrimFactor.value", v))
+                    .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("buffMobsStateTrimFactor", String.valueOf(v)))
+                    .setTooltip(Component.translatable(K + "buffMobsStateTrimFactor.tip"))
+                    .build(), buffmobs && canEdit));
+        }
+        if (punchy) {
+            // Punchy 黑名单剪枝：去掉未安装模组的死条目，省每帧的线性扫描。
+            performance.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "punchyBlacklistPrune"),
+                            SpaceJoyConfig.isPunchyBlacklistPrune())
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_PUNCHY_BLACKLIST_PRUNE)
+                    .setSaveConsumer(SpaceJoyConfig::setPunchyBlacklistPrune)
+                    .setTooltip(Component.translatable(K + "punchyBlacklistPrune.tip"))
+                    .build(), punchy));
+        }
+        if (tacz) {
+            performance.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "taczConcurrencyFix"),
+                            SpaceJoyServerConfig.isTaczConcurrencyFix())
+                    .setDefaultValue(SpaceJoyServerConfig.DEFAULT_TACZ_CONCURRENCY_FIX)
+                    .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("taczConcurrencyFix", String.valueOf(v)))
+                    .setTooltip(Component.translatable(K + "taczConcurrencyFix.tip"))
+                    .build(), tacz && canEdit));
+        }
+        if (polymer) {
+            performance.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "polymerRecipeFix"),
+                            SpaceJoyServerConfig.isPolymerRecipeFix())
+                    .setDefaultValue(SpaceJoyServerConfig.DEFAULT_POLYMER_RECIPE_FIX)
+                    .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("polymerRecipeFix", String.valueOf(v)))
+                    .setTooltip(Component.translatable(K + "polymerRecipeFix.tip"))
+                    .build(), polymer && canEdit));
+        }
+        if (!performance.isEmpty()) {
+            category.addEntry(performance.build());
+        }
 
-        if (!polymer) {
-            category.addEntry(note(eb, K + "missing.polymer"));
+        // ---- 物品与配方 ----
+        SubCategoryBuilder items = eb.startSubCategory(Component.translatable(K + "section.compat.items"))
+                .setExpanded(false);
+        // Unbound 的 Create 兼容配方修复。只要求装了 Unbound 就显示：
+        // 混入确实要两者都在才激活，但只看 Unbound，装了 Create 的人不用翻两层才找到它。
+        if (unbound) {
+            items.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "unboundCreateRecipeFix"),
+                            SpaceJoyConfig.isUnboundCreateRecipeFix())
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_UNBOUND_CREATE_RECIPE_FIX)
+                    .setSaveConsumer(SpaceJoyConfig::setUnboundCreateRecipeFix)
+                    .setTooltip(tooltip(K + "unboundCreateRecipeFix.tip", create, "Create"))
+                    .build(), unbound));
         }
-        if (!tacz) {
-            category.addEntry(note(eb, K + "missing.tacz"));
+        if (create) {
+            // Create 同步数据 NPE 防护：掉落物品时对未注册的实体调 get 会崩。
+            items.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "createEntryNullGuard"),
+                            SpaceJoyConfig.isCreateEntryNullGuard())
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_CREATE_ENTRY_NULL_GUARD)
+                    .setSaveConsumer(SpaceJoyConfig::setCreateEntryNullGuard)
+                    .setTooltip(Component.translatable(K + "createEntryNullGuard.tip"))
+                    .build(), create));
         }
-        if (!projecte) {
-            category.addEntry(note(eb, K + "missing.projecte"));
+        if (projecte) {
+            // EMC 兼容：把 Create / Unbound 的机器配方教给 ProjectEF，再补基础材料的种子值。
+            items.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "projecteEmcCompat"),
+                            SpaceJoyConfig.isProjecteEmcCompat())
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_PROJECTE_EMC_COMPAT)
+                    .setSaveConsumer(SpaceJoyConfig::setProjecteEmcCompat)
+                    .setTooltip(Component.translatable(K + "projecteEmcCompat.tip"))
+                    .build(), projecte));
+            // TaCZ 弹药 EMC：单独一条，想让子弹一文不值时只关这个。
+            if (tacz) {
+                items.add(gate(eb.startBooleanToggle(
+                                Component.translatable(K + "taczAmmoEmc"),
+                                SpaceJoyConfig.isTaczAmmoEmc())
+                        .setDefaultValue(SpaceJoyConfig.DEFAULT_TACZ_AMMO_EMC)
+                        .setSaveConsumer(SpaceJoyConfig::setTaczAmmoEmc)
+                        .setTooltip(Component.translatable(K + "taczAmmoEmc.tip"))
+                        .build(), projecte && tacz));
+            }
         }
-        if (!iris) {
-            category.addEntry(note(eb, K + "missing.iris"));
+        if (tacz) {
+            // TaCZ 弹药堆叠上限：接管枪包里那个 clamp 之后的最终值。
+            items.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "taczAmmoStackOverride"),
+                            SpaceJoyConfig.isTaczAmmoStackOverride())
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_TACZ_AMMO_STACK_OVERRIDE)
+                    .setSaveConsumer(SpaceJoyConfig::setTaczAmmoStackOverride)
+                    .setTooltip(Component.translatable(K + "taczAmmoStackOverride.tip"))
+                    .build(), tacz));
+            items.add(gate(eb.startIntSlider(
+                            Component.translatable(K + "taczAmmoStackSize"),
+                            SpaceJoyConfig.getTaczAmmoStackSize(),
+                            SpaceJoyConfig.MIN_TACZ_AMMO_STACK_SIZE, SpaceJoyConfig.MAX_TACZ_AMMO_STACK_SIZE)
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_TACZ_AMMO_STACK_SIZE)
+                    .setTextGetter(v -> Component.translatable(K + "taczAmmoStackSize.value", v))
+                    .setSaveConsumer(SpaceJoyConfig::setTaczAmmoStackSize)
+                    .setTooltip(Component.translatable(K + "taczAmmoStackSize.tip"))
+                    .build(), tacz));
         }
-        if (!buffmobs) {
-            category.addEntry(note(eb, K + "missing.buffmobsStateGuard"));
-        }
-        if (!sodium) {
-            category.addEntry(note(eb, K + "missing.sodium"));
-        }
-        if (!punchy) {
-            category.addEntry(note(eb, K + "missing.punchy"));
+        if (!items.isEmpty()) {
+            category.addEntry(items.build());
         }
     }
 
@@ -568,7 +578,7 @@ public final class SpaceJoyConfigScreen {
 
     private static void buildFeatures(ConfigCategory category, ConfigEntryBuilder eb,
                                       boolean ea, boolean jade) {
-        // ---- 生物信息 ----
+        // ---- 永恒能力 ----
         category.addEntry(section(eb, K + "section.mobInfo"));
         boolean jadeOk = jade && ea;
         category.addEntry(gate(eb.startBooleanToggle(
@@ -606,6 +616,12 @@ public final class SpaceJoyConfigScreen {
                 .setTooltip(tooltip(K + "mobLabelDistance.tip", ea, "Everlasting Abilities"))
                 .build(), ea));
 
+        // ---- 装备 ----
+        category.addEntry(section(eb, K + "section.equipment"));
+        category.addEntry(toggle(eb, K + "autoSwitchElytra", SpaceJoyConfig.isAutoSwitchElytra(),
+                SpaceJoyConfig.DEFAULT_AUTO_SWITCH_ELYTRA,
+                SpaceJoyConfig::setAutoSwitchElytra, K + "autoSwitchElytra.tip"));
+
         // 副手火把保留：不依赖任何前置模组，原版火把就能用，所以不置灰。
         category.addEntry(eb.startBooleanToggle(
                         Component.translatable(K + "offhandTorchGuard"),
@@ -614,7 +630,6 @@ public final class SpaceJoyConfigScreen {
                 .setSaveConsumer(SpaceJoyConfig::setOffhandTorchGuard)
                 .setTooltip(Component.translatable(K + "offhandTorchGuard.tip"))
                 .build());
-
         // 用输入框而不是滑块：-1（永远保留）到 16 之间是 18 个整数，滑块拖动很难停在 -1 上。
         category.addEntry(eb.startIntField(
                         Component.translatable(K + "offhandTorchKeepCount"),
@@ -626,24 +641,11 @@ public final class SpaceJoyConfigScreen {
                 .setTooltip(Component.translatable(K + "offhandTorchKeepCount.tip"))
                 .build());
 
-        // ---- 装备 ----
-        category.addEntry(section(eb, K + "section.equipment"));
-        category.addEntry(toggle(eb, K + "autoSwitchElytra", SpaceJoyConfig.isAutoSwitchElytra(),
-                SpaceJoyConfig.DEFAULT_AUTO_SWITCH_ELYTRA,
-                SpaceJoyConfig::setAutoSwitchElytra, K + "autoSwitchElytra.tip"));
-
         // ---- 旁观 ----
         category.addEntry(section(eb, K + "section.spectator"));
         category.addEntry(toggle(eb, K + "spectatorTeleport", SpaceJoyConfig.isSpectatorTeleport(),
                 SpaceJoyConfig.DEFAULT_SPECTATOR_TELEPORT,
                 SpaceJoyConfig::setSpectatorTeleport, K + "spectatorTeleport.tip"));
-
-        if (!ea) {
-            category.addEntry(note(eb, K + "missing.everlastingabilities"));
-        }
-        if (!jade) {
-            category.addEntry(note(eb, K + "missing.jade"));
-        }
     }
 
     // -------------------------------------------------------------------------------------
@@ -654,15 +656,16 @@ public final class SpaceJoyConfigScreen {
      * BuffMobs 精英 × Everlasting Abilities：精英死时必掉一个高稀有度能力图腾。
      *
      * <p>两个前置都要：没有 BuffMobs 就没有「精英」这个身份可判断，没有 EA 就没有能力图腾可掉。
-     * 缺任意一个就把这一页的开关全置灰，并在页面底部说明缺什么。
+     * 缺任意一个这一节整个不出现，不再用置灰加提示占着页面。
      */
     private static void buildIntegration(ConfigCategory category, ConfigEntryBuilder eb, boolean ea) {
         boolean buffMobs = CompatFlags.BUFFMOBS_LOADED;
         boolean ok = ea && buffMobs;
 
-        // 上面是「修别人的 bug」，这里是「两个模组配合起来的玩法」，合并成一页后要分开。
-        category.addEntry(section(eb, K + "section.elite"));
-        category.addEntry(gate(eb.startBooleanToggle(
+        if (ea && buffMobs) {
+            // 上面是「修别人的 bug」，这里是「两个模组配合起来的玩法」，合并成一页后要分开。
+            category.addEntry(section(eb, K + "section.elite"));
+            category.addEntry(gate(eb.startBooleanToggle(
                         Component.translatable(K + "eliteAbilityDrop"),
                         SpaceJoyServerConfig.isEliteAbilityDrop())
                 .setDefaultValue(SpaceJoyServerConfig.DEFAULT_ELITE_ABILITY_DROP)
@@ -670,7 +673,7 @@ public final class SpaceJoyConfigScreen {
                 .setTooltip(tooltip(K + "eliteAbilityDrop.tip", ok, "BuffMobs + Everlasting Abilities"))
                 .build(), ok && SpaceJoyServerConfig.canEdit()));
 
-        category.addEntry(gate(eb.startEnumSelector(
+            category.addEntry(gate(eb.startEnumSelector(
                         Component.translatable(K + "eliteAbilityMinRarity"),
                         Rarity.class, SpaceJoyServerConfig.getEliteAbilityMinRarity())
                 .setDefaultValue(Rarity.RARE)
@@ -679,17 +682,12 @@ public final class SpaceJoyConfigScreen {
                 .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("eliteAbilityMinRarity", ((Enum<?>) v).name()))
                 .setTooltip(tooltip(K + "eliteAbilityMinRarity.tip", ok, "BuffMobs + Everlasting Abilities"))
                 .build(), ok && SpaceJoyServerConfig.canEdit()));
-
-        if (!buffMobs) {
-            category.addEntry(note(eb, K + "missing.buffmobs"));
-        }
-        if (!ea) {
-            category.addEntry(note(eb, K + "missing.everlastingabilities"));
         }
 
         // 图腾换经验瓶：只依赖 EA，和上面的精英掉落是两条独立玩法。
-        category.addEntry(section(eb, K + "section.totemBottle"));
-        category.addEntry(gate(eb.startBooleanToggle(
+        if (ea) {
+            category.addEntry(section(eb, K + "section.totemBottle"));
+            category.addEntry(gate(eb.startBooleanToggle(
                         Component.translatable(K + "totemBottle"),
                         SpaceJoyServerConfig.isTotemBottle())
                 .setDefaultValue(SpaceJoyServerConfig.DEFAULT_TOTEM_BOTTLE)
@@ -697,7 +695,7 @@ public final class SpaceJoyConfigScreen {
                 .setTooltip(tooltip(K + "totemBottle.tip", ea, "Everlasting Abilities"))
                 .build(), ea && SpaceJoyServerConfig.canEdit()));
 
-        category.addEntry(gate(eb.startIntSlider(
+            category.addEntry(gate(eb.startIntSlider(
                         Component.translatable(K + "totemBottleRatioPercent"),
                         SpaceJoyServerConfig.getTotemBottleRatioPercent(),
                         SpaceJoyServerConfig.MIN_TOTEM_BOTTLE_RATIO_PERCENT,
@@ -707,9 +705,6 @@ public final class SpaceJoyConfigScreen {
                 .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("totemBottleRatioPercent", String.valueOf(v)))
                 .setTooltip(tooltip(K + "totemBottleRatioPercent.tip", ea, "Everlasting Abilities"))
                 .build(), ea && SpaceJoyServerConfig.canEdit()));
-
-        if (!ea) {
-            category.addEntry(note(eb, K + "missing.totemBottle"));
         }
     }
 
