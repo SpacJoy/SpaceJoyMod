@@ -3,8 +3,10 @@ package net.spacejoy.mod.mixin;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.Weapon;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.spacejoy.mod.CompatFlags;
@@ -106,12 +108,21 @@ public abstract class MixinMinecraftMeleeAssist {
                 SpaceJoyConfig.isMeleeAssistThruWalls());
     }
 
-    /** 近战武器 = 带 WEAPON 组件且每次攻击的物品耐久消耗大于 1。 */
+    /**
+     * 近战武器 = 主手装备后攻击伤害高于空手（1.0）的物品。
+     *
+     * <p>不能靠 {@code DataComponents.WEAPON} 判：26.3 里那个组件只挂在重锤和三叉戟上，而且
+     * {@code itemDamagePerAttack} 都是 1；剑、斧等常规武器根本没有这个组件。攻击伤害是所有武器共有的属性，
+     * 镐、铲、锄和空手一样是 1，正好被这个阈值挡在外面。
+     */
     private static boolean spacejoy$isMeleeWeapon(ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
         }
-        Weapon weapon = stack.get(DataComponents.WEAPON);
-        return weapon != null && weapon.itemDamagePerAttack() > 1;
+        ItemAttributeModifiers modifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS);
+        if (modifiers == null) {
+            return false;
+        }
+        return modifiers.compute(Attributes.ATTACK_DAMAGE, 0.0, EquipmentSlot.MAINHAND) > 1.0;
     }
 }
