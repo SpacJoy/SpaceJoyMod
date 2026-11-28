@@ -4,6 +4,19 @@
 
 ***
 
+# V0.32.1 (2026-11-29)
+
+**修复 0.32.0 语言文件末尾多一个逗号，导致整个游戏的语言全部加载失败**
+
+Full Changelog (相对于 0.32.0): [v0.32.0...v0.32.1](https://github.com/SpacJoy/SpaceJoyMod/compare/v0.32.0...v0.32.1)
+
+## 🐛 修复
+
+- **语言文件末尾多逗号**：0.32.0 清理兼容页的废弃翻译键时，把 `zh_cn.json` 和 `en_us.json` 最后一行末尾的逗号留下了。游戏的 Gson 是严格模式，拒绝尾逗号，于是两个语言文件一起解析失败（日志里是 `Unable to load languages: [en_us, zh_cn]`），主菜单全是裸键和英文。现在去掉逗号，并把校验换成严格 JSON 解析（之前的 PowerShell `ConvertFrom-Json` 容忍尾逗号，放过了这个错误）。
+- **验证**：启动游戏，主菜单和 Mod Menu 按钮恢复中文；日志里不再有 `Unable to load languages`。
+
+***
+
 # V0.32.0 (2026-11-29)
 
 **配置页：通用、玩法、兼容三页按用途重新分组**

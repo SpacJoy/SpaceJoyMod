@@ -297,5 +297,5 @@
   "spacejoy_mod.config.totemBottle.tip": "Craft a single ability totem into a bottle holding its experience value.",
   "spacejoy_mod.config.totemBottleRatioPercent": "Totem recycling ratio",
   "spacejoy_mod.config.totemBottleRatioPercent.value": "%s%%",
-  "spacejoy_mod.config.totemBottleRatioPercent.tip": "Percentage of a totem's experience that ends up in the bottle. 100% matches Everlasting Abilities' own recycle value.",
+  "spacejoy_mod.config.totemBottleRatioPercent.tip": "Percentage of a totem's experience that ends up in the bottle. 100% matches Everlasting Abilities' own recycle value."
 }

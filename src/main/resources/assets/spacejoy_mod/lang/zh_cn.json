@@ -297,5 +297,5 @@
   "spacejoy_mod.config.totemBottle.tip": "把一张能力图腾单独放进工作台，合成出一瓶对应经验的经验瓶。",
   "spacejoy_mod.config.totemBottleRatioPercent": "图腾回收比例",
   "spacejoy_mod.config.totemBottleRatioPercent.value": "%s%%",
-  "spacejoy_mod.config.totemBottleRatioPercent.tip": "图腾经验换算成瓶装经验的百分比。100% 与 EA 自己的回收折算一致。",
+  "spacejoy_mod.config.totemBottleRatioPercent.tip": "图腾经验换算成瓶装经验的百分比。100% 与 EA 自己的回收折算一致。"
 }
