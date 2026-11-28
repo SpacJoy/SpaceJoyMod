@@ -11,7 +11,9 @@
     "MixinPipelineManagerRebuildGuard",
     "PolymerJeiCompatibilityMixin",
     "freecam.MixinLevelRendererFreeCameraSodium",
-    "xaero.XaeroWaypointSetMixin"
+    "xaero.XaeroWaypointSetMixin",
+    "sodium.SodiumWorkaroundsMixin",
+    "sodium.SodiumNvidiaWorkaroundsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

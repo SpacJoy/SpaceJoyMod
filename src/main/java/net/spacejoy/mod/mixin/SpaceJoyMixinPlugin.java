@@ -60,6 +60,11 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
      * 注入目标类只存在于 Create，没装时必须跳过。
      */
     private static final String CREATE_GUARD_PACKAGE = "net.spacejoy.mod.mixin.create.";
+    /**
+     * Sodium 的 NVIDIA workaround 摘除：目标是 Sodium 内部类，没装 Sodium 时必须跳过。
+     * 整包一起判，同包新增混入不用再改这里。
+     */
+    private static final String SODIUM_MIXIN_PACKAGE = "net.spacejoy.mod.mixin.sodium.";
 
 
     @Override
@@ -81,6 +86,9 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
                     && FabricLoader.getInstance().isModLoaded("jei");
         }
         if (SODIUM_FREE_CAMERA_MIXIN.equals(mixinClassName)) {
+            return FabricLoader.getInstance().isModLoaded("sodium");
+        }
+        if (mixinClassName.startsWith(SODIUM_MIXIN_PACKAGE)) {
             return FabricLoader.getInstance().isModLoaded("sodium");
         }
         if (XAERO_WAYPOINT_MIXIN.equals(mixinClassName)) {

@@ -23,6 +23,8 @@ public final class CompatFlags {
     public static final boolean UNBOUND_LOADED = FabricLoader.getInstance().isModLoaded("unbound");
     /** Create（本整合包是 zurrtum 的 Create Fly 分支）。 */
     public static final boolean CREATE_LOADED = FabricLoader.getInstance().isModLoaded("create");
+    /** Sodium：NVIDIA workaround 摘除的目标。 */
+    public static final boolean SODIUM_LOADED = FabricLoader.getInstance().isModLoaded("sodium");
 
     private CompatFlags() {
     }

@@ -291,6 +291,16 @@ public final class SpaceJoyConfigScreen {
                 .setTooltip(tooltip(K + "createEntryNullGuard.tip", create, "Create"))
                 .build(), create));
 
+        // Sodium 的 NVIDIA workaround 摘除：性能实验，关掉即回退 Sodium 原行为。
+        boolean sodium = CompatFlags.SODIUM_LOADED;
+        category.addEntry(gate(eb.startBooleanToggle(
+                        Component.translatable(K + "sodiumNvidiaWorkaroundRemoval"),
+                        SpaceJoyConfig.isSodiumNvidiaWorkaroundRemoval())
+                .setDefaultValue(SpaceJoyConfig.DEFAULT_SODIUM_NVIDIA_WORKAROUND_REMOVAL)
+                .setSaveConsumer(SpaceJoyConfig::setSodiumNvidiaWorkaroundRemoval)
+                .setTooltip(tooltip(K + "sodiumNvidiaWorkaroundRemoval.tip", sodium, "Sodium"))
+                .build(), sodium));
+
         // EMC 兼容：把 Create / Unbound 的机器配方教给 ProjectEF，再补基础材料的种子值。
         boolean projecte = CompatFlags.PROJECTE_LOADED;
         category.addEntry(gate(eb.startBooleanToggle(
@@ -315,6 +325,9 @@ public final class SpaceJoyConfigScreen {
         }
         if (!buffmobs) {
             category.addEntry(note(eb, K + "missing.buffmobsStateGuard"));
+        }
+        if (!sodium) {
+            category.addEntry(note(eb, K + "missing.sodium"));
         }
     }
 

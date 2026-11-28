@@ -94,6 +94,14 @@ public final class SpaceJoyConfig {
      */
     public static final boolean DEFAULT_CREATE_ENTRY_NULL_GUARD = true;
     /**
+     * 摘除 Sodium 的 NVIDIA「线程优化屏蔽」workaround，默认开。
+     *
+     * <p>那个 workaround 对应的崩溃 bug 只存在于 526.47 ≤ 驱动 &lt; 536.23，早已修复；
+     * 但 Sodium 见 NVIDIA 卡就无条件启用，靠 GL_DEBUG_OUTPUT_SYNCHRONOUS 强制驱动
+     * 单线程提交 GL 命令，是渲染线程 CPU 吃紧时的帧率代价。关掉即回退 Sodium 原行为。
+     */
+    public static final boolean DEFAULT_SODIUM_NVIDIA_WORKAROUND_REMOVAL = true;
+    /**
      * Unbound 发光特效管线在光影下的修复，默认开。
      *
      * <p>默认开：不修就是「开光影后飞船力场/射线/BOSS 光束炸成彩虹条纹」，属于看得见的画面故障。
@@ -173,6 +181,7 @@ public final class SpaceJoyConfig {
     private static boolean unboundCreateRecipeFix = DEFAULT_UNBOUND_CREATE_RECIPE_FIX;
     private static boolean projecteEmcCompat = DEFAULT_PROJECTE_EMC_COMPAT;
     private static boolean createEntryNullGuard = DEFAULT_CREATE_ENTRY_NULL_GUARD;
+    private static boolean sodiumNvidiaWorkaroundRemoval = DEFAULT_SODIUM_NVIDIA_WORKAROUND_REMOVAL;
 
 
     private SpaceJoyConfig() {
@@ -223,6 +232,7 @@ public final class SpaceJoyConfig {
             unboundCreateRecipeFix = readBool(root, "unboundCreateRecipeFix", unboundCreateRecipeFix);
             projecteEmcCompat = readBool(root, "projecteEmcCompat", projecteEmcCompat);
             createEntryNullGuard = readBool(root, "createEntryNullGuard", createEntryNullGuard);
+            sodiumNvidiaWorkaroundRemoval = readBool(root, "sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
 
         } catch (Exception e) {
             // 配置文件坏了就退回默认值，不要让模组起不来。
@@ -265,6 +275,7 @@ public final class SpaceJoyConfig {
         root.addProperty("unboundCreateRecipeFix", unboundCreateRecipeFix);
         root.addProperty("projecteEmcCompat", projecteEmcCompat);
         root.addProperty("createEntryNullGuard", createEntryNullGuard);
+        root.addProperty("sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
 
         try {
             Files.createDirectories(path().getParent());
@@ -722,5 +733,16 @@ public final class SpaceJoyConfig {
     public static void setHideProjectEArmor(boolean value) {
         ensureLoaded();
         hideProjectEArmor = value;
+    }
+
+    /** 摘除 Sodium 的 NVIDIA workaround。性能实验而非崩溃修复，串 {@code enabled}。 */
+    public static boolean isSodiumNvidiaWorkaroundRemoval() {
+        ensureLoaded();
+        return enabled && sodiumNvidiaWorkaroundRemoval;
+    }
+
+    public static void setSodiumNvidiaWorkaroundRemoval(boolean value) {
+        ensureLoaded();
+        sodiumNvidiaWorkaroundRemoval = value;
     }
 }

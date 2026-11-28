@@ -4,6 +4,26 @@
 
 ***
 
+# V0.25.0 (2026-11-28)
+
+**摘除 Sodium 对 NVIDIA 显卡的「线程优化屏蔽」，把多线程提交还给驱动**\
+Full Changelog (相对于 0.24.0): [https://github.com/SpacJoy/SpaceJoyMod/compare/v0.24.0...v0.25.0](https://github.com/SpacJoy/SpaceJoyMod/compare/v0.24.0...v0.25.0)
+
+## ✨ Sodium NVIDIA workaround 摘除
+
+- **背景**：Sodium 只要检测到 NVIDIA 卡就无条件启用 `NVIDIA_THREADED_OPTIMIZATIONS_BROKEN`，
+  用 `GL_DEBUG_OUTPUT_SYNCHRONOUS` 强制驱动单线程提交 GL 命令，还伪装进程命令行让驱动
+  套用 Minecraft 负优化档案。它防的崩溃 bug（sodium#1486）只存在于 526.47 ≤ 驱动 < 536.23，
+  新驱动早已修复，这层限制在渲染线程 CPU 吃紧的整合包里是白付的帧率代价。
+- **做法**：两个混入分别让 `Workarounds.isWorkaroundEnabled` 对该项返回 false（挡住
+  GL_DEBUG_OUTPUT_SYNCHRONOUS），并取消 `NvidiaWorkarounds.applyEnvironmentChanges`
+  （不做命令行伪装）。其它 workaround（AMD / Intel）一律不碰。
+- **开关**：配置「模组修复」页新增「摘除 Sodium 的 NVIDIA 线程优化屏蔽」，默认开；
+  关掉即回退 Sodium 原行为。重启游戏生效。没装 Sodium 时置灰并说明。
+- **性质**：性能实验，不保证提速；出现画面异常或崩溃就关掉回退。
+
+***
+
 # V0.24.0 (2026-11-27)
 
 **能力图腾可以换成经验瓶：图腾单独放进工作台，按 EA 的经验折算生成一瓶可投掷的经验**\
