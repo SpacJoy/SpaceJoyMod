@@ -86,6 +86,7 @@ public final class SpaceJoyConfigScreen {
 
         ConfigCategory gameplay = builder.getOrCreateCategory(Component.translatable(K + "tab.gameplay"));
         buildTweaks(gameplay, eb);
+        buildCombat(gameplay, eb);
         buildFeatures(gameplay, eb, ea, jade);
 
         buildKeys(builder.getOrCreateCategory(Component.translatable(K + "tab.keys")), eb);
@@ -436,6 +437,36 @@ public final class SpaceJoyConfigScreen {
                 SpaceJoyConfig.isHideProjectEArmor(),
                 SpaceJoyConfig.DEFAULT_HIDE_PROJECTE_ARMOR,
                 SpaceJoyConfig::setHideProjectEArmor, K + "hideProjectEArmor.tip"));
+    }
+
+    private static void buildCombat(ConfigCategory category, ConfigEntryBuilder eb) {
+        category.addEntry(section(eb, K + "section.combat"));
+        category.addEntry(toggle(eb, K + "meleeAssist",
+                SpaceJoyConfig.isMeleeAssist(),
+                SpaceJoyConfig.DEFAULT_MELEE_ASSIST,
+                SpaceJoyConfig::setMeleeAssist, K + "meleeAssist.tip"));
+        category.addEntry(eb.startIntSlider(
+                        Component.translatable(K + "meleeAssistAngle"),
+                        SpaceJoyConfig.getMeleeAssistAngle(),
+                        SpaceJoyConfig.MIN_MELEE_ASSIST_ANGLE, SpaceJoyConfig.MAX_MELEE_ASSIST_ANGLE)
+                .setDefaultValue(SpaceJoyConfig.DEFAULT_MELEE_ASSIST_ANGLE)
+                .setTextGetter(v -> Component.translatable(K + "meleeAssistAngle.value", v))
+                .setSaveConsumer(SpaceJoyConfig::setMeleeAssistAngle)
+                .setTooltip(Component.translatable(K + "meleeAssistAngle.tip"))
+                .build());
+        category.addEntry(eb.startIntSlider(
+                        Component.translatable(K + "meleeAssistRange"),
+                        SpaceJoyConfig.getMeleeAssistRange(),
+                        SpaceJoyConfig.MIN_MELEE_ASSIST_RANGE, SpaceJoyConfig.MAX_MELEE_ASSIST_RANGE)
+                .setDefaultValue(SpaceJoyConfig.DEFAULT_MELEE_ASSIST_RANGE)
+                .setTextGetter(v -> Component.translatable(K + "meleeAssistRange.value", v))
+                .setSaveConsumer(SpaceJoyConfig::setMeleeAssistRange)
+                .setTooltip(Component.translatable(K + "meleeAssistRange.tip"))
+                .build());
+        category.addEntry(toggle(eb, K + "meleeAssistThruWalls",
+                SpaceJoyConfig.isMeleeAssistThruWalls(),
+                false,
+                SpaceJoyConfig::setMeleeAssistThruWalls, K + "meleeAssistThruWalls.tip"));
     }
 
     /** 分区小标题：只做视觉分隔，不加折叠。 */

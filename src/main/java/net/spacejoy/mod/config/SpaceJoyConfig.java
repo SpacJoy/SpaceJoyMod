@@ -139,6 +139,20 @@ public final class SpaceJoyConfig {
      * 双持还要扫两遍。去掉只是省 CPU，不改变判定结果。
      */
     public static final boolean DEFAULT_PUNCHY_BLACKLIST_PRUNE = true;
+
+    /**
+     * 近战辅助瞄准默认关。
+     *
+     * <p>它改的是近战手感，玩原版剑法的人不一定会喜欢；默认关，想用的人自己去开。
+     */
+    public static final boolean DEFAULT_MELEE_ASSIST = false;
+    public static final int DEFAULT_MELEE_ASSIST_ANGLE = 120;
+    public static final int MIN_MELEE_ASSIST_ANGLE = 30;
+    public static final int MAX_MELEE_ASSIST_ANGLE = 360;
+    public static final int DEFAULT_MELEE_ASSIST_RANGE = 3;
+    public static final int MIN_MELEE_ASSIST_RANGE = 2;
+    public static final int MAX_MELEE_ASSIST_RANGE = 6;
+
     /**
      * Unbound 发光特效管线在光影下的修复，默认开。
      *
@@ -225,6 +239,12 @@ public final class SpaceJoyConfig {
     private static boolean sodiumNvidiaWorkaroundRemoval = DEFAULT_SODIUM_NVIDIA_WORKAROUND_REMOVAL;
     private static boolean punchyBlacklistPrune = DEFAULT_PUNCHY_BLACKLIST_PRUNE;
 
+    // ---- 近战辅助瞄准（移植自 BetterCombat 的命中几何）----
+    private static boolean meleeAssist = DEFAULT_MELEE_ASSIST;
+    private static int meleeAssistAngle = DEFAULT_MELEE_ASSIST_ANGLE;
+    private static int meleeAssistRange = DEFAULT_MELEE_ASSIST_RANGE;
+    private static boolean meleeAssistThruWalls = false;
+
 
     private SpaceJoyConfig() {
     }
@@ -279,6 +299,10 @@ public final class SpaceJoyConfig {
             createEntryNullGuard = readBool(root, "createEntryNullGuard", createEntryNullGuard);
             sodiumNvidiaWorkaroundRemoval = readBool(root, "sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
             punchyBlacklistPrune = readBool(root, "punchyBlacklistPrune", punchyBlacklistPrune);
+            meleeAssist = readBool(root, "meleeAssist", meleeAssist);
+            meleeAssistAngle = clampMeleeAngle(readInt(root, "meleeAssistAngle", meleeAssistAngle));
+            meleeAssistRange = clampMeleeRange(readInt(root, "meleeAssistRange", meleeAssistRange));
+            meleeAssistThruWalls = readBool(root, "meleeAssistThruWalls", meleeAssistThruWalls);
 
         } catch (Exception e) {
             // 配置文件坏了就退回默认值，不要让模组起不来。
@@ -326,6 +350,10 @@ public final class SpaceJoyConfig {
         root.addProperty("createEntryNullGuard", createEntryNullGuard);
         root.addProperty("sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
         root.addProperty("punchyBlacklistPrune", punchyBlacklistPrune);
+        root.addProperty("meleeAssist", meleeAssist);
+        root.addProperty("meleeAssistAngle", meleeAssistAngle);
+        root.addProperty("meleeAssistRange", meleeAssistRange);
+        root.addProperty("meleeAssistThruWalls", meleeAssistThruWalls);
 
         try {
             Files.createDirectories(path().getParent());
@@ -375,6 +403,14 @@ public final class SpaceJoyConfig {
     /** 浮空放置距离夹到 1~5 格，和 tweakeroo 的取值范围一致。 */
     private static int clampDistance(int value) {
         return Math.max(MIN_ANGEL_BLOCK_DISTANCE, Math.min(MAX_ANGEL_BLOCK_DISTANCE, value));
+    }
+
+    private static int clampMeleeAngle(int value) {
+        return Math.max(MIN_MELEE_ASSIST_ANGLE, Math.min(MAX_MELEE_ASSIST_ANGLE, value));
+    }
+
+    private static int clampMeleeRange(int value) {
+        return Math.max(MIN_MELEE_ASSIST_RANGE, Math.min(MAX_MELEE_ASSIST_RANGE, value));
     }
 
     /** 背包缩放夹到 1~10。 */
@@ -847,5 +883,46 @@ public final class SpaceJoyConfig {
     public static void setPunchyBlacklistPrune(boolean value) {
         ensureLoaded();
         punchyBlacklistPrune = value;
+    }
+
+    /** 近战辅助瞄准：准星没对准怪也能打到挥击范围内的目标。串 {@code enabled}，默认关。 */
+    public static boolean isMeleeAssist() {
+        ensureLoaded();
+        return enabled && meleeAssist;
+    }
+
+    public static void setMeleeAssist(boolean value) {
+        ensureLoaded();
+        meleeAssist = value;
+    }
+
+    public static int getMeleeAssistAngle() {
+        ensureLoaded();
+        return meleeAssistAngle;
+    }
+
+    public static void setMeleeAssistAngle(int value) {
+        ensureLoaded();
+        meleeAssistAngle = clampMeleeAngle(value);
+    }
+
+    public static int getMeleeAssistRange() {
+        ensureLoaded();
+        return meleeAssistRange;
+    }
+
+    public static void setMeleeAssistRange(int value) {
+        ensureLoaded();
+        meleeAssistRange = clampMeleeRange(value);
+    }
+
+    public static boolean isMeleeAssistThruWalls() {
+        ensureLoaded();
+        return enabled && meleeAssist && meleeAssistThruWalls;
+    }
+
+    public static void setMeleeAssistThruWalls(boolean value) {
+        ensureLoaded();
+        meleeAssistThruWalls = value;
     }
 }
