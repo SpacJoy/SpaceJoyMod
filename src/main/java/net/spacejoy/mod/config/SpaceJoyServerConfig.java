@@ -87,7 +87,7 @@ public final class SpaceJoyServerConfig {
      */
     public static final int DEFAULT_TOTEM_BOTTLE_RATIO_PERCENT = 100;
     public static final int MIN_TOTEM_BOTTLE_RATIO_PERCENT = 1;
-    public static final int MAX_TOTEM_BOTTLE_RATIO_PERCENT = 1000;
+    public static final int MAX_TOTEM_BOTTLE_RATIO_PERCENT = 200;
 
     private static boolean loaded;
     private static boolean waypointEnabled = DEFAULT_WAYPOINT_ENABLED;
