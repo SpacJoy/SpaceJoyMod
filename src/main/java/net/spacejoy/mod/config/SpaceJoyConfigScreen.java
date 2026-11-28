@@ -440,12 +440,14 @@ public final class SpaceJoyConfigScreen {
     }
 
     private static void buildCombat(ConfigCategory category, ConfigEntryBuilder eb) {
-        category.addEntry(section(eb, K + "section.combat"));
-        category.addEntry(toggle(eb, K + "meleeAssist",
+        // 六项都归到近战辅助瞄准名下，和自由相机一样默认折叠，免得「游戏性」页被撑得太长。
+        SubCategoryBuilder melee = eb.startSubCategory(Component.translatable(K + "section.combat"))
+                .setExpanded(false);
+        melee.add(toggle(eb, K + "meleeAssist",
                 SpaceJoyConfig.isMeleeAssist(),
                 SpaceJoyConfig.DEFAULT_MELEE_ASSIST,
                 SpaceJoyConfig::setMeleeAssist, K + "meleeAssist.tip"));
-        category.addEntry(eb.startIntSlider(
+        melee.add(eb.startIntSlider(
                         Component.translatable(K + "meleeAssistAngle"),
                         SpaceJoyConfig.getMeleeAssistAngle(),
                         SpaceJoyConfig.MIN_MELEE_ASSIST_ANGLE, SpaceJoyConfig.MAX_MELEE_ASSIST_ANGLE)
@@ -454,7 +456,7 @@ public final class SpaceJoyConfigScreen {
                 .setSaveConsumer(SpaceJoyConfig::setMeleeAssistAngle)
                 .setTooltip(Component.translatable(K + "meleeAssistAngle.tip"))
                 .build());
-        category.addEntry(eb.startIntSlider(
+        melee.add(eb.startIntSlider(
                         Component.translatable(K + "meleeAssistRange"),
                         SpaceJoyConfig.getMeleeAssistRange(),
                         SpaceJoyConfig.MIN_MELEE_ASSIST_RANGE, SpaceJoyConfig.MAX_MELEE_ASSIST_RANGE)
@@ -463,23 +465,24 @@ public final class SpaceJoyConfigScreen {
                 .setSaveConsumer(SpaceJoyConfig::setMeleeAssistRange)
                 .setTooltip(Component.translatable(K + "meleeAssistRange.tip"))
                 .build());
-        category.addEntry(toggle(eb, K + "meleeAssistThruWalls",
+        melee.add(toggle(eb, K + "meleeAssistThruWalls",
                 SpaceJoyConfig.isMeleeAssistThruWalls(),
                 false,
                 SpaceJoyConfig::setMeleeAssistThruWalls, K + "meleeAssistThruWalls.tip"));
         // 按 Punchy Moves 的攻击动画选拼击形状：它没有公开接口，只能反射读私有字段，所以没装时置灰。
         boolean punchyMoves = CompatFlags.PUNCHY_MOVES_LOADED;
-        category.addEntry(gate(eb.startBooleanToggle(
+        melee.add(gate(eb.startBooleanToggle(
                         Component.translatable(K + "meleeAssistFollowPunchy"),
                         SpaceJoyConfig.isMeleeAssistFollowPunchy())
                 .setDefaultValue(SpaceJoyConfig.DEFAULT_MELEE_ASSIST_FOLLOW_PUNCHY)
                 .setSaveConsumer(SpaceJoyConfig::setMeleeAssistFollowPunchy)
                 .setTooltip(tooltip(K + "meleeAssistFollowPunchy.tip", punchyMoves, "Punchy Moves"))
                 .build(), punchyMoves));
-        category.addEntry(toggle(eb, K + "meleeAssistAllMobs",
+        melee.add(toggle(eb, K + "meleeAssistAllMobs",
                 SpaceJoyConfig.isMeleeAssistAllMobs(),
                 SpaceJoyConfig.DEFAULT_MELEE_ASSIST_ALL_MOBS,
                 SpaceJoyConfig::setMeleeAssistAllMobs, K + "meleeAssistAllMobs.tip"));
+        category.addEntry(melee.build());
     }
 
     /** 分区小标题：只做视觉分隔，不加折叠。 */
