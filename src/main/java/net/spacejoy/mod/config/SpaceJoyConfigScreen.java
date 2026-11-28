@@ -301,6 +301,16 @@ public final class SpaceJoyConfigScreen {
                 .setTooltip(tooltip(K + "sodiumNvidiaWorkaroundRemoval.tip", sodium, "Sodium"))
                 .build(), sodium));
 
+        // Punchy 黑名单剪枝：去掉未安装模组的死条目，省每帧的线性扫描。
+        boolean punchy = CompatFlags.PUNCHY_LOADED;
+        category.addEntry(gate(eb.startBooleanToggle(
+                        Component.translatable(K + "punchyBlacklistPrune"),
+                        SpaceJoyConfig.isPunchyBlacklistPrune())
+                .setDefaultValue(SpaceJoyConfig.DEFAULT_PUNCHY_BLACKLIST_PRUNE)
+                .setSaveConsumer(SpaceJoyConfig::setPunchyBlacklistPrune)
+                .setTooltip(tooltip(K + "punchyBlacklistPrune.tip", punchy, "Punchy"))
+                .build(), punchy));
+
         // EMC 兼容：把 Create / Unbound 的机器配方教给 ProjectEF，再补基础材料的种子值。
         boolean projecte = CompatFlags.PROJECTE_LOADED;
         category.addEntry(gate(eb.startBooleanToggle(
@@ -355,6 +365,9 @@ public final class SpaceJoyConfigScreen {
         }
         if (!sodium) {
             category.addEntry(note(eb, K + "missing.sodium"));
+        }
+        if (!punchy) {
+            category.addEntry(note(eb, K + "missing.punchy"));
         }
     }
 

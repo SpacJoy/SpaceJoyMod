@@ -60,6 +60,7 @@
     "simple-warp-tpa-home-back": "*",
     "projecte": "*",
     "unbound": "*",
-    "create": "*"
+    "create": "*",
+    "punchy": "*"
   }
 }

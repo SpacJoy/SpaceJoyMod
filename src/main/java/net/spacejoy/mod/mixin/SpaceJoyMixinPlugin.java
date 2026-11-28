@@ -64,6 +64,10 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
      * 整包一起判，同包新增混入不用再改这里。
      */
     private static final String SODIUM_MIXIN_PACKAGE = "net.spacejoy.mod.mixin.sodium.";
+    /**
+     * Punchy 黑名单剪枝：目标是 Punchy 内部配置类，没装 Punchy 时必须跳过。整包一起判。
+     */
+    private static final String PUNCHY_MIXIN_PACKAGE = "net.spacejoy.mod.mixin.punchy.";
 
 
     @Override
@@ -89,6 +93,9 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
         }
         if (mixinClassName.startsWith(SODIUM_MIXIN_PACKAGE)) {
             return FabricLoader.getInstance().isModLoaded("sodium");
+        }
+        if (mixinClassName.startsWith(PUNCHY_MIXIN_PACKAGE)) {
+            return FabricLoader.getInstance().isModLoaded("punchy");
         }
         if (mixinClassName.startsWith(XAERO_MIXIN_PACKAGE)) {
             return FabricLoader.getInstance().isModLoaded("xaerominimap");

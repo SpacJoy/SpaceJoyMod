@@ -15,7 +15,8 @@
     "xaero.XaeroWaypointSetDimensionMixin",
     "xaero.XaeroTeleportCommandMixin",
     "sodium.SodiumWorkaroundsMixin",
-    "sodium.SodiumNvidiaWorkaroundsMixin"
+    "sodium.SodiumNvidiaWorkaroundsMixin",
+    "punchy.PunchyConfigSanitizeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -133,6 +133,13 @@ public final class SpaceJoyConfig {
      */
     public static final boolean DEFAULT_SODIUM_NVIDIA_WORKAROUND_REMOVAL = true;
     /**
+     * 剔除 Punchy 黑名单里指向未安装模组的条目，默认开。
+     *
+     * <p>这些条目匹配不到任何物品，但 Punchy 每帧仍要逐条线性扫描整个列表，
+     * 双持还要扫两遍。去掉只是省 CPU，不改变判定结果。
+     */
+    public static final boolean DEFAULT_PUNCHY_BLACKLIST_PRUNE = true;
+    /**
      * Unbound 发光特效管线在光影下的修复，默认开。
      *
      * <p>默认开：不修就是「开光影后飞船力场/射线/BOSS 光束炸成彩虹条纹」，属于看得见的画面故障。
@@ -216,6 +223,7 @@ public final class SpaceJoyConfig {
     private static int taczAmmoStackSize = DEFAULT_TACZ_AMMO_STACK_SIZE;
     private static boolean createEntryNullGuard = DEFAULT_CREATE_ENTRY_NULL_GUARD;
     private static boolean sodiumNvidiaWorkaroundRemoval = DEFAULT_SODIUM_NVIDIA_WORKAROUND_REMOVAL;
+    private static boolean punchyBlacklistPrune = DEFAULT_PUNCHY_BLACKLIST_PRUNE;
 
 
     private SpaceJoyConfig() {
@@ -270,6 +278,7 @@ public final class SpaceJoyConfig {
             taczAmmoStackSize = clampAmmoStackSize(readInt(root, "taczAmmoStackSize", taczAmmoStackSize));
             createEntryNullGuard = readBool(root, "createEntryNullGuard", createEntryNullGuard);
             sodiumNvidiaWorkaroundRemoval = readBool(root, "sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
+            punchyBlacklistPrune = readBool(root, "punchyBlacklistPrune", punchyBlacklistPrune);
 
         } catch (Exception e) {
             // 配置文件坏了就退回默认值，不要让模组起不来。
@@ -316,6 +325,7 @@ public final class SpaceJoyConfig {
         root.addProperty("taczAmmoStackSize", taczAmmoStackSize);
         root.addProperty("createEntryNullGuard", createEntryNullGuard);
         root.addProperty("sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
+        root.addProperty("punchyBlacklistPrune", punchyBlacklistPrune);
 
         try {
             Files.createDirectories(path().getParent());
@@ -826,5 +836,16 @@ public final class SpaceJoyConfig {
     public static void setSodiumNvidiaWorkaroundRemoval(boolean value) {
         ensureLoaded();
         sodiumNvidiaWorkaroundRemoval = value;
+    }
+
+    /** 剔除 Punchy 黑名单里未安装模组的条目。性能优化而非崩溃修复，串 {@code enabled}。 */
+    public static boolean isPunchyBlacklistPrune() {
+        ensureLoaded();
+        return enabled && punchyBlacklistPrune;
+    }
+
+    public static void setPunchyBlacklistPrune(boolean value) {
+        ensureLoaded();
+        punchyBlacklistPrune = value;
     }
 }

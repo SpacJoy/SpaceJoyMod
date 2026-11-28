@@ -25,6 +25,8 @@ public final class CompatFlags {
     public static final boolean CREATE_LOADED = FabricLoader.getInstance().isModLoaded("create");
     /** Sodium：NVIDIA workaround 摘除的目标。 */
     public static final boolean SODIUM_LOADED = FabricLoader.getInstance().isModLoaded("sodium");
+    /** Punchy：黑名单剪枝的目标。 */
+    public static final boolean PUNCHY_LOADED = FabricLoader.getInstance().isModLoaded("punchy");
 
     private CompatFlags() {
     }

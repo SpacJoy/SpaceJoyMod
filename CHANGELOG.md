@@ -4,6 +4,25 @@
 
 ***
 
+# V0.26.0 (2026-11-28)
+
+**清理 Punchy 黑名单里属于未安装模组的失效条目**\
+Full Changelog (相对于 0.25.0): [https://github.com/SpacJoy/SpaceJoyMod/compare/v0.25.0...v0.26.0](https://github.com/SpacJoy/SpaceJoyMod/compare/v0.25.0...v0.26.0)
+
+## ✨ Punchy 黑名单剪枝
+
+- **背景**：Punchy 的物品黑名单有 137 条，其中 70 条属于整合包没装的模组（superbwarfare、cgs、
+  lrtactical、powergrid、createdieselgenerators、simulated、exposure），永远匹配不到任何物品。
+  但 `findBlacklistMatch` 每帧都把整张表线性扫一遍、双持时主副手各扫一次，命中的条目还要再查
+  一次 map。这些死条目纯属白烧 CPU，而渲染线程本来就是这台机器的瓶颈。
+- **做法**：混入 `PunchyConfig.sanitize` 的 HEAD，在 Punchy 自己的归一化/去重之前，按条目的命名空间
+  过滤掉宿主未安装的条目；`minecraft` 恒视为已安装，带通配符的条目一律保留（宁可少删不可误删）。
+  删除后 Punchy 自己会重建 `blacklistApplyDualHanded`，孤儿键自动消失。
+- **开关**：`punchyBlacklistPrune`，默认开；配置界面在「修复」页，Punchy 未安装时置灰。
+  关掉即恢复 Punchy 原行为。重启游戏生效。
+
+***
+
 # V0.25.0 (2026-11-28)
 
 **摘除 Sodium 的 NVIDIA 线程优化屏蔽；TaCZ 弹药按型号计 EMC、堆叠可接管；Xaero 路径点按维度登记**\

@@ -39,6 +39,11 @@ tasks.register('syncLibs', Copy) {
         // ProjectEF 的 IConfigurableElement#addConfigOptions 签名带 NeoForge 的 ModConfigSpec，
         // 编不过就说明这条链断了。forgeconfigapiport 是 ProjectEF 的硬依赖，一定在。
         include 'ForgeConfigAPIPort-*.jar'
+        // Punchy：黑名单剪枝混入的目标，只在编译期需要；Modrinth 上的同名项目是别的东西，
+        // 所以只走 syncLibs，不进 downloadLibs。
+        include 'punchy-*.jar'
+        // punchy-moves 是另一个附属模组，不是本次的目标。
+        exclude 'punchy-moves-*.jar'
         rename { String name ->
             if (name.startsWith('Jade-')) return 'jade.jar'
             if (name.contains('everlastingabilities')) return 'everlastingabilities.jar'
@@ -53,6 +58,7 @@ tasks.register('syncLibs', Copy) {
             if (name.startsWith('simple-warp-tpa-home-back-')) return 'swthb.jar'
             if (name.startsWith('ProjectEF-') && name.endsWith('-api.jar')) return 'projecte-api.jar'
             if (name.startsWith('ForgeConfigAPIPort-')) return 'forgeconfigapiport.jar'
+            if (name.matches('punchy-\\d.*')) return 'punchy.jar'
             return 'cyclopscore.jar'
         }
     }
@@ -225,7 +231,7 @@ dependencies {
             'libs/cloth-config.jar', 'libs/modmenu.jar', 'libs/sodium.jar',
             'libs/iris.jar', 'libs/jei.jar', 'libs/buffmobs.jar', 'libs/tacz.jar',
             'libs/xaerominimap.jar', 'libs/xaerolib.jar', 'libs/swthb.jar',
-            'libs/projecte-api.jar', 'libs/forgeconfigapiport.jar')
+            'libs/projecte-api.jar', 'libs/forgeconfigapiport.jar', 'libs/punchy.jar')
 }
 
 tasks.named('compileJava').configure {
