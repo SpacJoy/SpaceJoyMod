@@ -2,6 +2,7 @@ package net.spacejoy.mod.mixin.xaero;
 
 import java.util.Collection;
 
+import net.spacejoy.mod.compat.WaypointDimensionRegistry;
 import net.spacejoy.mod.network.SpaceJoyClientNetwork;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -27,6 +28,10 @@ import xaero.hud.minimap.waypoint.set.WaypointSet;
  * <p><b>过滤临时路径点</b>：世界地图右键「创建临时路径点」= 地图上任意位置，登记了就会让
  * 非 OP 变相获得任意坐标传送能力，与需求相反，所以只登记玩家正式保存的路径点。
  *
+ * <p><b>维度</b>：{@code Waypoint} 本身不带维度，由 {@link WaypointDimensionRegistry}
+ * 从 {@code MinimapWorld#addWaypointSet} 的写入点记下来；这里按 set 查。
+ * 查不到时上报 {@code "*"}（不限维度），退回旧语义而不是丢掉这条路径点。
+ *
  * <p>只在客户端生效，由 {@code SpaceJoyMixinPlugin} 按 {@code isModLoaded("xaerominimap")} 把关。
  */
 @Mixin(targets = "xaero.hud.minimap.waypoint.set.WaypointSet", remap = false)
@@ -35,7 +40,7 @@ public abstract class XaeroWaypointSetMixin {
     @Inject(method = "add(Lxaero/common/minimap/waypoints/Waypoint;Z)V",
             at = @At("HEAD"), require = 0)
     private void spacejoy$onAdd(Waypoint wp, boolean sort, CallbackInfo ci) {
-        report("add", wp);
+        report(this, "add", wp);
     }
 
     @Inject(method = "addAll(Ljava/util/Collection;Z)V",
@@ -43,7 +48,7 @@ public abstract class XaeroWaypointSetMixin {
     private void spacejoy$onAddAll(Collection<Waypoint> c, boolean sort, CallbackInfo ci) {
         if (c != null) {
             for (Waypoint wp : c) {
-                report("add", wp);
+                report(this, "add", wp);
             }
         }
     }
@@ -51,13 +56,13 @@ public abstract class XaeroWaypointSetMixin {
     @Inject(method = "remove(Lxaero/common/minimap/waypoints/Waypoint;)V",
             at = @At("HEAD"), require = 0)
     private void spacejoy$onRemove(Waypoint wp, CallbackInfo ci) {
-        report("del", wp);
+        report(this, "del", wp);
     }
 
     @Inject(method = "remove(I)Lxaero/common/minimap/waypoints/Waypoint;",
             at = @At("RETURN"), require = 0)
     private void spacejoy$onRemoveAt(int index, CallbackInfoReturnable<Waypoint> cir) {
-        report("del", cir.getReturnValue());
+        report(this, "del", cir.getReturnValue());
     }
 
     @Inject(method = "removeAll(Ljava/util/Collection;)V",
@@ -65,7 +70,7 @@ public abstract class XaeroWaypointSetMixin {
     private void spacejoy$onRemoveAll(Collection<Waypoint> c, CallbackInfo ci) {
         if (c != null) {
             for (Waypoint wp : c) {
-                report("del", wp);
+                report(this, "del", wp);
             }
         }
     }
@@ -73,7 +78,7 @@ public abstract class XaeroWaypointSetMixin {
     @Inject(method = "clear()V", at = @At("HEAD"), require = 0)
     private void spacejoy$onClear(CallbackInfo ci) {
         for (Waypoint wp : ((WaypointSet) (Object) this).getWaypoints()) {
-            report("del", wp);
+            report(this, "del", wp);
         }
     }
 
@@ -81,17 +86,23 @@ public abstract class XaeroWaypointSetMixin {
     @Inject(method = "set(ILxaero/common/minimap/waypoints/Waypoint;)Lxaero/common/minimap/waypoints/Waypoint;",
             at = @At("RETURN"), require = 0)
     private void spacejoy$onSet(int index, Waypoint newValue, CallbackInfoReturnable<Waypoint> cir) {
-        report("del", cir.getReturnValue());
-        report("add", newValue);
+        report(this, "del", cir.getReturnValue());
+        report(this, "add", newValue);
     }
 
-    private static void report(String op, Waypoint wp) {
+    private static void report(Object setLike, String op, Waypoint wp) {
         if (wp == null || wp.isTemporary()) {
             return; // 临时点 = 地图右键任意位置，绝不登记
         }
-        // 维度不参与服务端登记表（见 SpaceJoyServerConfig.key），传 "*" 占位，
-        // 避免在世界加载阶段去取 client level 造成空指针。
+        // 维度从 set 的归属反查；查不到用 "*" 退回「不限维度」的旧语义。
+        String dim = "*";
+        if (setLike instanceof WaypointSet set) {
+            String known = WaypointDimensionRegistry.dimensionOf(set);
+            if (known != null && !known.isEmpty()) {
+                dim = known;
+            }
+        }
         SpaceJoyClientNetwork.sendWaypoint(op, wp.getName(),
-                wp.getX(), wp.getY(), wp.getZ(), "*");
+                wp.getX(), wp.getY(), wp.getZ(), dim);
     }
 }

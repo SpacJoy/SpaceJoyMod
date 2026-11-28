@@ -667,6 +667,17 @@ public final class SpaceJoyConfigScreen {
                 .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("waypointEnabled", String.valueOf(v)))
                 .setTooltip(Component.translatable(K + "waypointTeleport.tip"))
                 .build(), canEdit));
+        // 接管范围：默认只在多人接管，单人交还给 Xaero（= 恢复原版行为）。
+        category.addEntry(gate(eb.startEnumSelector(
+                        Component.translatable(K + "waypointScope"),
+                        SpaceJoyServerConfig.WaypointScope.class,
+                        SpaceJoyServerConfig.getWaypointScope())
+                .setDefaultValue(SpaceJoyServerConfig.DEFAULT_WAYPOINT_SCOPE)
+                .setEnumNameProvider(v -> Component.translatable(
+                        K + "waypointScope." + ((Enum<?>) v).name()))
+                .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("waypointScope", ((Enum<?>) v).name()))
+                .setTooltip(Component.translatable(K + "waypointScope.tip"))
+                .build(), canEdit));
         category.addEntry(gate(eb.startBooleanToggle(
                         Component.translatable(K + "quietDisconnectEncodeError"),
                         SpaceJoyServerConfig.isQuietDisconnectEncodeError())

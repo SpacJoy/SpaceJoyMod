@@ -28,7 +28,7 @@ public final class SpaceJoyClientNetwork {
             // 那会把「自己的世界」也置灰。单人一律视为可改（服务端本来就在这个 JVM 里）。
             boolean edit = isSingleplayer() || payload.canEdit();
             boolean changed = SpaceJoyServerConfig.canEdit() != edit;
-            SpaceJoyServerConfig.setFromS2C(edit, payload.waypointEnabled(),
+            SpaceJoyServerConfig.setFromS2C(edit, payload.waypointEnabled(), payload.waypointScope(),
                     payload.eliteAbilityDrop(), payload.eliteAbilityMinRarity(),
                     payload.polymerRecipeFix(), payload.taczConcurrencyFix(),
                     payload.quietDisconnectEncodeError(), payload.buffMobsStateGuard(),
@@ -90,6 +90,10 @@ public final class SpaceJoyClientNetwork {
 
     /** 客户端建/删路径点时同步登记表。单人本地直接写，多人发 C2S（连接没好就攒着）。 */
     public static void sendWaypoint(String op, String name, int x, int y, int z, String dim) {
+        // 「恢复原版行为」的判定点：不接管就完全不碰登记，Xaero 的路径点只留在本地。
+        if (!SpaceJoyServerConfig.shouldHandleWaypoints(isSingleplayer())) {
+            return;
+        }
         if (isSingleplayer()) {
             var p = Minecraft.getInstance().player;
             if (p != null) {

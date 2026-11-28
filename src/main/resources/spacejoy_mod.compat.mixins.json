@@ -12,6 +12,8 @@
     "PolymerJeiCompatibilityMixin",
     "freecam.MixinLevelRendererFreeCameraSodium",
     "xaero.XaeroWaypointSetMixin",
+    "xaero.XaeroWaypointSetDimensionMixin",
+    "xaero.XaeroTeleportCommandMixin",
     "sodium.SodiumWorkaroundsMixin",
     "sodium.SodiumNvidiaWorkaroundsMixin"
   ],

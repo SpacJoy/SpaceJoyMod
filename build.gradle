@@ -224,7 +224,7 @@ dependencies {
     compileOnly files('libs/jade.jar', 'libs/everlastingabilities.jar', 'libs/cyclopscore.jar',
             'libs/cloth-config.jar', 'libs/modmenu.jar', 'libs/sodium.jar',
             'libs/iris.jar', 'libs/jei.jar', 'libs/buffmobs.jar', 'libs/tacz.jar',
-            'libs/xaerominimap.jar', 'libs/swthb.jar',
+            'libs/xaerominimap.jar', 'libs/xaerolib.jar', 'libs/swthb.jar',
             'libs/projecte-api.jar', 'libs/forgeconfigapiport.jar')
 }
 

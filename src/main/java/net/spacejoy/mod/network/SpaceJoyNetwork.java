@@ -11,10 +11,15 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.core.registries.Registries;
 import net.spacejoy.mod.CompatFlags;
 import net.spacejoy.mod.compat.SwthbCompat;
 import net.spacejoy.mod.config.SpaceJoyServerConfig;
@@ -60,6 +65,31 @@ public final class SpaceJoyNetwork {
     }
 
     /**
+     * 路径点传送是否对这名玩家放行。
+     *
+     * <p>「关闭」只应该挡住普通玩家 —— 它存在的理由是防止非 OP 借路径点绕过传送限制。
+     * OP 本来就有 {@code /tp}，单人世界的房主更是整台服务器的主人，对他们关掉等于
+     * 把一个自己给自己设的便利开关锁死。所以这里放行两类人：
+     * <ul>
+     *   <li>配置开着：所有人（原语义）；</li>
+     *   <li>配置关着：OP，以及单人游戏。</li>
+     * </ul>
+     *
+     * <p>单人判断走 {@code MinecraftServer#isSingleplayer}，不用「玩家人数为 1」——
+     * 局域网开放给一个人玩的时候人数也是 1，但那是正经的多人环境，不该顺带放开。
+     */
+    private static boolean waypointAllowed(ServerPlayer player) {
+        if (SpaceJoyServerConfig.isWaypointEnabled()) {
+            return true;
+        }
+        MinecraftServer server = player.level().getServer();
+        if (server == null) {
+            return false;
+        }
+        return server.isSingleplayer() || isOp(server, player);
+    }
+
+    /**
      * 主动把「当前这个人的权限快照」推给他。
      *
      * <p>由 {@code PlayerListOpSyncMixin} 在 {@code /op}、{@code /deop} 之后调用，
@@ -101,10 +131,10 @@ public final class SpaceJoyNetwork {
 
     /** 客户端建点/删点时同步登记表；不需要 OP（跟 /sethome 一样，登记自己的点）。 */
     private static void onWaypoint(WaypointC2S payload, ServerPlayNetworking.Context ctx) {
-        if (!SpaceJoyServerConfig.isWaypointEnabled()) {
-            return; // 总开关关掉时联动整体失效
-        }
         ServerPlayer player = ctx.player();
+        if (!waypointAllowed(player)) {
+            return; // 开关关掉时，非 OP 不登记
+        }
         String uuid = player.getUUID().toString();
         if ("add".equals(payload.op())) {
             SpaceJoyServerConfig.addWaypoint(uuid, payload.dimension(),
@@ -123,7 +153,7 @@ public final class SpaceJoyNetwork {
             src.sendFailure(Component.literal("只有玩家能用这条命令"));
             return 0;
         }
-        if (!SpaceJoyServerConfig.isWaypointEnabled()) {
+        if (!waypointAllowed(player)) {
             player.sendSystemMessage(Component.literal("§c服务端已关闭路径点传送"));
             return 0;
         }
@@ -147,17 +177,31 @@ public final class SpaceJoyNetwork {
             player.sendSystemMessage(Component.literal("§c坐标不是数字"));
             return 0;
         }
-        String dim = player.level().dimension().identifier().toString();
-        if (!SpaceJoyServerConfig.hasWaypoint(player.getUUID().toString(), dim, x, y, z)) {
+        String currentDim = player.level().dimension().identifier().toString();
+        // 先按当前维度查，再按「不限维度」查一次：登记时拿不到维度会写成通配。
+        String targetDim = SpaceJoyServerConfig.findWaypointDimension(
+                player.getUUID().toString(), currentDim, x, y, z);
+        if (targetDim == null) {
+            targetDim = SpaceJoyServerConfig.findWaypointDimension(
+                    player.getUUID().toString(), null, x, y, z);
+        }
+        if (targetDim == null) {
             player.sendSystemMessage(Component.literal("§c这个坐标没有登记过的路径点（先在地图上建一个路径点）"));
             return 0;
         }
-        // 同维度传送；Xaero 的 y 常带 0.5，直接用它给的坐标。
+        // 目标世界：同维度就留在原地，否则跨维度传送。
+        ResourceKey<Level> targetKey = ResourceKey.create(Registries.DIMENSION,
+                Identifier.parse(targetDim));
+        ServerLevel targetLevel = player.level().getServer().getLevel(targetKey);
+        if (targetLevel == null) {
+            player.sendSystemMessage(Component.literal("§c找不到维度 " + targetDim + "（未加载或已移除）"));
+            return 0;
+        }
         // 先记返回点再传送：和 /home、/warp 的顺序一致，否则 /back 拿不到「之前的位置」。
         if (CompatFlags.SWTHB_LOADED) {
             SwthbCompat.saveBackPoint(player);
         }
-        TeleportTransition transition = new TeleportTransition(player.level(),
+        TeleportTransition transition = new TeleportTransition(targetLevel,
                 new Vec3(x, y, z), player.getDeltaMovement(), yaw, player.getXRot(),
                 TeleportTransition.DO_NOTHING);
         Runnable onArrived = () -> player.sendSystemMessage(Component.literal("§a已传送到路径点"));

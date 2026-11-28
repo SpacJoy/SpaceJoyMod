@@ -11,7 +11,7 @@ public final class SpaceJoyPackets {
     }
 
     /** 服务端 → 客户端：配置快照 + 这个玩家能不能改（是不是 OP）。 */
-    public record ConfigS2C(boolean canEdit, boolean waypointEnabled,
+    public record ConfigS2C(boolean canEdit, boolean waypointEnabled, String waypointScope,
                             boolean eliteAbilityDrop, String eliteAbilityMinRarity,
                             boolean polymerRecipeFix, boolean taczConcurrencyFix,
                             boolean quietDisconnectEncodeError,
@@ -26,6 +26,7 @@ public final class SpaceJoyPackets {
                         (buf, p) -> {
                             buf.writeBoolean(p.canEdit);
                             buf.writeBoolean(p.waypointEnabled);
+                            buf.writeUtf(p.waypointScope);
                             buf.writeBoolean(p.eliteAbilityDrop);
                             buf.writeUtf(p.eliteAbilityMinRarity);
                             buf.writeBoolean(p.polymerRecipeFix);
@@ -37,9 +38,9 @@ public final class SpaceJoyPackets {
                             buf.writeBoolean(p.totemBottle);
                             buf.writeVarInt(p.totemBottleRatioPercent);
                         },
-                        buf -> new ConfigS2C(buf.readBoolean(), buf.readBoolean(), buf.readBoolean(),
-                                buf.readUtf(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean(),
-                                buf.readBoolean(), buf.readVarInt(), buf.readVarInt(),
+                        buf -> new ConfigS2C(buf.readBoolean(), buf.readBoolean(), buf.readUtf(),
+                                buf.readBoolean(), buf.readUtf(), buf.readBoolean(), buf.readBoolean(),
+                                buf.readBoolean(), buf.readBoolean(), buf.readVarInt(), buf.readVarInt(),
                                 buf.readBoolean(), buf.readVarInt()));
 
         @Override

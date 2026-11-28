@@ -38,9 +38,8 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
      */
     private static final String SODIUM_FREE_CAMERA_MIXIN =
             "net.spacejoy.mod.mixin.freecam.MixinLevelRendererFreeCameraSodium";
-    /** Xaero 小地图没装时，路径点登记混入连目标类都不存在，必须跳过。 */
-    private static final String XAERO_WAYPOINT_MIXIN =
-            "net.spacejoy.mod.mixin.xaero.XaeroWaypointSetMixin";
+    /** Xaero 小地图没装时，路径点登记混入连目标类都不存在，必须跳过。整包一起判，同包新增混入不用再改这里。 */
+    private static final String XAERO_MIXIN_PACKAGE = "net.spacejoy.mod.mixin.xaero.";
     /**
      * BuffMobs 状态表裁剪要直接读写 {@code BuffMobsWorldData} 的私有 {@code mobStates}，
      * 没装 buffmobs 时目标类根本不存在。整包一起判，将来加同包混入不用再改这里。
@@ -91,7 +90,7 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(SODIUM_MIXIN_PACKAGE)) {
             return FabricLoader.getInstance().isModLoaded("sodium");
         }
-        if (XAERO_WAYPOINT_MIXIN.equals(mixinClassName)) {
+        if (mixinClassName.startsWith(XAERO_MIXIN_PACKAGE)) {
             return FabricLoader.getInstance().isModLoaded("xaerominimap");
         }
         if (mixinClassName.startsWith(TACZ_MIXIN_PACKAGE)) {
