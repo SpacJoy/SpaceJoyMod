@@ -85,8 +85,10 @@ public final class SpaceJoyConfigScreen {
         buildGeneral(general, eb);
 
         ConfigCategory gameplay = builder.getOrCreateCategory(Component.translatable(K + "tab.gameplay"));
-        buildTweaks(gameplay, eb);
+        // 折叠组置顶，平铺小节排后面：见 buildFreeCameraGroup 的说明。
+        gameplay.addEntry(buildFreeCameraGroup(eb).build());
         buildCombat(gameplay, eb);
+        buildTweaks(gameplay, eb);
         buildFeatures(gameplay, eb, ea, jade);
 
         buildKeys(builder.getOrCreateCategory(Component.translatable(K + "tab.keys")), eb);
@@ -377,37 +379,15 @@ public final class SpaceJoyConfigScreen {
     // -------------------------------------------------------------------------------------
 
     /**
-     * 六项 tweakeroo 功能，按用途分区。
+     * 「游戏性」页里平铺的三节：移动、建造、外观。
      *
-     * <p>只有自由相机折起来 —— 它自己带五个开关，摊开会把整页顶下去。
-     * 其余每个功能区只有一两项，用一行小标题分隔就够了，不套折叠：
-     * 为了看一眼设置还得先点开一次，多一层没有意义的操作。
+     * <p>每节只有一两项，用一行小标题分隔就够了，不套折叠：为了看一眼设置还得先点开一次，
+     * 多一层没有意义的操作。超过三项的（自由相机、战斗）走 {@link #buildFreeCameraGroup}
+     * 那种默认折叠的组，并且排在页首。
      *
      * <p>全部是模组自己实现的，不依赖 MaLiLib，所以这里一项都不置灰 —— 没装 MaLiLib 也照常能用。
      */
     private static void buildTweaks(ConfigCategory category, ConfigEntryBuilder eb) {
-        // ---- 自由相机：唯一折叠的一组 ----
-        SubCategoryBuilder camera = eb.startSubCategory(Component.translatable(K + "section.freeCamera"))
-                .setExpanded(false);
-        // 走 setState 而不是直接写配置：这样在游戏里拨这个开关会立刻建/拆相机，也会弹提示，
-        // 和快捷键那条路径完全一致。
-        camera.add(toggle(eb, K + "freeCamera", SpaceJoyConfig.isFreeCamera(),
-                SpaceJoyConfig.DEFAULT_FREE_CAMERA,
-                net.spacejoy.mod.feature.freecam.SpaceJoyFreeCamera::setState, K + "freeCamera.tip"));
-        camera.add(toggle(eb, K + "freeCameraPlayerInputs", SpaceJoyConfig.isFreeCameraPlayerInputs(),
-                SpaceJoyConfig.DEFAULT_FREE_CAMERA_PLAYER_INPUTS,
-                SpaceJoyConfig::setFreeCameraPlayerInputs, K + "freeCameraPlayerInputs.tip"));
-        camera.add(toggle(eb, K + "freeCameraShowHands", SpaceJoyConfig.isFreeCameraShowHands(),
-                SpaceJoyConfig.DEFAULT_FREE_CAMERA_SHOW_HANDS,
-                SpaceJoyConfig::setFreeCameraShowHands, K + "freeCameraShowHands.tip"));
-        camera.add(toggle(eb, K + "freeCameraShowHotbar", SpaceJoyConfig.isFreeCameraShowHotbar(),
-                SpaceJoyConfig.DEFAULT_FREE_CAMERA_SHOW_HOTBAR,
-                SpaceJoyConfig::setFreeCameraShowHotbar, K + "freeCameraShowHotbar.tip"));
-        camera.add(toggle(eb, K + "freeCameraShowStatusBars", SpaceJoyConfig.isFreeCameraShowStatusBars(),
-                SpaceJoyConfig.DEFAULT_FREE_CAMERA_SHOW_STATUS_BARS,
-                SpaceJoyConfig::setFreeCameraShowStatusBars, K + "freeCameraShowStatusBars.tip"));
-        category.addEntry(camera.build());
-
         // ---- 移动 ----
         category.addEntry(section(eb, K + "section.movement"));
         category.addEntry(toggle(eb, K + "permanentSprint", SpaceJoyConfig.isPermanentSprint(),
@@ -437,6 +417,33 @@ public final class SpaceJoyConfigScreen {
                 SpaceJoyConfig.isHideProjectEArmor(),
                 SpaceJoyConfig.DEFAULT_HIDE_PROJECTE_ARMOR,
                 SpaceJoyConfig::setHideProjectEArmor, K + "hideProjectEArmor.tip"));
+    }
+
+    /**
+     * 自由相机折叠组。排在「游戏性」页最顶上：折叠组是整页里最显眼的「大项」，
+     * 放在页首一眼就能看到它在这里，不必先滚过一屏平铺的小开关。
+     */
+    private static SubCategoryBuilder buildFreeCameraGroup(ConfigEntryBuilder eb) {
+        SubCategoryBuilder camera = eb.startSubCategory(Component.translatable(K + "section.freeCamera"))
+                .setExpanded(false);
+        // 走 setState 而不是直接写配置：这样在游戏里拨这个开关会立刻建/拆相机，也会弹提示，
+        // 和快捷键那条路径完全一致。
+        camera.add(toggle(eb, K + "freeCamera", SpaceJoyConfig.isFreeCamera(),
+                SpaceJoyConfig.DEFAULT_FREE_CAMERA,
+                net.spacejoy.mod.feature.freecam.SpaceJoyFreeCamera::setState, K + "freeCamera.tip"));
+        camera.add(toggle(eb, K + "freeCameraPlayerInputs", SpaceJoyConfig.isFreeCameraPlayerInputs(),
+                SpaceJoyConfig.DEFAULT_FREE_CAMERA_PLAYER_INPUTS,
+                SpaceJoyConfig::setFreeCameraPlayerInputs, K + "freeCameraPlayerInputs.tip"));
+        camera.add(toggle(eb, K + "freeCameraShowHands", SpaceJoyConfig.isFreeCameraShowHands(),
+                SpaceJoyConfig.DEFAULT_FREE_CAMERA_SHOW_HANDS,
+                SpaceJoyConfig::setFreeCameraShowHands, K + "freeCameraShowHands.tip"));
+        camera.add(toggle(eb, K + "freeCameraShowHotbar", SpaceJoyConfig.isFreeCameraShowHotbar(),
+                SpaceJoyConfig.DEFAULT_FREE_CAMERA_SHOW_HOTBAR,
+                SpaceJoyConfig::setFreeCameraShowHotbar, K + "freeCameraShowHotbar.tip"));
+        camera.add(toggle(eb, K + "freeCameraShowStatusBars", SpaceJoyConfig.isFreeCameraShowStatusBars(),
+                SpaceJoyConfig.DEFAULT_FREE_CAMERA_SHOW_STATUS_BARS,
+                SpaceJoyConfig::setFreeCameraShowStatusBars, K + "freeCameraShowStatusBars.tip"));
+        return camera;
     }
 
     private static void buildCombat(ConfigCategory category, ConfigEntryBuilder eb) {
