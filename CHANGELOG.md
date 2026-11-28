@@ -4,6 +4,32 @@
 
 ***
 
+# V0.28.0 (2026-11-29)
+
+**近战辅助瞄准：按 Punchy Moves 正在播的攻击动画选拼击形状**\
+Full Changelog (相对于 0.27.0): [https://github.com/SpacJoy/SpaceJoyMod/compare/v0.27.0...v0.28.0](https://github.com/SpacJoy/SpaceJoyMod/compare/v0.27.0...v0.28.0)
+
+## ✨ 按 Punchy Moves 动作选拼击形状
+
+- **背景**：0.27.0 的近战辅助瞄准只会用「横扫带」一种形状，竖劈门板、直刺方盒虽然写了，但没有调用方。
+  空悦想按 Punchy Moves 正在播的动作来选：矛/三叉戟突刺就该是窄而深的直刺盒，斧/锤下劈就该是竖劈带。
+- **做法**：Punchy Moves 是闭源模组，公开接口 `AnimationIntent.query` 只能答「特殊动作 / 基础移动」，
+  分不出横扫还是突刺；当前动画片段藏在 `LocomotionController` 的私有攻击层里。所以新类
+  `PunchyMoveShape` 全程走反射（不引它的类、不加编译期依赖）：读 `PlayerAnimationEngine.PLAYERS` →
+  玩家状态 → `controller` → `swordAttack / spearAttack / tridentAttack / toolSwing / punch` 各层的 `clip`，
+  取到动画名后按关键字分类：`spear / trident / lunge / stab / thrust` → 直刺盒，
+  `axe / mace / hammer / chop / overhead / slam / vertical` → 竖劈带，其余 → 横扫带。
+- **时序**：Punchy Moves 在 `Minecraft.startAttack` 里只是登记一次主手动作，动画片段要等它自己的 tick
+  才开始播，所以攻击瞬间读到的是**上一刀**的动画名。按武器类别选拼击形状时这个偏差不要紧
+  （同一把武器的动画名前缀一样），第一刀读不到片段，直接用默认横扫带。
+- **回退**：没装 Punchy Moves、反射链任何一环断掉（类名/字段名改了）、当前没有攻击片段 —— 一律退回横扫带，
+  不抛异常、不刷日志，游戏不会因此崩溃。配置界面在未安装时把开关置灰。
+- **开关**：`meleeAssistFollowPunchy`，默认开，串总开关和近战辅助瞄准。配置「游戏性 → 战斗」页。
+- **验证**：编译通过；进游戏开着近战辅助瞄准，持矛/三叉戟时准星偏离目标也能直刺命中，持斧时竖劈范围变大、
+  横向变窄；关掉本开关后所有武器都回到横扫带。
+
+***
+
 # V0.27.0 (2026-11-29)
 
 **近战辅助瞄准：准星不用压在怪身上也能打到挥击范围内的目标**\
@@ -26,6 +52,12 @@ Full Changelog (相对于 0.26.0): [https://github.com/SpacJoy/SpaceJoyMod/compa
 - **范围说明**：这次只移植了命中几何。BetterCombat 的长按连击、前摇、服务端多目标包都没有搬，
   所以还是「点一下打一下」，没有任何服务端校验方面的变化。
 - **验证**：编译通过；进游戏开着功能，准星偏离僵尸半个身位左键能打中；准星压在村民/牛身上左键照常（原版行为）；关掉功能恢复原版。
+
+***
+
+# V0.26.0 (2026-11-28)
+
+**清理 Punchy 黑名单里属于未安装模组的失效条目**\
 Full Changelog (相对于 0.25.0): [https://github.com/SpacJoy/SpaceJoyMod/compare/v0.25.0...v0.26.0](https://github.com/SpacJoy/SpaceJoyMod/compare/v0.25.0...v0.26.0)
 
 ## ✨ Punchy 黑名单剪枝

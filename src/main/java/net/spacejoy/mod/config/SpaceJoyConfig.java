@@ -154,6 +154,14 @@ public final class SpaceJoyConfig {
     public static final int MAX_MELEE_ASSIST_RANGE = 6;
 
     /**
+     * 「按 Punchy Moves 动画选拼击形状」默认开。
+     *
+     * <p>它只是近战辅助瞄准的一个子选项：没装 Punchy Moves 时配置界面会把它置灰，运行时也不会去碰反射；
+     * 装了之后读不到动画就退回默认横扫带，不会比关着更差，所以没有理由让人多手动开一次。
+     */
+    public static final boolean DEFAULT_MELEE_ASSIST_FOLLOW_PUNCHY = true;
+
+    /**
      * Unbound 发光特效管线在光影下的修复，默认开。
      *
      * <p>默认开：不修就是「开光影后飞船力场/射线/BOSS 光束炸成彩虹条纹」，属于看得见的画面故障。
@@ -244,6 +252,7 @@ public final class SpaceJoyConfig {
     private static int meleeAssistAngle = DEFAULT_MELEE_ASSIST_ANGLE;
     private static int meleeAssistRange = DEFAULT_MELEE_ASSIST_RANGE;
     private static boolean meleeAssistThruWalls = false;
+    private static boolean meleeAssistFollowPunchy = DEFAULT_MELEE_ASSIST_FOLLOW_PUNCHY;
 
 
     private SpaceJoyConfig() {
@@ -303,6 +312,7 @@ public final class SpaceJoyConfig {
             meleeAssistAngle = clampMeleeAngle(readInt(root, "meleeAssistAngle", meleeAssistAngle));
             meleeAssistRange = clampMeleeRange(readInt(root, "meleeAssistRange", meleeAssistRange));
             meleeAssistThruWalls = readBool(root, "meleeAssistThruWalls", meleeAssistThruWalls);
+            meleeAssistFollowPunchy = readBool(root, "meleeAssistFollowPunchy", meleeAssistFollowPunchy);
 
         } catch (Exception e) {
             // 配置文件坏了就退回默认值，不要让模组起不来。
@@ -354,6 +364,7 @@ public final class SpaceJoyConfig {
         root.addProperty("meleeAssistAngle", meleeAssistAngle);
         root.addProperty("meleeAssistRange", meleeAssistRange);
         root.addProperty("meleeAssistThruWalls", meleeAssistThruWalls);
+        root.addProperty("meleeAssistFollowPunchy", meleeAssistFollowPunchy);
 
         try {
             Files.createDirectories(path().getParent());
@@ -924,5 +935,16 @@ public final class SpaceJoyConfig {
     public static void setMeleeAssistThruWalls(boolean value) {
         ensureLoaded();
         meleeAssistThruWalls = value;
+    }
+
+    /** 按 Punchy Moves 的攻击动画名选拼击形状。串 {@code enabled} 和近战辅助瞄准，默认开。 */
+    public static boolean isMeleeAssistFollowPunchy() {
+        ensureLoaded();
+        return enabled && meleeAssist && meleeAssistFollowPunchy;
+    }
+
+    public static void setMeleeAssistFollowPunchy(boolean value) {
+        ensureLoaded();
+        meleeAssistFollowPunchy = value;
     }
 }

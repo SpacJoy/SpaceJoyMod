@@ -467,6 +467,15 @@ public final class SpaceJoyConfigScreen {
                 SpaceJoyConfig.isMeleeAssistThruWalls(),
                 false,
                 SpaceJoyConfig::setMeleeAssistThruWalls, K + "meleeAssistThruWalls.tip"));
+        // 按 Punchy Moves 的攻击动画选拼击形状：它没有公开接口，只能反射读私有字段，所以没装时置灰。
+        boolean punchyMoves = CompatFlags.PUNCHY_MOVES_LOADED;
+        category.addEntry(gate(eb.startBooleanToggle(
+                        Component.translatable(K + "meleeAssistFollowPunchy"),
+                        SpaceJoyConfig.isMeleeAssistFollowPunchy())
+                .setDefaultValue(SpaceJoyConfig.DEFAULT_MELEE_ASSIST_FOLLOW_PUNCHY)
+                .setSaveConsumer(SpaceJoyConfig::setMeleeAssistFollowPunchy)
+                .setTooltip(tooltip(K + "meleeAssistFollowPunchy.tip", punchyMoves, "Punchy Moves"))
+                .build(), punchyMoves));
     }
 
     /** 分区小标题：只做视觉分隔，不加折叠。 */

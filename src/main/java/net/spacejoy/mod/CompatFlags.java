@@ -27,6 +27,8 @@ public final class CompatFlags {
     public static final boolean SODIUM_LOADED = FabricLoader.getInstance().isModLoaded("sodium");
     /** Punchy：黑名单剪枝的目标。 */
     public static final boolean PUNCHY_LOADED = FabricLoader.getInstance().isModLoaded("punchy");
+    /** Punchy Moves：近战辅助瞄准按它的攻击动画名选拼击形状。 */
+    public static final boolean PUNCHY_MOVES_LOADED = FabricLoader.getInstance().isModLoaded("punchy_moves");
 
     private CompatFlags() {
     }

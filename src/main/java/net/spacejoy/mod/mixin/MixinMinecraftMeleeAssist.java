@@ -7,14 +7,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.spacejoy.mod.CompatFlags;
 import net.spacejoy.mod.config.SpaceJoyConfig;
 import net.spacejoy.mod.feature.melee.MeleeHitbox;
 import net.spacejoy.mod.feature.melee.MeleeTargetFinder;
+import net.spacejoy.mod.feature.melee.PunchyMoveShape;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.List;
 
 /**
  * 近战辅助瞄准：挥剑时不用把准星压在怪身上，只要怪在挥击范围内就能打到。
@@ -86,13 +90,20 @@ public abstract class MixinMinecraftMeleeAssist {
             return null;
         }
 
-        MeleeTargetFinder.Parameters params = new MeleeTargetFinder.Parameters(
-                MeleeHitbox.HORIZONTAL_PLANE,
+        List<Entity> targets = MeleeTargetFinder.find(mc.player, null, spacejoy$parameters(mc)).targets();
+        return targets.isEmpty() ? null : targets.getFirst();
+    }
+
+    private static MeleeTargetFinder.Parameters spacejoy$parameters(Minecraft mc) {
+        MeleeHitbox shape = MeleeHitbox.HORIZONTAL_PLANE;
+        if (SpaceJoyConfig.isMeleeAssistFollowPunchy() && CompatFlags.PUNCHY_MOVES_LOADED) {
+            shape = PunchyMoveShape.resolve(mc.player);
+        }
+        return new MeleeTargetFinder.Parameters(
+                shape,
                 SpaceJoyConfig.getMeleeAssistAngle(),
                 SpaceJoyConfig.getMeleeAssistRange(),
                 SpaceJoyConfig.isMeleeAssistThruWalls());
-        MeleeTargetFinder.Result result = MeleeTargetFinder.find(mc.player, null, params);
-        return result.targets().isEmpty() ? null : result.targets().getFirst();
     }
 
     /** 近战武器 = 带 WEAPON 组件且每次攻击的物品耐久消耗大于 1。 */
