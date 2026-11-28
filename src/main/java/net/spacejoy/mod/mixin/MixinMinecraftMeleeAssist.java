@@ -105,7 +105,8 @@ public abstract class MixinMinecraftMeleeAssist {
                 shape,
                 SpaceJoyConfig.getMeleeAssistAngle(),
                 SpaceJoyConfig.getMeleeAssistRange(),
-                SpaceJoyConfig.isMeleeAssistThruWalls());
+                SpaceJoyConfig.isMeleeAssistThruWalls(),
+                SpaceJoyConfig.isMeleeAssistAllMobs());
     }
 
     /**

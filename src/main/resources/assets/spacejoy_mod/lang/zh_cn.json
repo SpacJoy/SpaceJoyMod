@@ -120,6 +120,8 @@
   "spacejoy_mod.config.meleeAssistThruWalls.tip": "关着时，中间隔着实心方块的怪不会被锁定。",
   "spacejoy_mod.config.meleeAssistFollowPunchy": "按 Punchy Moves 动作选拼击形状",
   "spacejoy_mod.config.meleeAssistFollowPunchy.tip": "根据 Punchy Moves 正在播的攻击动画名选拼击形状：矛、三叉戟按直刺算，斧、锤按竖劈算，其余按横扫算。读到的是上一刀的动画，第一刀用默认形状；动画名认不出来、或 Punchy Moves 改了内部字段，也退回默认形状。",
+  "spacejoy_mod.config.meleeAssistAllMobs": "对所有生物生效",
+  "spacejoy_mod.config.meleeAssistAllMobs.tip": "开着时，动物、村民、宠物只要在挥击范围内也会被当成目标（自己骑着的坐骑除外）。关着时只打怪物和正在盯着你的生物，避免误伤。",
   "spacejoy_mod.config.section.mobInfo": "生物信息",
   "spacejoy_mod.config.section.fix": "模组修复",
   "spacejoy_mod.config.section.elite": "精英联动",

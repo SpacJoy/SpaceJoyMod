@@ -120,6 +120,8 @@
   "spacejoy_mod.config.meleeAssistThruWalls.tip": "When off, mobs behind solid blocks are not locked on.",
   "spacejoy_mod.config.meleeAssistFollowPunchy": "Pick swing shape from Punchy Moves",
   "spacejoy_mod.config.meleeAssistFollowPunchy.tip": "Chooses the swing shape from the attack animation Punchy Moves is playing: spears and tridents count as a thrust, axes and maces as a chop, everything else as a horizontal sweep. It reads the previous swing's animation, so the first hit uses the default shape. Unknown animation names, or a Punchy Moves update that renamed its internals, also fall back to the default shape.",
+  "spacejoy_mod.config.meleeAssistAllMobs": "Target all mobs",
+  "spacejoy_mod.config.meleeAssistAllMobs.tip": "When on, animals, villagers and pets inside the swing area count as targets too (your own mount is still excluded). When off, only monsters and mobs that are already targeting you are hit, to avoid friendly fire.",
   "spacejoy_mod.config.section.mobInfo": "Mob info",
   "spacejoy_mod.config.section.fix": "Mod fixes",
   "spacejoy_mod.config.section.elite": "Elite integration",

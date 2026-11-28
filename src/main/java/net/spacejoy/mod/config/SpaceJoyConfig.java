@@ -152,6 +152,8 @@ public final class SpaceJoyConfig {
     public static final int DEFAULT_MELEE_ASSIST_RANGE = 3;
     public static final int MIN_MELEE_ASSIST_RANGE = 2;
     public static final int MAX_MELEE_ASSIST_RANGE = 6;
+    /** 「对所有生物生效」默认关：准星没对准也不误伤宠物、村民是近战辅助瞄准的基本承诺，想打谁就对准谁。 */
+    public static final boolean DEFAULT_MELEE_ASSIST_ALL_MOBS = false;
 
     /**
      * 「按 Punchy Moves 动画选拼击形状」默认开。
@@ -253,6 +255,7 @@ public final class SpaceJoyConfig {
     private static int meleeAssistRange = DEFAULT_MELEE_ASSIST_RANGE;
     private static boolean meleeAssistThruWalls = false;
     private static boolean meleeAssistFollowPunchy = DEFAULT_MELEE_ASSIST_FOLLOW_PUNCHY;
+    private static boolean meleeAssistAllMobs = DEFAULT_MELEE_ASSIST_ALL_MOBS;
 
 
     private SpaceJoyConfig() {
@@ -313,6 +316,7 @@ public final class SpaceJoyConfig {
             meleeAssistRange = clampMeleeRange(readInt(root, "meleeAssistRange", meleeAssistRange));
             meleeAssistThruWalls = readBool(root, "meleeAssistThruWalls", meleeAssistThruWalls);
             meleeAssistFollowPunchy = readBool(root, "meleeAssistFollowPunchy", meleeAssistFollowPunchy);
+            meleeAssistAllMobs = readBool(root, "meleeAssistAllMobs", meleeAssistAllMobs);
 
         } catch (Exception e) {
             // 配置文件坏了就退回默认值，不要让模组起不来。
@@ -365,6 +369,7 @@ public final class SpaceJoyConfig {
         root.addProperty("meleeAssistRange", meleeAssistRange);
         root.addProperty("meleeAssistThruWalls", meleeAssistThruWalls);
         root.addProperty("meleeAssistFollowPunchy", meleeAssistFollowPunchy);
+        root.addProperty("meleeAssistAllMobs", meleeAssistAllMobs);
 
         try {
             Files.createDirectories(path().getParent());
@@ -946,5 +951,16 @@ public final class SpaceJoyConfig {
     public static void setMeleeAssistFollowPunchy(boolean value) {
         ensureLoaded();
         meleeAssistFollowPunchy = value;
+    }
+
+    /** 对所有可攻击生物生效（不只是怪物）。串 {@code enabled} 和近战辅助瞄准，默认关。 */
+    public static boolean isMeleeAssistAllMobs() {
+        ensureLoaded();
+        return enabled && meleeAssist && meleeAssistAllMobs;
+    }
+
+    public static void setMeleeAssistAllMobs(boolean value) {
+        ensureLoaded();
+        meleeAssistAllMobs = value;
     }
 }

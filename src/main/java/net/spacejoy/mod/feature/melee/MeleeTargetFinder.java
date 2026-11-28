@@ -33,9 +33,14 @@ public final class MeleeTargetFinder {
     private MeleeTargetFinder() {
     }
 
-    /** 挥击参数：形状、角度（度，0 = 不限角度）、范围（格）、是否穿墙。 */
-    public record Parameters(MeleeHitbox hitbox, double angle, double range, boolean thruWalls) {
-    public boolean fullCircle() {
+    /**
+     * 挥击参数：形状、角度（度，0 = 不限角度）、范围（格）、是否穿墙、是否对所有可攻击生物生效。
+     *
+     * <p>{@code targetAllMobs} 关着时只打怪物和正盯着玩家的生物（防误伤）；开着时动物、村民、宠物
+     * 只要能被攻击且在范围内都算目标，自己骑着的坐骑仍然排除。
+     */
+    public record Parameters(MeleeHitbox hitbox, double angle, double range, boolean thruWalls, boolean targetAllMobs) {
+        public boolean fullCircle() {
             return angle > 180.0;
         }
     }
@@ -60,7 +65,7 @@ public final class MeleeTargetFinder {
         }
         obb.updateVertex();
 
-        List<Entity> candidates = coarsePass(player, cursorTarget, params.range());
+        List<Entity> candidates = coarsePass(player, cursorTarget, params.range(), params.targetAllMobs());
         List<Entity> hits = new ArrayList<>();
         for (Entity entity : candidates) {
             if (obb.intersects(entity.getBoundingBox().inflate(entity.getPickRadius()))
@@ -92,7 +97,7 @@ public final class MeleeTargetFinder {
         return entity.position().add(0, entity.getBbHeight() / 2.0, 0);
     }
 
-    private static List<Entity> coarsePass(Player player, Entity cursorTarget, double range) {
+    private static List<Entity> coarsePass(Player player, Entity cursorTarget, double range, boolean targetAllMobs) {
         AABB box = player.getBoundingBox().inflate(range * 2.0 + 1.0);
         List<Entity> entities = player.level().getEntities(player, box,
                 e -> !e.isSpectator() && e.isPickable());
@@ -101,12 +106,12 @@ public final class MeleeTargetFinder {
             if (entity == player || !entity.isAttackable()) {
                 continue;
             }
-            boolean direct = entity == cursorTarget;
-            if (!direct && !isHostile(player, entity)) {
-                continue;
-            }
             // 别打到自己正骑着的坐骑（除非它本身是怪）。
             if (entity == player.getVehicle() && !(entity instanceof Enemy)) {
+                continue;
+            }
+            boolean direct = entity == cursorTarget;
+            if (!direct && !targetAllMobs && !isHostile(player, entity)) {
                 continue;
             }
             result.add(entity);

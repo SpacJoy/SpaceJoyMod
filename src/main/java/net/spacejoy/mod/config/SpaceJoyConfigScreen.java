@@ -476,6 +476,10 @@ public final class SpaceJoyConfigScreen {
                 .setSaveConsumer(SpaceJoyConfig::setMeleeAssistFollowPunchy)
                 .setTooltip(tooltip(K + "meleeAssistFollowPunchy.tip", punchyMoves, "Punchy Moves"))
                 .build(), punchyMoves));
+        category.addEntry(toggle(eb, K + "meleeAssistAllMobs",
+                SpaceJoyConfig.isMeleeAssistAllMobs(),
+                SpaceJoyConfig.DEFAULT_MELEE_ASSIST_ALL_MOBS,
+                SpaceJoyConfig::setMeleeAssistAllMobs, K + "meleeAssistAllMobs.tip"));
     }
 
     /** 分区小标题：只做视觉分隔，不加折叠。 */
