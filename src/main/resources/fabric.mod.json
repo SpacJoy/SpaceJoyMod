@@ -36,7 +36,8 @@
   ],
   "custom": {
     "projecte:recipe_type_mappers": [
-      "net.spacejoy.mod.compat.emc.SpaceJoyRecipeTypeMapper"
+      "net.spacejoy.mod.compat.emc.SpaceJoyRecipeTypeMapper",
+      "net.spacejoy.mod.compat.emc.TaczGunSmithTableRecipeMapper"
     ]
   },
   "depends": {

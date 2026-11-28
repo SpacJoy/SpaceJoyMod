@@ -311,6 +311,33 @@ public final class SpaceJoyConfigScreen {
                 .setTooltip(tooltip(K + "projecteEmcCompat.tip", projecte, "ProjectEF"))
                 .build(), projecte));
 
+        // TaCZ 弹药 EMC：单独一条，想让子弹一文不值时只关这个。
+        category.addEntry(gate(eb.startBooleanToggle(
+                        Component.translatable(K + "taczAmmoEmc"),
+                        SpaceJoyConfig.isTaczAmmoEmc())
+                .setDefaultValue(SpaceJoyConfig.DEFAULT_TACZ_AMMO_EMC)
+                .setSaveConsumer(SpaceJoyConfig::setTaczAmmoEmc)
+                .setTooltip(tooltip(K + "taczAmmoEmc.tip", projecte && tacz, "ProjectEF 和 TaCZ"))
+                .build(), projecte && tacz));
+
+        // TaCZ 弹药堆叠上限：接管枪包里那个 clamp 之后的最终值。
+        category.addEntry(gate(eb.startBooleanToggle(
+                        Component.translatable(K + "taczAmmoStackOverride"),
+                        SpaceJoyConfig.isTaczAmmoStackOverride())
+                .setDefaultValue(SpaceJoyConfig.DEFAULT_TACZ_AMMO_STACK_OVERRIDE)
+                .setSaveConsumer(SpaceJoyConfig::setTaczAmmoStackOverride)
+                .setTooltip(tooltip(K + "taczAmmoStackOverride.tip", tacz, "TaCZ"))
+                .build(), tacz));
+        category.addEntry(gate(eb.startIntSlider(
+                        Component.translatable(K + "taczAmmoStackSize"),
+                        SpaceJoyConfig.getTaczAmmoStackSize(),
+                        SpaceJoyConfig.MIN_TACZ_AMMO_STACK_SIZE, SpaceJoyConfig.MAX_TACZ_AMMO_STACK_SIZE)
+                .setDefaultValue(SpaceJoyConfig.DEFAULT_TACZ_AMMO_STACK_SIZE)
+                .setTextGetter(v -> Component.translatable(K + "taczAmmoStackSize.value", v))
+                .setSaveConsumer(SpaceJoyConfig::setTaczAmmoStackSize)
+                .setTooltip(Component.translatable(K + "taczAmmoStackSize.tip"))
+                .build(), tacz));
+
         if (!polymer) {
             category.addEntry(note(eb, K + "missing.polymer"));
         }

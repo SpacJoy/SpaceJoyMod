@@ -88,6 +88,37 @@ public final class SpaceJoyConfig {
      */
     public static final boolean DEFAULT_PROJECTE_EMC_COMPAT = true;
     /**
+     * 是否给 TaCZ 的弹药按型号加 EMC，默认开。
+     *
+     * <p>与 {@link #DEFAULT_PROJECTE_EMC_COMPAT} 分开：那条管的是 Create / Unbound 的
+     * 机器配方和种子值，这条只管 TaCZ。有人想让子弹在转换桌里一文不值（枪战服常见），
+     * 关掉这条即可，不必连 Create 的 EMC 一起关。
+     *
+     * <p>关掉后弹药的 EMC 映射完全不参与，子弹在转换桌里保持"无 EMC"。
+     */
+    public static final boolean DEFAULT_TACZ_AMMO_EMC = true;
+    /**
+     * 是否接管 TaCZ 弹药的堆叠上限，默认开。
+     *
+     * <p>TaCZ 自己把 {@code MAX_STACK_SIZE} 夹在 [1, 99]（{@code AmmoItemDataAccessor}），
+     * 所以 6 发的 RPG 火箭和 100 发的步枪弹在背包里都只能按枪包写的值堆。
+     * 打开这条后统一覆写成 {@link #DEFAULT_TACZ_AMMO_STACK_SIZE}，可按需调。
+     */
+    public static final boolean DEFAULT_TACZ_AMMO_STACK_OVERRIDE = true;
+    /** 弹药堆叠上限默认值。 */
+    public static final int DEFAULT_TACZ_AMMO_STACK_SIZE = 99;
+    /** 弹药堆叠上限下限：1 就是"一颗一摞"，不允许 0 或负数。 */
+    public static final int MIN_TACZ_AMMO_STACK_SIZE = 1;
+    /**
+     * 弹药堆叠上限上限 99。
+     *
+     * <p>不是随便定的：26.x 的 {@code max_stack_size} 组件本身是
+     * {@code ExtraCodecs.intRange(1, 99)}，超过 99 会在序列化/网络同步时被 codec 拒绝，
+     * 表现为物品异常甚至断线。Stackable 之类的模组能放宽是因为它 mixin 掉了那个 codec，
+     * 我们不能假设玩家一定装了它。
+     */
+    public static final int MAX_TACZ_AMMO_STACK_SIZE = 99;
+    /**
      * Create 同步数据 NPE 防护，默认开。
      *
      * <p>默认开：不修就是「创造模式翻物品栏时随机崩」，属于崩溃级故障。
@@ -180,6 +211,9 @@ public final class SpaceJoyConfig {
     // ---- 配方兼容 / EMC 兼容 ----
     private static boolean unboundCreateRecipeFix = DEFAULT_UNBOUND_CREATE_RECIPE_FIX;
     private static boolean projecteEmcCompat = DEFAULT_PROJECTE_EMC_COMPAT;
+    private static boolean taczAmmoEmc = DEFAULT_TACZ_AMMO_EMC;
+    private static boolean taczAmmoStackOverride = DEFAULT_TACZ_AMMO_STACK_OVERRIDE;
+    private static int taczAmmoStackSize = DEFAULT_TACZ_AMMO_STACK_SIZE;
     private static boolean createEntryNullGuard = DEFAULT_CREATE_ENTRY_NULL_GUARD;
     private static boolean sodiumNvidiaWorkaroundRemoval = DEFAULT_SODIUM_NVIDIA_WORKAROUND_REMOVAL;
 
@@ -231,6 +265,9 @@ public final class SpaceJoyConfig {
             hideProjectEArmor = readBool(root, "hideProjectEArmor", hideProjectEArmor);
             unboundCreateRecipeFix = readBool(root, "unboundCreateRecipeFix", unboundCreateRecipeFix);
             projecteEmcCompat = readBool(root, "projecteEmcCompat", projecteEmcCompat);
+            taczAmmoEmc = readBool(root, "taczAmmoEmc", taczAmmoEmc);
+            taczAmmoStackOverride = readBool(root, "taczAmmoStackOverride", taczAmmoStackOverride);
+            taczAmmoStackSize = clampAmmoStackSize(readInt(root, "taczAmmoStackSize", taczAmmoStackSize));
             createEntryNullGuard = readBool(root, "createEntryNullGuard", createEntryNullGuard);
             sodiumNvidiaWorkaroundRemoval = readBool(root, "sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
 
@@ -274,6 +311,9 @@ public final class SpaceJoyConfig {
         root.addProperty("hideProjectEArmor", hideProjectEArmor);
         root.addProperty("unboundCreateRecipeFix", unboundCreateRecipeFix);
         root.addProperty("projecteEmcCompat", projecteEmcCompat);
+        root.addProperty("taczAmmoEmc", taczAmmoEmc);
+        root.addProperty("taczAmmoStackOverride", taczAmmoStackOverride);
+        root.addProperty("taczAmmoStackSize", taczAmmoStackSize);
         root.addProperty("createEntryNullGuard", createEntryNullGuard);
         root.addProperty("sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
 
@@ -340,6 +380,11 @@ public final class SpaceJoyConfig {
     /** 聊天记录上限夹到 100~16384，手改成 0 或负数也不会把记录清空。 */
     private static int clampChatHistory(int value) {
         return Math.max(MIN_CHAT_HISTORY_LENGTH, Math.min(MAX_CHAT_HISTORY_LENGTH, value));
+    }
+
+    /** 弹药堆叠夹到 1~99：上限是原版 {@code max_stack_size} codec 的硬上限，超了会序列化失败。 */
+    private static int clampAmmoStackSize(int value) {
+        return Math.max(MIN_TACZ_AMMO_STACK_SIZE, Math.min(MAX_TACZ_AMMO_STACK_SIZE, value));
     }
 
     private static void ensureLoaded() {
@@ -707,6 +752,43 @@ public final class SpaceJoyConfig {
     public static void setProjecteEmcCompat(boolean value) {
         ensureLoaded();
         projecteEmcCompat = value;
+    }
+
+    /**
+     * 是否给 TaCZ 弹药按型号加 EMC。
+     *
+     * <p>同时受总开关 {@code enabled} 约束：关掉总开关等于模组不介入。
+     */
+    public static boolean isTaczAmmoEmc() {
+        ensureLoaded();
+        return enabled && taczAmmoEmc;
+    }
+
+    public static void setTaczAmmoEmc(boolean value) {
+        ensureLoaded();
+        taczAmmoEmc = value;
+    }
+
+    /** 是否接管 TaCZ 弹药堆叠上限。同样受总开关约束。 */
+    public static boolean isTaczAmmoStackOverride() {
+        ensureLoaded();
+        return enabled && taczAmmoStackOverride;
+    }
+
+    public static void setTaczAmmoStackOverride(boolean value) {
+        ensureLoaded();
+        taczAmmoStackOverride = value;
+    }
+
+    /** 弹药堆叠上限（已夹在 1~99）。关掉接管时这个值不会被用到。 */
+    public static int getTaczAmmoStackSize() {
+        ensureLoaded();
+        return taczAmmoStackSize;
+    }
+
+    public static void setTaczAmmoStackSize(int value) {
+        ensureLoaded();
+        taczAmmoStackSize = clampAmmoStackSize(value);
     }
 
     /**

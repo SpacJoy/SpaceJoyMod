@@ -6,7 +6,8 @@
   "plugin": "net.spacejoy.mod.mixin.SpaceJoyMixinPlugin",
   "mixins": [
     "TaczDataHolderMixin",
-    "TaczDataHolderProviderMixin"
+    "TaczDataHolderProviderMixin",
+    "TaczAmmoStackSizeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
