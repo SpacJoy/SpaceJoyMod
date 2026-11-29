@@ -86,9 +86,8 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-      # 从 CHANGELOG.md 把「上一个正式版本之后的所有版本」拼成发布正文。
-      # 中间可能连着发了好几个版本没发 Release，只带最后一节会让玩家漏掉前面的改动。
-      # 参照 Remote-Controls 的做法：优先 CHANGELOG.md，抠不到退回 git log。
+      # 从 CHANGELOG.md 取「当前 tag 这一个版本」的段落作发布正文。
+      # 标题层级保持原样（## 版本 / ### 小节），一个 Release 只讲这一版改了什么。
       - name: Generate release body
         if: startsWith(github.ref, 'refs/tags/')
         id: body
@@ -103,41 +102,18 @@ jobs:
           # Release 标题用：沿用已有的 "SpaceJoyMod 0.15.0" 写法。
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
-          # 起点：本 tag 之前最近的一个 tag。没有就从头拼整份 CHANGELOG。
-          $prevTag = git describe --tags --abbrev=0 "$tagName^" 2>$null
-          $prevVersion = if ($prevTag) { $prevTag -replace '^v', '' } else { '0.0.0' }
-          Write-Host "previous=$prevVersion"
-
-          # 正文主体：从新到旧逐节收集，遇到不高于上一個版本的停手。
           $body = ''
           if (Test-Path 'CHANGELOG.md') {
             $md = Get-Content 'CHANGELOG.md' -Raw -Encoding UTF8
             # 文件末尾的 <!-- @format --> 与 # CHANGELOG 页脚落在最后一节里，先剪掉，否则会混进正文。
             $md = $md -replace '(?s)\n*<!--\s*@format\s*-->\s*\n+#\s*CHANGELOG\s*\n+(?:\*\*\*\s*)?\z', "`n"
             $pattern = '(?ms)^#\s*V(?<ver>\d+\.\d+\.\d+)[^\n]*\n(?<text>.*?)(?=^#\s*V\d+\.\d+\.\d+\b|\Z)'
-            $hits = [regex]::Matches($md, $pattern)
-            $prev = [version]$prevVersion
-            $sections = [System.Collections.Generic.List[string]]::new()
-            $first = ''
-            $last = ''
-            foreach ($h in $hits) {
-              $v = $h.Groups['ver'].Value
-              if ([version]$v -le $prev) { break }
-              $text = $h.Groups['text'].Value.Trim()
-              # 去掉尾部 *** 分隔线，再把节内的小标题降一级，避免和版本标题同级。
-              $text = ($text -replace '(?m)^\*\*\*\s*$', '').Trim()
-              $text = $text -replace '(?m)^##\s', '### '
-              if (-not $first) { $first = $v }
-              $last = $v
-              $sections.Add("## V$v`n`n$text")
-            }
-            if ($sections.Count -gt 0) {
-              if ($sections.Count -gt 1) {
-                $body = "自 $prevTag 以来共 $($sections.Count) 个版本（V$last → V$first），下面按从新到旧列出。`n`n" + ($sections -join "`n`n")
-              } else {
-                $body = $sections[0]
-              }
-              Write-Host "changelog hit: $($sections.Count) version(s), $($body.Length) chars"
+            $hit = [regex]::Matches($md, $pattern) | Where-Object { $_.Groups['ver'].Value -eq $version } | Select-Object -First 1
+            if ($hit) {
+              $body = $hit.Groups['text'].Value.Trim()
+              # 去掉尾部 *** 分隔线。
+              $body = ($body -replace '(?m)^\*\*\*\s*$', '').Trim()
+              Write-Host "changelog hit: V$version, $($body.Length) chars"
             } else {
               Write-Host "changelog miss for V$version"
             }
