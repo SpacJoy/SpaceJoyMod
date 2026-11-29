@@ -86,8 +86,9 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-      # 从 CHANGELOG.md 取「当前 tag 这一个版本」的段落作发布正文。
-      # 标题层级保持原样（## 版本 / ### 小节），一个 Release 只讲这一版改了什么。
+      # 把上一个 tag 之后所有版本的改动合并成一份发布正文。
+      # 不逐版罗列：按小节标题归并同一类改动（多个版本都写过的「文案」「修复」合成一节），
+      # 列表项按内容去重，版本号只在 Release 标题里出现一次。
       - name: Generate release body
         if: startsWith(github.ref, 'refs/tags/')
         id: body
@@ -102,27 +103,72 @@ jobs:
           # Release 标题用：沿用已有的 "SpaceJoyMod 0.15.0" 写法。
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
+          # 上一个 tag：正文只收它之后（不含它）的所有版本。
+          $prevTag = git describe --tags --abbrev=0 "$tagName^" 2>$null
+          $prevVersion = if ($prevTag) { $prevTag -replace '^v', '' } else { '0.0.0' }
+
           $body = ''
           if (Test-Path 'CHANGELOG.md') {
             $md = Get-Content 'CHANGELOG.md' -Raw -Encoding UTF8
             # 文件末尾的 <!-- @format --> 与 # CHANGELOG 页脚落在最后一节里，先剪掉，否则会混进正文。
             $md = $md -replace '(?s)\n*<!--\s*@format\s*-->\s*\n+#\s*CHANGELOG\s*\n+(?:\*\*\*\s*)?\z', "`n"
             $pattern = '(?ms)^#\s*V(?<ver>\d+\.\d+\.\d+)[^\n]*\n(?<text>.*?)(?=^#\s*V\d+\.\d+\.\d+\b|\Z)'
-            $hit = [regex]::Matches($md, $pattern) | Where-Object { $_.Groups['ver'].Value -eq $version } | Select-Object -First 1
-            if ($hit) {
-              $body = $hit.Groups['text'].Value.Trim()
-              # 去掉尾部 *** 分隔线。
-              $body = ($body -replace '(?m)^\*\*\*\s*$', '').Trim()
-              Write-Host "changelog hit: V$version, $($body.Length) chars"
-            } else {
-              Write-Host "changelog miss for V$version"
+            $prev = [version]$prevVersion
+            $sections = @()
+            foreach ($h in [regex]::Matches($md, $pattern)) {
+              $v = $h.Groups['ver'].Value
+              if ([version]$v -le $prev) { break }
+              $sections += , @{ Ver = $v; Text = $h.Groups['text'].Value.Trim() }
+            }
+            Write-Host "changelog: $($sections.Count) 个版本（V$($sections[0].Ver) → V$($sections[-1].Ver)）"
+
+            # 合并：同一小节标题的列表项并到一处（新的排在前面），内容相同只留一条。
+            $order = New-Object System.Collections.Generic.List[string]
+            $items = @{}
+            $headline = ''
+            foreach ($s in $sections) {
+              $cur = $null
+              foreach ($line in (($s.Text -replace '(?m)^\*\*\*\s*$', '') -split "`r?`n")) {
+                # 每个版本自己的对比链接、以及空行都不进正文。
+                if ($line -match '^\s*Full Changelog') { continue }
+                if ($line -match '^##\s+(?<h>.+?)\s*$') {
+                  $cur = $Matches['h']
+                  if (-not $items.ContainsKey($cur)) {
+                    $items[$cur] = New-Object System.Collections.Generic.List[string]
+                    $order.Add($cur)
+                  }
+                  continue
+                }
+                if ($null -eq $cur) {
+                  # 版本开头的加粗摘要，只取最新那版的一句。
+                  if (-not $headline -and $line -match '^\*\*') { $headline = $line.Trim() }
+                  continue
+                }
+                if ($line.Trim()) { $items[$cur].Add($line.TrimEnd()) }
+              }
+            }
+            if ($order.Count -gt 0) {
+              $out = New-Object System.Collections.Generic.List[string]
+              if ($headline) { $out.Add($headline); $out.Add('') }
+              foreach ($h in $order) {
+                $out.Add("### $h"); $out.Add('')
+                $seen = @{}
+                foreach ($it in $items[$h]) {
+                  $key = ($it -replace '^[-*+]\s+', '' -replace '\s+', ' ').Trim()
+                  if ($seen.ContainsKey($key)) { continue }
+                  $seen[$key] = 1
+                  $out.Add($it)
+                }
+                $out.Add('')
+              }
+              $body = ($out -join "`n").Trim()
+              Write-Host "merged body: $($body.Length) chars, $($order.Count) 个小节"
             }
           }
 
           if ([string]::IsNullOrWhiteSpace($body)) {
             # 兜底：拿上一个标签到 HEAD 的提交标题。
-            $tags = @(git tag --sort=-version:refname)
-            $prev = $tags | Where-Object { $_ -ne $tagName } | Select-Object -First 1
+            $prev = $prevTag
             if ($prev) {
               $log = git log --pretty=format:'- %s (%h)' "$prev..HEAD"
               $compare = "https://github.com/${{ github.repository }}/compare/$prev...$tagName"
