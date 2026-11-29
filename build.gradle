@@ -39,8 +39,7 @@ tasks.register('syncLibs', Copy) {
         // ProjectEF 的 IConfigurableElement#addConfigOptions 签名带 NeoForge 的 ModConfigSpec，
         // 编不过就说明这条链断了。forgeconfigapiport 是 ProjectEF 的硬依赖，一定在。
         include 'ForgeConfigAPIPort-*.jar'
-        // Punchy：黑名单剪枝混入的目标，只在编译期需要；Modrinth 上的同名项目是别的东西，
-        // 所以只走 syncLibs，不进 downloadLibs。
+        // Punchy：黑名单剪枝混入的目标，只在编译期需要。
         include 'punchy-*.jar'
         // punchy-moves 是另一个附属模组，不是本次的目标。
         exclude 'punchy-moves-*.jar'
@@ -131,6 +130,12 @@ tasks.register('downloadLibs') {
          file: 'xaerominimap-fabric-26.3-26.6.2.jar',
          sha1: '9b44e5718f9258ed32283a391e19a1d46464188a',
          url: 'https://cdn.modrinth.com/data/1bokaNcj/versions/MfxfgXaO/xaerominimap-fabric-26.3-26.6.2.jar'],
+        // Punchy：黑名单剪枝混入的编译目标。以前只走 syncLibs（注释说 Modrinth 上同名项目是
+        // 别的东西，其实 3.2b 就在 punchy-fpa 下），结果 CI 上没有这个 jar 直接编不过。
+        [name: 'punchy.jar', ver: '3.2b-fabric-26.3',
+         file: 'punchy-3.2b-fabric-26.3.jar',
+         sha1: '0b2856ce0b550391a1ce04186cee4f08a90e32ed',
+         url: 'https://cdn.modrinth.com/data/8aoMKplv/versions/JRytS9VK/punchy-3.2b-fabric-26.3.jar'],
         [name: 'swthb.jar', ver: '1.4',
          file: 'simple-warp-tpa-home-back-26.2.3-1.4.jar',
          sha1: '61b8f2bcd5dc5daa830089b38ff5cbbd2d467b21',
@@ -175,30 +180,53 @@ tasks.register('downloadLibs') {
         }
         if (missing.isEmpty()) {
             println 'libs/ 已齐全，跳过下载'
-            return
-        }
-        missing.each { art ->
-            def target = new File(libDir, art.name as String)
-            println "fetch ${art.name}  (${art.ver})  <- ${art.url}"
-            def tmp = new File(libDir, "${art.name}.part")
-            // 先落 .part 再改名：下载中途失败不会留下一个 sha1 对不上的半截文件，
-            // 下次重跑时能正常判定为"缺失"。
-            tmp.withOutputStream { os ->
-                new URL(art.url as String).openStream().withCloseable { is ->
-                    os << is
+        } else {
+            missing.each { art ->
+                def target = new File(libDir, art.name as String)
+                println "fetch ${art.name}  (${art.ver})  <- ${art.url}"
+                def tmp = new File(libDir, "${art.name}.part")
+                // 先落 .part 再改名：下载中途失败不会留下一个 sha1 对不上的半截文件，
+                // 下次重跑时能正常判定为"缺失"。
+                tmp.withOutputStream { os ->
+                    new URL(art.url as String).openStream().withCloseable { is ->
+                        os << is
+                    }
+                }
+                def actual = sha1Of(tmp)
+                if (actual != art.sha1) {
+                    tmp.delete()
+                    throw new GradleException(
+                        "${art.name} 下载后 sha1 不符：期望 ${art.sha1}，实际 ${actual}（${art.url}）")
+                }
+                if (target.exists() && !target.delete()) {
+                    throw new GradleException("无法覆盖 ${target}（文件被占用？）")
+                }
+                if (!tmp.renameTo(target)) {
+                    throw new GradleException("无法把 ${tmp} 改名为 ${target}")
                 }
             }
-            def actual = sha1Of(tmp)
-            if (actual != art.sha1) {
-                tmp.delete()
-                throw new GradleException(
-                    "${art.name} 下载后 sha1 不符：期望 ${art.sha1}，实际 ${actual}（${art.url}）")
+        }
+        // xaerolib 没有独立发布：Modrinth 上那个 ZaQIxZKn 只到 Forge 1.16.5，26.3 的
+        // fabric 版只作为内嵌 jar 躺在 xaerominimap 的 META-INF/jars/ 里。所以下载完之后
+        // 再从里面把它取出来 —— CI 上没有实例目录，不这么做编译期就找不到
+        // xaero.lib.common.config.option。本机 syncLibs 已经放好时这里直接跳过。
+        def libJar = new File(libDir, 'xaerolib.jar')
+        def minimapJar = new File(libDir, 'xaerominimap.jar')
+        if (!libJar.isFile()) {
+            if (!minimapJar.isFile()) {
+                throw new GradleException("${minimapJar} 不存在，无法提取 xaerolib.jar")
             }
-            if (target.exists() && !target.delete()) {
-                throw new GradleException("无法覆盖 ${target}（文件被占用？）")
-            }
-            if (!tmp.renameTo(target)) {
-                throw new GradleException("无法把 ${tmp} 改名为 ${target}")
+            new java.util.zip.ZipFile(minimapJar).withCloseable { zf ->
+                def nested = zf.entries().find {
+                    it.name.startsWith('META-INF/jars/xaerolib') && it.name.endsWith('.jar')
+                }
+                if (nested == null) {
+                    throw new GradleException("${minimapJar.name} 里没有内嵌的 xaerolib jar")
+                }
+                println "extract xaerolib.jar  <- ${minimapJar.name}!${nested.name}"
+                libJar.withOutputStream { os ->
+                    zf.getInputStream(nested).withCloseable { is -> os << is }
+                }
             }
         }
         println "libs/ 就绪：${artifacts.size()} 个 jar"
