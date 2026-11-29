@@ -12,7 +12,7 @@ import net.spacejoy.mod.config.SpaceJoyServerConfig;
  * {@code import org.cyclops...}，一旦 JVM 去解析它就会抛 {@code NoClassDefFoundError}。
  * 所以所有 EA 调用都必须先过 {@link CompatFlags#EA_LOADED}，且封在单独的类里。
  */
-final class TotemRecycleSupport {
+public final class TotemRecycleSupport {
     private TotemRecycleSupport() {
     }
 
@@ -22,7 +22,7 @@ final class TotemRecycleSupport {
      * <p>不使用 {@code instanceof ItemAbilityTotem}：那个类来自 EA，没装 EA 时 JVM 解析
      * 这段字节码就会失败。按 EA 的注册 id 判断更安全 —— 图腾的 id 是别人定义的公开数据。
      */
-    static boolean isAbilityTotem(ItemStack stack) {
+    public static boolean isAbilityTotem(ItemStack stack) {
         if (!CompatFlags.EA_LOADED || stack.isEmpty()) {
             return false;
         }

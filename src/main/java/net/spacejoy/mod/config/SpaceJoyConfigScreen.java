@@ -13,6 +13,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Rarity;
 import net.spacejoy.mod.CompatFlags;
+import net.spacejoy.mod.feature.punchy.PunchyBlacklistPruneStats;
 import net.spacejoy.mod.network.SpaceJoyClientNetwork;
 import net.spacejoy.mod.config.SpaceJoyServerConfig;
 import net.spacejoy.mod.irisdim.IrisDimClient;
@@ -291,7 +292,7 @@ public final class SpaceJoyConfigScreen {
                             SpaceJoyConfig.isPunchyBlacklistPrune())
                     .setDefaultValue(SpaceJoyConfig.DEFAULT_PUNCHY_BLACKLIST_PRUNE)
                     .setSaveConsumer(SpaceJoyConfig::setPunchyBlacklistPrune)
-                    .setTooltip(Component.translatable(K + "punchyBlacklistPrune.tip"))
+                    .setTooltip(punchyPruneTip())
                     .build(), punchy));
         }
         if (tacz) {
@@ -684,27 +685,68 @@ public final class SpaceJoyConfigScreen {
                 .build(), ok && SpaceJoyServerConfig.canEdit()));
         }
 
-        // 图腾换经验瓶：只依赖 EA，和上面的精英掉落是两条独立玩法。
-        if (ea) {
-            category.addEntry(section(eb, K + "section.totemBottle"));
-            category.addEntry(gate(eb.startBooleanToggle(
-                        Component.translatable(K + "totemBottle"),
-                        SpaceJoyServerConfig.isTotemBottle())
-                .setDefaultValue(SpaceJoyServerConfig.DEFAULT_TOTEM_BOTTLE)
-                .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("totemBottle", String.valueOf(v)))
-                .setTooltip(tooltip(K + "totemBottle.tip", ea, "Everlasting Abilities"))
-                .build(), ea && SpaceJoyServerConfig.canEdit()));
+        // 图腾回收与经验瓶：一条玩法链（图腾 → 经验瓶 → 转换桌），所以合成一组默认折叠。
+        // 五项挤在同一块里，摊开会让兼容页长出半屏。
+        boolean projecte = CompatFlags.PROJECTE_LOADED;
+        if (ea || projecte) {
+            SubCategoryBuilder totem = eb.startSubCategory(Component.translatable(K + "section.totemBottle"))
+                    .setExpanded(false);
+            if (ea) {
+                boolean canEdit = SpaceJoyServerConfig.canEdit();
+                totem.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "totemBottle"),
+                            SpaceJoyServerConfig.isTotemBottle())
+                    .setDefaultValue(SpaceJoyServerConfig.DEFAULT_TOTEM_BOTTLE)
+                    .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("totemBottle", String.valueOf(v)))
+                    .setTooltip(Component.translatable(K + "totemBottle.tip"))
+                    .build(), canEdit));
 
-            category.addEntry(gate(eb.startIntSlider(
-                        Component.translatable(K + "totemBottleRatioPercent"),
-                        SpaceJoyServerConfig.getTotemBottleRatioPercent(),
-                        SpaceJoyServerConfig.MIN_TOTEM_BOTTLE_RATIO_PERCENT,
-                        SpaceJoyServerConfig.MAX_TOTEM_BOTTLE_RATIO_PERCENT)
-                .setDefaultValue(SpaceJoyServerConfig.DEFAULT_TOTEM_BOTTLE_RATIO_PERCENT)
-                .setTextGetter(v -> Component.translatable(K + "totemBottleRatioPercent.value", v))
-                .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("totemBottleRatioPercent", String.valueOf(v)))
-                .setTooltip(tooltip(K + "totemBottleRatioPercent.tip", ea, "Everlasting Abilities"))
-                .build(), ea && SpaceJoyServerConfig.canEdit()));
+                totem.add(gate(eb.startIntSlider(
+                            Component.translatable(K + "totemBottleRatioPercent"),
+                            SpaceJoyServerConfig.getTotemBottleRatioPercent(),
+                            SpaceJoyServerConfig.MIN_TOTEM_BOTTLE_RATIO_PERCENT,
+                            SpaceJoyServerConfig.MAX_TOTEM_BOTTLE_RATIO_PERCENT)
+                    .setDefaultValue(SpaceJoyServerConfig.DEFAULT_TOTEM_BOTTLE_RATIO_PERCENT)
+                    .setTextGetter(v -> Component.translatable(K + "totemBottleRatioPercent.value", v))
+                    .setSaveConsumer(v -> SpaceJoyClientNetwork.sendConfig("totemBottleRatioPercent", String.valueOf(v)))
+                    .setTooltip(Component.translatable(K + "totemBottleRatioPercent.tip"))
+                    .build(), canEdit));
+
+                // 图腾堆叠上限：物品的默认组件只在启动时设一次，所以这项必须重启游戏才生效。
+                totem.add(gate(eb.startIntSlider(
+                            Component.translatable(K + "abilityTotemStackSize"),
+                            SpaceJoyConfig.getAbilityTotemStackSize(),
+                            SpaceJoyConfig.MIN_ABILITY_TOTEM_STACK_SIZE,
+                            SpaceJoyConfig.MAX_ABILITY_TOTEM_STACK_SIZE)
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_ABILITY_TOTEM_STACK_SIZE)
+                    .setTextGetter(v -> Component.translatable(K + "abilityTotemStackSize.value", v))
+                    .setSaveConsumer(SpaceJoyConfig::setAbilityTotemStackSize)
+                    .setTooltip(Component.translatable(K + "abilityTotemStackSize.tip"))
+                    .build(), ea));
+            }
+            // 经验瓶的 EMC 是这条链的末端：图腾换成瓶子之后，瓶子在转换桌里值多少。
+            if (projecte) {
+                totem.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "experienceBottleEmc"),
+                            SpaceJoyConfig.isExperienceBottleEmc())
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_EXPERIENCE_BOTTLE_EMC)
+                    .setSaveConsumer(SpaceJoyConfig::setExperienceBottleEmc)
+                    .setTooltip(Component.translatable(K + "experienceBottleEmc.tip"))
+                    .build(), projecte));
+                totem.add(gate(eb.startIntSlider(
+                            Component.translatable(K + "experienceBottleEmcPerXp"),
+                            SpaceJoyConfig.getExperienceBottleEmcPerXp(),
+                            SpaceJoyConfig.MIN_EXPERIENCE_BOTTLE_EMC_PER_XP,
+                            SpaceJoyConfig.MAX_EXPERIENCE_BOTTLE_EMC_PER_XP)
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_EXPERIENCE_BOTTLE_EMC_PER_XP)
+                    .setTextGetter(v -> Component.translatable(K + "experienceBottleEmcPerXp.value", v))
+                    .setSaveConsumer(SpaceJoyConfig::setExperienceBottleEmcPerXp)
+                    .setTooltip(Component.translatable(K + "experienceBottleEmcPerXp.tip"))
+                    .build(), projecte));
+            }
+            if (!totem.isEmpty()) {
+                category.addEntry(totem.build());
+            }
         }
     }
 
@@ -945,5 +987,21 @@ public final class SpaceJoyConfigScreen {
 
     private static AbstractConfigListEntry note(ConfigEntryBuilder eb, String key) {
         return eb.startTextDescription(Component.translatable(key).withColor(WARN_COLOR)).build();
+    }
+
+    /**
+     * Punchy 黑名单剪枝的说明：扫过就把「多少条里剔掉多少条」摊给玩家看，没扫过就退回不带数字的版本。
+     *
+     * <p>数字来自 {@link PunchyBlacklistPruneStats}，是这次启动 Punchy 载入配置时真实扫到的量；
+     * 开关关着时它永远是空的，此时说具体数字反而是假的。
+     */
+    private static Component[] punchyPruneTip() {
+        if (!PunchyBlacklistPruneStats.hasRecord()) {
+            return new Component[]{Component.translatable(K + "punchyBlacklistPrune.tip")};
+        }
+        return new Component[]{Component.translatable(K + "punchyBlacklistPrune.tip.scanned",
+                PunchyBlacklistPruneStats.getScanned(),
+                PunchyBlacklistPruneStats.getPruned(),
+                PunchyBlacklistPruneStats.getKept())};
     }
 }

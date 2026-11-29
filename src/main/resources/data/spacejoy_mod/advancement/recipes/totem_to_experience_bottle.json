@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "spacejoy_mod:totem_to_experience_bottle"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_ability_totem": {
+      "conditions": {
+        "items": [
+          {
+            "items": "everlastingabilities:ability_totem"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ability_totem"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spacejoy_mod:totem_to_experience_bottle"
+    ]
+  }
+}

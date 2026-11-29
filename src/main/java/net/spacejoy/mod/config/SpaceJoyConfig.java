@@ -98,6 +98,24 @@ public final class SpaceJoyConfig {
      */
     public static final boolean DEFAULT_TACZ_AMMO_EMC = true;
     /**
+     * 能力经验瓶是否有 EMC 值，默认开。
+     *
+     * <p>关掉后经验瓶在转换桌里就是「无 EMC」，既不能换也不能被换出来，
+     * 适合不想让图腾变成货币的玩法。
+     */
+    public static final boolean DEFAULT_EXPERIENCE_BOTTLE_EMC = true;
+    /**
+     * 能力经验瓶每 1 点经验折算多少 EMC，默认 100。
+     *
+     * <p>一瓶 100 经验 = 10000 EMC，和一颗钻石同档；这样「图腾 → 经验瓶 → EMC」这条路
+     * 不会变成刷钱机，也不至于让人宁可把图腾扔了。
+     */
+    public static final int DEFAULT_EXPERIENCE_BOTTLE_EMC_PER_XP = 100;
+    /** 比例下限 1：再低就等于经验瓶没有价值，不如直接关掉整条功能。 */
+    public static final int MIN_EXPERIENCE_BOTTLE_EMC_PER_XP = 1;
+    /** 比例上限 200：再往上一个图腾换的经验瓶就能顶掉一堆钻石，等于绕过整个 EMC 经济。 */
+    public static final int MAX_EXPERIENCE_BOTTLE_EMC_PER_XP = 200;
+    /**
      * 是否接管 TaCZ 弹药的堆叠上限，默认开。
      *
      * <p>TaCZ 自己把 {@code MAX_STACK_SIZE} 夹在 [1, 99]（{@code AmmoItemDataAccessor}），
@@ -118,6 +136,24 @@ public final class SpaceJoyConfig {
      * 我们不能假设玩家一定装了它。
      */
     public static final int MAX_TACZ_AMMO_STACK_SIZE = 99;
+    /**
+     * 相同能力图腾的堆叠上限，默认 64。
+     *
+     * <p>只有能力存储完全相同的图腾才会真的合到一格，不同能力的图腾组件不同，
+     * 原版判「不是同一种物品」，天然分开放。
+     *
+     * <p>设 1 就是回退到 EA 原本的「一张一格」。
+     */
+    public static final int DEFAULT_ABILITY_TOTEM_STACK_SIZE = 64;
+    /** 图腾堆叠上限下限 1：等于关掉这条功能。 */
+    public static final int MIN_ABILITY_TOTEM_STACK_SIZE = 1;
+    /**
+     * 图腾堆叠上限上限 99。
+     *
+     * <p>和弹药同理：{@code max_stack_size} 组件是 {@code ExtraCodecs.intRange(1, 99)}，
+     * 超过 99 在序列化或网络同步时会被 codec 拒绝。
+     */
+    public static final int MAX_ABILITY_TOTEM_STACK_SIZE = 99;
     /**
      * Create 同步数据 NPE 防护，默认开。
      *
@@ -146,9 +182,9 @@ public final class SpaceJoyConfig {
      * <p>它改的是近战手感，玩原版剑法的人不一定会喜欢；默认关，想用的人自己去开。
      */
     public static final boolean DEFAULT_MELEE_ASSIST = false;
-    public static final int DEFAULT_MELEE_ASSIST_ANGLE = 120;
+    public static final int DEFAULT_MELEE_ASSIST_ANGLE = 90;
     public static final int MIN_MELEE_ASSIST_ANGLE = 30;
-    public static final int MAX_MELEE_ASSIST_ANGLE = 360;
+    public static final int MAX_MELEE_ASSIST_ANGLE = 120;
     public static final int DEFAULT_MELEE_ASSIST_RANGE = 3;
     public static final int MIN_MELEE_ASSIST_RANGE = 2;
     public static final int MAX_MELEE_ASSIST_RANGE = 6;
@@ -245,6 +281,9 @@ public final class SpaceJoyConfig {
     private static boolean taczAmmoEmc = DEFAULT_TACZ_AMMO_EMC;
     private static boolean taczAmmoStackOverride = DEFAULT_TACZ_AMMO_STACK_OVERRIDE;
     private static int taczAmmoStackSize = DEFAULT_TACZ_AMMO_STACK_SIZE;
+    private static int abilityTotemStackSize = DEFAULT_ABILITY_TOTEM_STACK_SIZE;
+    private static boolean experienceBottleEmc = DEFAULT_EXPERIENCE_BOTTLE_EMC;
+    private static int experienceBottleEmcPerXp = DEFAULT_EXPERIENCE_BOTTLE_EMC_PER_XP;
     private static boolean createEntryNullGuard = DEFAULT_CREATE_ENTRY_NULL_GUARD;
     private static boolean sodiumNvidiaWorkaroundRemoval = DEFAULT_SODIUM_NVIDIA_WORKAROUND_REMOVAL;
     private static boolean punchyBlacklistPrune = DEFAULT_PUNCHY_BLACKLIST_PRUNE;
@@ -308,6 +347,9 @@ public final class SpaceJoyConfig {
             taczAmmoEmc = readBool(root, "taczAmmoEmc", taczAmmoEmc);
             taczAmmoStackOverride = readBool(root, "taczAmmoStackOverride", taczAmmoStackOverride);
             taczAmmoStackSize = clampAmmoStackSize(readInt(root, "taczAmmoStackSize", taczAmmoStackSize));
+            abilityTotemStackSize = clampAbilityTotemStackSize(readInt(root, "abilityTotemStackSize", abilityTotemStackSize));
+            experienceBottleEmc = readBool(root, "experienceBottleEmc", experienceBottleEmc);
+            experienceBottleEmcPerXp = clampExperienceBottleEmcPerXp(readInt(root, "experienceBottleEmcPerXp", experienceBottleEmcPerXp));
             createEntryNullGuard = readBool(root, "createEntryNullGuard", createEntryNullGuard);
             sodiumNvidiaWorkaroundRemoval = readBool(root, "sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
             punchyBlacklistPrune = readBool(root, "punchyBlacklistPrune", punchyBlacklistPrune);
@@ -361,6 +403,9 @@ public final class SpaceJoyConfig {
         root.addProperty("taczAmmoEmc", taczAmmoEmc);
         root.addProperty("taczAmmoStackOverride", taczAmmoStackOverride);
         root.addProperty("taczAmmoStackSize", taczAmmoStackSize);
+        root.addProperty("abilityTotemStackSize", abilityTotemStackSize);
+        root.addProperty("experienceBottleEmc", experienceBottleEmc);
+        root.addProperty("experienceBottleEmcPerXp", experienceBottleEmcPerXp);
         root.addProperty("createEntryNullGuard", createEntryNullGuard);
         root.addProperty("sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
         root.addProperty("punchyBlacklistPrune", punchyBlacklistPrune);
@@ -447,6 +492,15 @@ public final class SpaceJoyConfig {
     /** 弹药堆叠夹到 1~99：上限是原版 {@code max_stack_size} codec 的硬上限，超了会序列化失败。 */
     private static int clampAmmoStackSize(int value) {
         return Math.max(MIN_TACZ_AMMO_STACK_SIZE, Math.min(MAX_TACZ_AMMO_STACK_SIZE, value));
+    }
+
+    /** 图腾堆叠上限夹到 1~99：同时受原版 codec 硬上限约束。 */
+    private static int clampAbilityTotemStackSize(int value) {
+        return Math.max(MIN_ABILITY_TOTEM_STACK_SIZE, Math.min(MAX_ABILITY_TOTEM_STACK_SIZE, value));
+    }
+
+    private static int clampExperienceBottleEmcPerXp(int value) {
+        return Math.max(MIN_EXPERIENCE_BOTTLE_EMC_PER_XP, Math.min(MAX_EXPERIENCE_BOTTLE_EMC_PER_XP, value));
     }
 
     private static void ensureLoaded() {
@@ -851,6 +905,44 @@ public final class SpaceJoyConfig {
     public static void setTaczAmmoStackSize(int value) {
         ensureLoaded();
         taczAmmoStackSize = clampAmmoStackSize(value);
+    }
+
+    /** 能力图腾的堆叠上限（已夹在 1~99）。设 1 等于关掉堆叠。 */
+    public static int getAbilityTotemStackSize() {
+        ensureLoaded();
+        return abilityTotemStackSize;
+    }
+
+    public static void setAbilityTotemStackSize(int value) {
+        ensureLoaded();
+        abilityTotemStackSize = clampAbilityTotemStackSize(value);
+    }
+
+    /**
+     * 能力经验瓶是否有 EMC。
+     *
+     * <p>串 {@code enabled} 总开关：总开关一关，整个 ProjectEF 补值都不该生效。
+     * 关掉后经验瓶在转换桌里没有 EMC，既换不进去也换不出来。
+     */
+    public static boolean isExperienceBottleEmc() {
+        ensureLoaded();
+        return enabled && experienceBottleEmc;
+    }
+
+    public static void setExperienceBottleEmc(boolean value) {
+        ensureLoaded();
+        experienceBottleEmc = value;
+    }
+
+    /** 经验瓶的兑换比例：1 点经验值多少 EMC（已夹在 1~200）。 */
+    public static int getExperienceBottleEmcPerXp() {
+        ensureLoaded();
+        return experienceBottleEmcPerXp;
+    }
+
+    public static void setExperienceBottleEmcPerXp(int value) {
+        ensureLoaded();
+        experienceBottleEmcPerXp = clampExperienceBottleEmcPerXp(value);
     }
 
     /**

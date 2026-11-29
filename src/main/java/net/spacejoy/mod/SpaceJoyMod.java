@@ -8,6 +8,7 @@ import net.spacejoy.mod.compat.MobGlow;
 import net.spacejoy.mod.compat.emc.EmcCompat;
 import net.spacejoy.mod.config.SpaceJoyConfig;
 import net.spacejoy.mod.config.SpaceJoyServerConfig;
+import net.spacejoy.mod.feature.totem.AbilityTotemStackSupport;
 import net.spacejoy.mod.feature.totem.TotemBottleRegistries;
 import net.spacejoy.mod.network.SpaceJoyNetwork;
 import org.slf4j.Logger;
@@ -30,6 +31,9 @@ import org.slf4j.LoggerFactory;
  *   <li>功能：按维度切换 Iris 光影包（需要 Iris）</li>
  *   <li>修复：Unbound 的 Create 兼容配方字段写成复数，导致整张 recipe 注册表加载失败、进不去存档</li>
  *   <li>兼容：让 ProjectEF 能给 Unbound / Create / TaCZ 的物品算 EMC（教它读自定义配方类型 + 补种子值）</li>
+ *   <li>兼容：能力经验瓶进转换桌只换 EMC，不会被记进知识库（需要 ProjectEF）</li>
+ *   <li>功能：能力图腾按配置的上限堆叠（需要 Everlasting Abilities；改完要重启游戏）</li>
+ *   <li>功能：把图腾、经验瓶摆进合成格换经验瓶，多格与整摞都算，产物装的是所有材料的经验总和</li>
  * </ul>
  *
  * <p>每一项都能在 ModMenu 的配置界面里单独开关，配置存 {@code config/spacejoy-mod.json}；
@@ -66,6 +70,8 @@ public class SpaceJoyMod implements ModInitializer {
         // 图腾换经验瓶：注册物品、组件、配方序列化器。注册本身无条件（注册表是静态的），
         // 是否真正生效由配方在匹配时判断，见 AbilityTotemRecycle / TotemBottleRecipe。
         TotemBottleRegistries.init();
+        // 图腾堆叠：改的是物品的默认组件，只在这里注册一次，改完重启才生效。
+        AbilityTotemStackSupport.init();
         // 副手火把是纯客户端功能，不在这里注册（见 SpaceJoyClient）。
         SpaceJoyServerConfig.load();
         SpaceJoyNetwork.init();

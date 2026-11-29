@@ -66,6 +66,7 @@ public final class EmcCompat {
             // 没装 ProjectEF 就什么都不做。
             return;
         }
+        ExperienceBottleLearnGuard.init();
         if (SpaceJoyConfig.isDebugLog()) {
             SpaceJoyMod.LOGGER.info("[emc] EMC 兼容已启用（数据包 + 配方类型映射器，由 ProjectEF 自行发现）");
         }

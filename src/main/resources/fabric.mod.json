@@ -38,6 +38,12 @@
     "projecte:recipe_type_mappers": [
       "net.spacejoy.mod.compat.emc.SpaceJoyRecipeTypeMapper",
       "net.spacejoy.mod.compat.emc.TaczGunSmithTableRecipeMapper"
+    ],
+    "projecte:data_component_processors": [
+      "net.spacejoy.mod.compat.emc.ExperienceBottleEmcProcessor"
+    ],
+    "projecte:emc_mappers": [
+      "net.spacejoy.mod.compat.emc.ExperienceBottleEmcOffMapper"
     ]
   },
   "depends": {

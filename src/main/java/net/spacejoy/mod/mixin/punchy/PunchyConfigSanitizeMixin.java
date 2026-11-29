@@ -9,6 +9,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.spacejoy.mod.SpaceJoyMod;
 import net.spacejoy.mod.config.SpaceJoyConfig;
+import net.spacejoy.mod.feature.punchy.PunchyBlacklistPruneStats;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -18,10 +19,11 @@ import punchy.config.PunchyConfig;
 /**
  * 在 Punchy 载入配置时剔除指向「未安装模组」的黑名单条目。
  *
- * <p>Punchy 的物品黑名单里常见别人整合包留下的命名空间（本实例有 lrtactical、
- * superbwarfare、cgs 等 7 个没装的模组共 70 条），这些条目永远匹配不到物品，
+ * <p>Punchy 的物品黑名单里常见别人整合包留下的命名空间（本实例有 superbwarfare、
+ * cgs、lrtactical 等没装的模组），这些条目永远匹配不到物品，
  * 但 {@code findBlacklistMatch} 每帧仍要逐条线性扫描整个列表，双持还要扫两遍。
- * 把死条目去掉纯粹是省 CPU，不改变任何判定结果。
+ * 把死条目去掉纯粹是省 CPU，不改变任何判定结果。剔掉多少条由启动时实际扫到的列表决定，
+ * 结果记进 {@link PunchyBlacklistPruneStats} 供配置界面提示文案显示。
  *
  * <p>注入点是 {@code private static Data sanitize(Data)} 的 HEAD：它是
  * {@code load}、{@code applyRuntime}、{@code applyAndSave} 三条路径的唯一汇合点，
@@ -42,7 +44,8 @@ public abstract class PunchyConfigSanitizeMixin {
         }
 
         Set<String> loadedNamespaces = loadedNamespaces();
-        List<String> kept = new ArrayList<>(data.itemBlacklist.size());
+        int scanned = data.itemBlacklist.size();
+        List<String> kept = new ArrayList<>(scanned);
         List<String> dropped = new ArrayList<>();
         for (String entry : data.itemBlacklist) {
             if (entry == null) {
@@ -57,6 +60,9 @@ public abstract class PunchyConfigSanitizeMixin {
             }
         }
 
+        // 先记再返回：sanitize 一次启动会被调多次，第一次之后入参已是剪过的列表，
+        // 统计类只认扫到条数最多的那一次，不会被后面的 0 覆盖。
+        PunchyBlacklistPruneStats.record(scanned, dropped.size());
         if (dropped.isEmpty()) {
             return;
         }
