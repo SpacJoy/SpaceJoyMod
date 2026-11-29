@@ -107,8 +107,17 @@ jobs:
           $prevTag = git describe --tags --abbrev=0 "$tagName^" 2>$null
           $prevVersion = if ($prevTag) { $prevTag -replace '^v', '' } else { '0.0.0' }
 
+          # 手写的 release-notes/<版本>.md 优先：那是按「现在能做什么」写的，比机器拼出来的 CHANGELOG 好读。
           $body = ''
-          if (Test-Path 'CHANGELOG.md') {
+          foreach ($p in @("release-notes/$version.md", "release-notes/v$version.md")) {
+            if (Test-Path $p) {
+              $body = (Get-Content $p -Raw -Encoding UTF8).Trim()
+              Write-Host "hand-written notes: $p ($($body.Length) chars)"
+              break
+            }
+          }
+
+          if (-not $body -and (Test-Path 'CHANGELOG.md')) {
             $md = Get-Content 'CHANGELOG.md' -Raw -Encoding UTF8
             # 文件末尾的 <!-- @format --> 与 # CHANGELOG 页脚落在最后一节里，先剪掉，否则会混进正文。
             $md = $md -replace '(?s)\n*<!--\s*@format\s*-->\s*\n+#\s*CHANGELOG\s*\n+(?:\*\*\*\s*)?\z', "`n"
