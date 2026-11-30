@@ -8,6 +8,7 @@ import net.spacejoy.mod.compat.MobGlow;
 import net.spacejoy.mod.compat.emc.EmcCompat;
 import net.spacejoy.mod.config.SpaceJoyConfig;
 import net.spacejoy.mod.config.SpaceJoyServerConfig;
+import net.spacejoy.mod.feature.flight.FlightAssist;
 import net.spacejoy.mod.feature.totem.AbilityTotemStackSupport;
 import net.spacejoy.mod.feature.totem.TotemBottleRegistries;
 import net.spacejoy.mod.network.SpaceJoyNetwork;
@@ -73,6 +74,8 @@ public class SpaceJoyMod implements ModInitializer {
         TotemBottleRegistries.init();
         // 图腾堆叠：改的是物品的默认组件，只在这里注册一次，改完重启才生效。
         AbilityTotemStackSupport.init();
+        // 飞行能力 2 级的抗击退（升空那一半是纯客户端的，见 SpaceJoyClient）。
+        FlightAssist.init();
         // 副手火把是纯客户端功能，不在这里注册（见 SpaceJoyClient）。
         SpaceJoyServerConfig.load();
         SpaceJoyNetwork.init();

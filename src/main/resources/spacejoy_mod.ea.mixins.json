@@ -7,7 +7,9 @@
   "mixins": [
     "AbilityTotemStackConsumeMixin",
     "ContainerExtendedAccessor",
-    "ItemInventoryContainerAccessor"
+    "FlightMaxLevelMixin",
+    "ItemInventoryContainerAccessor",
+    "PlayerAirborneMiningMixin"
   ],
   "injectors": {
     "defaultRequire": 1

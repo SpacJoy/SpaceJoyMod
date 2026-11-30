@@ -635,6 +635,16 @@ public final class SpaceJoyConfigScreen {
                 .setTooltip(tooltip(K + "mobLabelDistance.tip", ea, "Everlasting Abilities"))
                 .build(), ea));
 
+        // 飞行 2 级：抬上限 + 免滞空挖掘惩罚 + 长按升空 + 抗击退，四件事绑一个开关。
+        // 拆开给四个开关只会让「关一半」变成半残状态，所以这里只给一个。
+        category.addEntry(gate(eb.startBooleanToggle(
+                        Component.translatable(K + "flightLevelTwo"),
+                        SpaceJoyConfig.isFlightLevelTwo())
+                .setDefaultValue(SpaceJoyConfig.DEFAULT_FLIGHT_LEVEL_TWO)
+                .setSaveConsumer(SpaceJoyConfig::setFlightLevelTwo)
+                .setTooltip(tooltip(K + "flightLevelTwo.tip", ea, "Everlasting Abilities"))
+                .build(), ea));
+
         // ---- 装备 ----
         category.addEntry(section(eb, K + "section.equipment"));
         category.addEntry(toggle(eb, K + "autoSwitchElytra", SpaceJoyConfig.isAutoSwitchElytra(),

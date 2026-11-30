@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.Minecraft;
 import net.spacejoy.mod.feature.OffhandTorchGuard;
+import net.spacejoy.mod.feature.flight.FlightAssistClientTick;
 import net.spacejoy.mod.feature.freecam.SpaceJoyFreeCamera;
 import net.spacejoy.mod.feature.punchy.PunchyGgtuHandBridge;
 import net.spacejoy.mod.config.SpaceJoyConfigScreen;
@@ -33,6 +34,8 @@ public final class SpaceJoyClient implements ClientModInitializer {
         SpaceJoyClientNetwork.init();
         // 装了 Punchy + GGTU 时，把 Punchy 的手臂姿态转给 GGTU 的插帧。
         PunchyGgtuHandBridge.init();
+        // 飞行能力 2 级：按住跳跃键空中升空（抗击退在服务端，见 FlightAssist）。
+        FlightAssistClientTick.init();
 
         // 自由相机每 tick 推进一次：相机自己飞，或者跟着玩家走。
         ClientTickEvents.END_CLIENT_TICK.register(client -> {

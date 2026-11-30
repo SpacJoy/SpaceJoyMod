@@ -57,6 +57,13 @@ public final class SpaceJoyConfig {
      * 再远受实体渲染距离限制，调了也不会更远，只会白给每帧多算几帧标签。
      */
     public static final int MAX_MOB_LABEL_DISTANCE = 64;
+    /**
+     * 把 EA 的飞行能力上限抬到 2 级，并挂上抗击退（1 级起）、免滞空挖掘惩罚、长按升空、缓降滑翔（2 级起），默认开。
+     *
+     * <p>给一个总开关是因为这些都在改 EA 原本的能力强度：不想要的人关掉之后，
+     * 飞行就退回 EA 自己那一套（1 级上限、只有创造式飞行），不用卸载模组。
+     */
+    public static final boolean DEFAULT_FLIGHT_LEVEL_TWO = true;
     public static final boolean DEFAULT_IRIS_DIMENSION_SHADERS = true;
     public static final boolean DEFAULT_ELITE_ABILITY_DROP = true;
     public static final boolean DEFAULT_OFFHAND_TORCH_GUARD = false;
@@ -324,6 +331,9 @@ public final class SpaceJoyConfig {
     private static boolean punchyBlacklistPrune = DEFAULT_PUNCHY_BLACKLIST_PRUNE;
     private static boolean punchyGgtuHandSmooth = DEFAULT_PUNCHY_GGTU_HAND_SMOOTH;
 
+    // ---- 飞行能力 2 级（SpaceJoy 对 EA 的扩展）----
+    private static boolean flightLevelTwo = DEFAULT_FLIGHT_LEVEL_TWO;
+
     // ---- 近战辅助瞄准（移植自 BetterCombat 的命中几何）----
     private static boolean meleeAssist = DEFAULT_MELEE_ASSIST;
     private static int meleeAssistAngle = DEFAULT_MELEE_ASSIST_ANGLE;
@@ -392,6 +402,7 @@ public final class SpaceJoyConfig {
             sodiumNvidiaWorkaroundRemoval = readBool(root, "sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
             punchyBlacklistPrune = readBool(root, "punchyBlacklistPrune", punchyBlacklistPrune);
             punchyGgtuHandSmooth = readBool(root, "punchyGgtuHandSmooth", punchyGgtuHandSmooth);
+            flightLevelTwo = readBool(root, "flightLevelTwo", flightLevelTwo);
             meleeAssist = readBool(root, "meleeAssist", meleeAssist);
             meleeAssistAngle = clampMeleeAngle(readInt(root, "meleeAssistAngle", meleeAssistAngle));
             meleeAssistRange = clampMeleeRange(readInt(root, "meleeAssistRange", meleeAssistRange));
@@ -451,6 +462,7 @@ public final class SpaceJoyConfig {
         root.addProperty("sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
         root.addProperty("punchyBlacklistPrune", punchyBlacklistPrune);
         root.addProperty("punchyGgtuHandSmooth", punchyGgtuHandSmooth);
+        root.addProperty("flightLevelTwo", flightLevelTwo);
         root.addProperty("meleeAssist", meleeAssist);
         root.addProperty("meleeAssistAngle", meleeAssistAngle);
         root.addProperty("meleeAssistRange", meleeAssistRange);
@@ -1058,6 +1070,22 @@ public final class SpaceJoyConfig {
     public static void setPunchyGgtuHandSmooth(boolean value) {
         ensureLoaded();
         punchyGgtuHandSmooth = value;
+    }
+
+    /**
+     * 飞行能力升到 2 级以及配套效果是否启用。串 {@code enabled}，默认开。
+     *
+     * <p>关掉之后 EA 的飞行退回原样（上限 1 级），抗击退、挖掘惩罚、长按升空、缓降滑翔都不再生效。
+     * 已经在身上的 2 级不会掉级，但等级比较会失败，所以那几样立刻停用。
+     */
+    public static boolean isFlightLevelTwo() {
+        ensureLoaded();
+        return enabled && flightLevelTwo;
+    }
+
+    public static void setFlightLevelTwo(boolean value) {
+        ensureLoaded();
+        flightLevelTwo = value;
     }
 
     /** 近战辅助瞄准：准星没对准怪也能打到挥击范围内的目标。串 {@code enabled}，默认关。 */

@@ -6,6 +6,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
@@ -21,7 +22,41 @@ import org.cyclops.everlastingabilities.api.IAbilityType;
  * 否则本类加载时会因为找不到 EA 的类而抛 NoClassDefFoundError。
  */
 public final class EACompat {
+    /**
+     * 飞行能力的翻译键，同时充当它的身份标识。
+     *
+     * <p>用翻译键而不是注册 id：注册 id 是数据包文件名（{@code everlastingabilities:flight}），
+     * 别的整合包可以改文件名换 id，但翻译键写在能力 json 的 {@code name} 字段里，
+     * 改动它会让 EA 的界面文案跟着变，没人会那么干。
+     */
+    public static final String FLIGHT_TRANSLATION_KEY = "ability.everlastingabilities.flight";
+
+    /** 飞行能力的等级上限，2 级起免滞空挖掘惩罚。 */
+    public static final int FLIGHT_MAX_LEVEL = 2;
+
     private EACompat() {
+    }
+
+    /**
+     * 玩家身上飞行能力的等级，没有这个能力时返回 0。
+     *
+     * <p>客户端也能读到：EA 用 {@code SendAbilityStorePacket} 把能力存储同步到客户端，
+     * 而挖掘速度是在客户端预测的，两边必须给同一个答案，否则会出现「挖了不掉」的抖动。
+     */
+    public static int getFlightLevel(Player player) {
+        var store = EverlastingAbilitiesInstance.MOD.getAbilityHelpers()
+                .getEntityAbilityStore(player)
+                .orElse(null);
+        if (store == null) {
+            return 0;
+        }
+        for (Ability ability : store.getAbilities()) {
+            if (!ability.isEmpty()
+                    && FLIGHT_TRANSLATION_KEY.equals(ability.getAbilityType().getTranslationKey())) {
+                return ability.getLevel();
+            }
+        }
+        return 0;
     }
 
     /**

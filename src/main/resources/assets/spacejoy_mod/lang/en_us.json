@@ -76,6 +76,8 @@
   "spacejoy_mod.config.mobLabelDistance": "Label view distance",
   "spacejoy_mod.config.mobLabelDistance.tip": "How close you must be for the label to render. Default 10 blocks, range 4 to 64.",
   "spacejoy_mod.config.mobLabelDistance.value": "%s blocks",
+  "spacejoy_mod.config.flightLevelTwo": "Flight ability reaches level 2",
+  "spacejoy_mod.config.flightLevelTwo.tip": "Raises the flight ability cap from 1 to 2. Level 1 already grants +0.25 knockback resistance; at level 2 you also get: no 5x mining slowdown while airborne, hold jump to keep ascending, and a slow glide when falling. Turn off to fall back to plain EA flight.",
   "spacejoy_mod.config.mobLabel.tip": "Show what a mob can drop under its name tag.\nMobs without abilities get no label. Client side only.",
   "spacejoy_mod.config.offhandTorchGuard": "Keep torches in the off hand",
   "spacejoy_mod.config.offhandTorchGuard.tip": "Once the off-hand torch stack is down to the keep count, stop placing from the off hand,\nso you always keep a light source. Off by default.",
