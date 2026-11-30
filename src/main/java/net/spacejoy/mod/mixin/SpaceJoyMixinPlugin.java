@@ -68,6 +68,10 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
      * Punchy 黑名单剪枝：目标是 Punchy 内部配置类，没装 Punchy 时必须跳过。整包一起判。
      */
     private static final String PUNCHY_MIXIN_PACKAGE = "net.spacejoy.mod.mixin.punchy.";
+    /**
+     * Diorama 传送命令接管：目标是 Diorama 的 {@code dev.diorama.waypoint.Waypoints}，没装必须跳过。整包一起判。
+     */
+    private static final String DIORAMA_MIXIN_PACKAGE = "net.spacejoy.mod.mixin.diorama.";
 
 
     @Override
@@ -96,6 +100,9 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
         }
         if (mixinClassName.startsWith(PUNCHY_MIXIN_PACKAGE)) {
             return FabricLoader.getInstance().isModLoaded("punchy");
+        }
+        if (mixinClassName.startsWith(DIORAMA_MIXIN_PACKAGE)) {
+            return FabricLoader.getInstance().isModLoaded("diorama");
         }
         if (mixinClassName.startsWith(XAERO_MIXIN_PACKAGE)) {
             return FabricLoader.getInstance().isModLoaded("xaerominimap");

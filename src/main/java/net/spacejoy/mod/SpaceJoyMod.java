@@ -34,6 +34,7 @@ import org.slf4j.LoggerFactory;
  *   <li>兼容：能力经验瓶进转换桌只换 EMC，不会被记进知识库（需要 ProjectEF）</li>
  *   <li>功能：能力图腾按配置的上限堆叠（需要 Everlasting Abilities；改完要重启游戏）</li>
  *   <li>功能：把图腾、经验瓶摆进合成格换经验瓶，多格与整摞都算，产物装的是所有材料的经验总和</li>
+ *   <li>兼容：Diorama 地图上建的路径点自动登记进传送表，{@code /sjwp} 也能传过去（需要 Diorama）</li>
  * </ul>
  *
  * <p>每一项都能在 ModMenu 的配置界面里单独开关，配置存 {@code config/spacejoy-mod.json}；

@@ -127,6 +127,11 @@ public final class SpaceJoyClientNetwork {
         }
     }
 
+    /** 当前是否接管路径点登记。Diorama 的同步线程据此决定要不要继续推点。 */
+    public static boolean waypointsHandled() {
+        return SpaceJoyServerConfig.shouldHandleWaypoints(isSingleplayer());
+    }
+
     private static boolean isSingleplayer() {
         // 单人时服务端就在同一个 JVM 里，配置/路径点表直接改本地即可，不用绕网络包。
         return Minecraft.getInstance().getSingleplayerServer() != null;

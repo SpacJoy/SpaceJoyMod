@@ -16,7 +16,8 @@
     "xaero.XaeroTeleportCommandMixin",
     "sodium.SodiumWorkaroundsMixin",
     "sodium.SodiumNvidiaWorkaroundsMixin",
-    "punchy.PunchyConfigSanitizeMixin"
+    "punchy.PunchyConfigSanitizeMixin",
+    "diorama.DioramaTeleportCommandMixin"
   ],
   "injectors": {
     "defaultRequire": 1

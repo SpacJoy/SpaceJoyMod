@@ -32,6 +32,8 @@ tasks.register('syncLibs', Copy) {
         include '*xaerominimap*.jar'
         // simple-warp-tpa-home-back：/sjwp 复用它记返回点、走它的传送通道，运行时软依赖。
         include 'simple-warp-tpa-home-back-*.jar'
+        // Diorama 地图：路径点同步走它的官方 addon API（入口点 diorama），只在编译期需要。
+        include 'diorama-*.jar'
         // ProjectEF：EMC 兼容要真正实现它的 IRecipeTypeMapper / IEMCMapper 接口，
         // 没法走反射（它的 AnnotationHelper 用 asSubclass 校验，不实现接口直接 ClassCastException）。
         // 它的 api 包是稳定公开面，且它是本整合包的固定组件，所以这条用 compileOnly 链接。
@@ -55,6 +57,7 @@ tasks.register('syncLibs', Copy) {
             if (name.startsWith('TACZ-Refabricated-')) return 'tacz.jar'
             if (name.contains('xaerominimap')) return 'xaerominimap.jar'
             if (name.startsWith('simple-warp-tpa-home-back-')) return 'swthb.jar'
+            if (name.startsWith('diorama-')) return 'diorama.jar'
             if (name.startsWith('ProjectEF-') && name.endsWith('-api.jar')) return 'projecte-api.jar'
             if (name.startsWith('ForgeConfigAPIPort-')) return 'forgeconfigapiport.jar'
             if (name.matches('punchy-\\d.*')) return 'punchy.jar'
@@ -140,6 +143,12 @@ tasks.register('downloadLibs') {
          file: 'simple-warp-tpa-home-back-26.2.3-1.4.jar',
          sha1: '61b8f2bcd5dc5daa830089b38ff5cbbd2d467b21',
          url: 'https://cdn.modrinth.com/data/4Ywm3d1c/versions/Or9vuzmp/simple-warp-tpa-home-back-26.2.3-1.4.jar'],
+        // Diorama：路径点同步走它的官方 addon API（dev.diorama.api，jar 内自带，不要重复打包）。
+        // Modrinth 上最新的还是 0.11.0，0.12.0 只在 GitHub Release 上，所以这条用直链。
+        [name: 'diorama.jar', ver: '0.12.0+26.3',
+         file: 'diorama-0.12.0+26.3.jar',
+         sha1: '5848fe88ce0b5e5bd8aa95624b6b370051a7c19a',
+         url: 'https://github.com/SunkenInTime/diorama/releases/download/v0.12.0/diorama-0.12.0%2B26.3.jar'],
         // EMC 兼容要真正实现 ProjectEF 的 IRecipeTypeMapper 接口（它用 asSubclass 校验，
         // 反射实现会被直接拒掉），所以这条是编译期硬依赖。
         // 用 -api.jar（145 KB）而不是整包（5 MB）：里面只有 api 包，正是编译期需要的那些接口，
@@ -259,7 +268,8 @@ dependencies {
             'libs/cloth-config.jar', 'libs/modmenu.jar', 'libs/sodium.jar',
             'libs/iris.jar', 'libs/jei.jar', 'libs/buffmobs.jar', 'libs/tacz.jar',
             'libs/xaerominimap.jar', 'libs/xaerolib.jar', 'libs/swthb.jar',
-            'libs/projecte-api.jar', 'libs/forgeconfigapiport.jar', 'libs/punchy.jar')
+            'libs/projecte-api.jar', 'libs/forgeconfigapiport.jar', 'libs/punchy.jar',
+            'libs/diorama.jar')
 }
 
 tasks.named('compileJava').configure {

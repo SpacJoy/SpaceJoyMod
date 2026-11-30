@@ -18,7 +18,8 @@
     ],
     "jade": ["net.spacejoy.mod.jade.MobAbilityJadePlugin"],
     "modmenu": ["net.spacejoy.mod.modmenu.ModMenuIntegration"],
-    "sodium:config_api_user": ["net.spacejoy.mod.irisdim.compat.sodium.SodiumConfigEntrypoint"]
+    "sodium:config_api_user": ["net.spacejoy.mod.irisdim.compat.sodium.SodiumConfigEntrypoint"],
+    "diorama": ["net.spacejoy.mod.compat.diorama.SpaceJoyDioramaAddon"]
   },
   "mixins": [
     "spacejoy_mod.mixins.json",
@@ -67,6 +68,7 @@
     "projecte": "*",
     "unbound": "*",
     "create": "*",
-    "punchy": "*"
+    "punchy": "*",
+    "diorama": "*"
   }
 }
