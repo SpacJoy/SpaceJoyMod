@@ -43,6 +43,8 @@ tasks.register('syncLibs', Copy) {
         include 'punchy-*.jar'
         // punchy-moves 是另一个附属模组，不是本次的目标。
         exclude 'punchy-moves-*.jar'
+        // 旅行者背包：穿戴态铺睡袋要直接调它的 ServerActions / AttachmentUtils，走不了反射（要返回 BlockState）。
+        include '*travelersbackpack-fabric*.jar'
         rename { String name ->
             if (name.startsWith('Jade-')) return 'jade.jar'
             if (name.contains('everlastingabilities')) return 'everlastingabilities.jar'
@@ -58,6 +60,7 @@ tasks.register('syncLibs', Copy) {
             if (name.startsWith('ProjectEF-') && name.endsWith('-api.jar')) return 'projecte-api.jar'
             if (name.startsWith('ForgeConfigAPIPort-')) return 'forgeconfigapiport.jar'
             if (name.matches('punchy-\\d.*')) return 'punchy.jar'
+            if (name.contains('travelersbackpack-fabric')) return 'travelersbackpack.jar'
             return 'cyclopscore.jar'
         }
     }
@@ -159,6 +162,12 @@ tasks.register('downloadLibs') {
          file: 'ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar',
          sha1: 'a0d802d2cb010a5054c72f1ccf248433b6e0bafb',
          url: 'https://cdn.modrinth.com/data/ohNO6lps/versions/JpKvrr9J/ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar'],
+        // 旅行者背包：穿戴态铺睡袋要调它的 ServerActions#placeAndUseSleepingBag 和
+        // BackpackBlockEntity#getProperSleepingBag（返回 BlockState，反射拿不干净），走 compileOnly。
+        [name: 'travelersbackpack.jar', ver: '26.3-11.4.6',
+         file: 'travelersbackpack-fabric-26.3-11.4.6.jar',
+         sha1: '02ad5297d333cf7fd8b773392e46a3568c4c2514',
+         url: 'https://cdn.modrinth.com/data/rlloIFEV/versions/RSmOmcy4/travelersbackpack-fabric-26.3-11.4.6.jar'],
     ]
 
     doLast {
@@ -259,7 +268,8 @@ dependencies {
             'libs/cloth-config.jar', 'libs/modmenu.jar', 'libs/sodium.jar',
             'libs/iris.jar', 'libs/jei.jar', 'libs/buffmobs.jar', 'libs/tacz.jar',
             'libs/xaerominimap.jar', 'libs/xaerolib.jar', 'libs/swthb.jar',
-            'libs/projecte-api.jar', 'libs/forgeconfigapiport.jar', 'libs/punchy.jar')
+            'libs/projecte-api.jar', 'libs/forgeconfigapiport.jar', 'libs/punchy.jar',
+            'libs/travelersbackpack.jar')
 }
 
 tasks.named('compileJava').configure {

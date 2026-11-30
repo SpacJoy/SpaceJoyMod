@@ -87,6 +87,24 @@ public final class SpaceJoyPackets {
         }
     }
 
+    /**
+     * 客户端 → 服务端：穿戴着旅行者背包直接铺睡袋并睡下。
+     *
+     * <p>没有字段：铺在哪、用什么颜色都由服务端按玩家当前位置和他的背包算，
+     * 客户端说了不算。
+     */
+    public record SleepingBagC2S() implements CustomPacketPayload {
+        public static final Type<SleepingBagC2S> TYPE =
+                new Type<>(Identifier.fromNamespaceAndPath("spacejoy_mod", "sleeping_bag_c2s"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, SleepingBagC2S> CODEC =
+                StreamCodec.unit(new SleepingBagC2S());
+
+        @Override
+        public Type<SleepingBagC2S> type() {
+            return TYPE;
+        }
+    }
+
     /** 客户端 → 服务端：登记/删除路径点。op = "add" 或 "del"。 */
     public record WaypointC2S(String op, String name, int x, int y, int z, String dimension)
             implements CustomPacketPayload {

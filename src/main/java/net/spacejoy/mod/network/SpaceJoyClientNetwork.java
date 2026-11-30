@@ -10,6 +10,7 @@ import net.spacejoy.mod.config.SpaceJoyConfigScreen;
 import net.spacejoy.mod.config.SpaceJoyServerConfig;
 import net.spacejoy.mod.network.SpaceJoyPackets.ConfigC2S;
 import net.spacejoy.mod.network.SpaceJoyPackets.ConfigS2C;
+import net.spacejoy.mod.network.SpaceJoyPackets.SleepingBagC2S;
 import net.spacejoy.mod.network.SpaceJoyPackets.StatusRequestC2S;
 import net.spacejoy.mod.network.SpaceJoyPackets.WaypointC2S;
 
@@ -79,8 +80,7 @@ public final class SpaceJoyClientNetwork {
         }
     }
 
-    /** GUI 保存一个服务端配置项：单人本地直接改（不鉴权），多人发 C2S 让服务端按 OP 复核。 */
-    public static void sendConfig(String key, String value) {
+    /** GUI 保存一个服务端配置项：单人本地直接改（不鉴权），多人发 C2S 让服务端按 OP 复核。 */    public static void sendConfig(String key, String value) {
         if (isSingleplayer()) {
             SpaceJoyServerConfig.set(key, value);
         } else if (ClientPlayNetworking.canSend(ConfigC2S.TYPE)) {
@@ -124,6 +124,17 @@ public final class SpaceJoyClientNetwork {
                     PENDING.add(packet);
                 }
             }
+        }
+    }
+
+    /** 穿戴着旅行者背包铺睡袋。位置由服务端按玩家当前站位算，客户端不传坐标。 */
+    public static void sendSleepingBag() {
+        try {
+            if (ClientPlayNetworking.canSend(SleepingBagC2S.TYPE)) {
+                ClientPlayNetworking.send(new SleepingBagC2S());
+            }
+        } catch (RuntimeException ignored) {
+            // 连接还没就绪：忽略，玩家再按一次就好。
         }
     }
 

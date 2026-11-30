@@ -67,6 +67,7 @@
     "projecte": "*",
     "unbound": "*",
     "create": "*",
-    "punchy": "*"
+    "punchy": "*",
+    "travelersbackpack": "*"
   }
 }

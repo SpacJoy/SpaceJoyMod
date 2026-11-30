@@ -5,6 +5,8 @@
   "key.spacejoy_mod.irisdim.open_config": "打开规则编辑器",
   "key.spacejoy_mod.open_config": "打开配置界面",
   "key.spacejoy_mod.open_rules": "打开光影规则编辑器",
+  "key.spacejoy_mod.sleeping_bag": "铺睡袋并睡觉",
+  "message.spacejoy_mod.sleeping_bag.missing": "旅行者背包里没有睡袋。",
   "spacejoy_mod.config.debugLog": "输出日志",
   "spacejoy_mod.config.debugLog.tip": "模组往游戏日志 logs/latest.log 里写自己的运行记录。\n默认开着，信息很少；排查问题时才用得上。",
   "spacejoy_mod.config.angelBlock": "浮空放置方块",
