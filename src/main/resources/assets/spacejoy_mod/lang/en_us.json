@@ -5,8 +5,6 @@
   "key.spacejoy_mod.irisdim.open_config": "Open rule editor",
   "key.spacejoy_mod.open_config": "Open config screen",
   "key.spacejoy_mod.open_rules": "Open shader rules",
-  "key.spacejoy_mod.sleeping_bag": "Lay out sleeping bag",
-  "message.spacejoy_mod.sleeping_bag.missing": "There is no sleeping bag in the traveler's backpack.",
   "spacejoy_mod.config.debugLog": "Write log output",
   "spacejoy_mod.config.debugLog.tip": "Writes this mod's run notes into the game log, logs/latest.log.\nOn by default and very quiet; only useful when troubleshooting.",
   "spacejoy_mod.config.angelBlock": "Place blocks in mid-air",

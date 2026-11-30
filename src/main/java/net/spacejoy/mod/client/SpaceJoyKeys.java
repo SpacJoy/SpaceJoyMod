@@ -20,7 +20,6 @@ import net.spacejoy.mod.feature.freecam.SpaceJoyFreeCamera;
 import net.spacejoy.mod.irisdim.IrisDimClient;
 import net.spacejoy.mod.irisdim.client.DimensionSwitchController;
 import net.spacejoy.mod.irisdim.client.gui.ConfigScreen;
-import net.spacejoy.mod.network.SpaceJoyClientNetwork;
 
 /**
  * 界面与功能快捷键。
@@ -45,12 +44,10 @@ public final class SpaceJoyKeys implements ClientModInitializer {
     private static final String OPEN_CONFIG_KEY = "key.spacejoy_mod.open_config";
     private static final String OPEN_RULES_KEY = "key.spacejoy_mod.open_rules";
     private static final String FREE_CAMERA_KEY = "key.spacejoy_mod.free_camera";
-    private static final String SLEEPING_BAG_KEY = "key.spacejoy_mod.sleeping_bag";
 
     private static KeyMapping openConfigKey;
     private static KeyMapping openRulesKey;
     private static KeyMapping freeCameraKey;
-    private static KeyMapping sleepingBagKey;
 
     /**
      * 本模组注册的全部按键，按显示顺序排列。
@@ -59,7 +56,7 @@ public final class SpaceJoyKeys implements ClientModInitializer {
      * {@link #onInitializeClient()} 里挂上去、再往这里加一行即可。
      */
     public static java.util.List<KeyMapping> allMappings() {
-        return java.util.List.of(openConfigKey, openRulesKey, freeCameraKey, sleepingBagKey);
+        return java.util.List.of(openConfigKey, openRulesKey, freeCameraKey);
     }
 
     /**
@@ -114,8 +111,6 @@ public final class SpaceJoyKeys implements ClientModInitializer {
         // 反而会在整合包里跟别的模组撞车。留空，玩家想用快捷键自己去按键绑定里设。
         freeCameraKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 FREE_CAMERA_KEY, InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), category));
-        sleepingBagKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                SLEEPING_BAG_KEY, InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), category));
 
         ClientTickEvents.END_CLIENT_TICK.register(SpaceJoyKeys::handleKeys);
 
@@ -142,28 +137,6 @@ public final class SpaceJoyKeys implements ClientModInitializer {
                 SpaceJoyFreeCamera.toggle();
             }
         }
-        // 穿戴着旅行者背包直接铺睡袋。默认没绑键，玩家自己去按键绑定里设。
-        while (sleepingBagKey.consumeClick()) {
-            if (client.gui.screen() == null && client.player != null) {
-                laySleepingBag(client);
-            }
-        }
-    }
-
-    /**
-     * 没穿背包时不发包 —— 服务端那条路本来也会直接返回，但白跑一趟网络线程没意义。
-     *
-     * <p>旅行者背包没装时绝不能碰 {@code TravelersBackpackSleepCompat}：那个类直接
-     * import 了别人的类，加载即 NoClassDefFoundError。
-     */
-    private static void laySleepingBag(Minecraft client) {
-        if (!CompatFlags.TRAVELERS_BACKPACK_LOADED) {
-            return;
-        }
-        if (!net.spacejoy.mod.compat.travelersbackpack.TravelersBackpackSleepCompat.isWearing(client.player)) {
-            return;
-        }
-        SpaceJoyClientNetwork.sendSleepingBag();
     }
 
     private static void openConfig(Minecraft client) {

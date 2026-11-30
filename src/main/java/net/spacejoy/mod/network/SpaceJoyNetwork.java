@@ -22,11 +22,9 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.registries.Registries;
 import net.spacejoy.mod.CompatFlags;
 import net.spacejoy.mod.compat.SwthbCompat;
-import net.spacejoy.mod.compat.travelersbackpack.TravelersBackpackSleepCompat;
 import net.spacejoy.mod.config.SpaceJoyServerConfig;
 import net.spacejoy.mod.network.SpaceJoyPackets.ConfigC2S;
 import net.spacejoy.mod.network.SpaceJoyPackets.ConfigS2C;
-import net.spacejoy.mod.network.SpaceJoyPackets.SleepingBagC2S;
 import net.spacejoy.mod.network.SpaceJoyPackets.StatusRequestC2S;
 import net.spacejoy.mod.network.SpaceJoyPackets.WaypointC2S;
 
@@ -45,13 +43,11 @@ public final class SpaceJoyNetwork {
         PayloadTypeRegistry.serverboundPlay().register(ConfigC2S.TYPE, ConfigC2S.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(WaypointC2S.TYPE, WaypointC2S.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(StatusRequestC2S.TYPE, StatusRequestC2S.CODEC);
-        PayloadTypeRegistry.serverboundPlay().register(SleepingBagC2S.TYPE, SleepingBagC2S.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(ConfigS2C.TYPE, ConfigS2C.CODEC);
 
         ServerPlayNetworking.registerGlobalReceiver(ConfigC2S.TYPE, SpaceJoyNetwork::onConfig);
         ServerPlayNetworking.registerGlobalReceiver(WaypointC2S.TYPE, SpaceJoyNetwork::onWaypoint);
         ServerPlayNetworking.registerGlobalReceiver(StatusRequestC2S.TYPE, SpaceJoyNetwork::onStatusRequest);
-        ServerPlayNetworking.registerGlobalReceiver(SleepingBagC2S.TYPE, SpaceJoyNetwork::onSleepingBag);
 
         // 玩家进服：下发当前权威配置 + 这个人能不能改（OP）。
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
@@ -131,14 +127,6 @@ public final class SpaceJoyNetwork {
     /** 客户端打开配置界面时来问一次：按当前连接重新查 OP，把最新快照推回去。 */
     private static void onStatusRequest(StatusRequestC2S payload, ServerPlayNetworking.Context ctx) {
         pushStatus(ctx.server(), ctx.player());
-    }
-
-    /** 穿戴着旅行者背包铺睡袋：位置、颜色全由服务端按玩家当前状态算。 */
-    private static void onSleepingBag(SleepingBagC2S payload, ServerPlayNetworking.Context ctx) {
-        if (!CompatFlags.TRAVELERS_BACKPACK_LOADED) {
-            return;
-        }
-        TravelersBackpackSleepCompat.placeAndSleep(ctx.player());
     }
 
     /** 客户端建点/删点时同步登记表；不需要 OP（跟 /sethome 一样，登记自己的点）。 */
