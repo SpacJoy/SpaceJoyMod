@@ -103,7 +103,7 @@
   "spacejoy_mod.config.meleeAssist": "Melee aim assist",
   "spacejoy_mod.config.meleeAssist.tip": "While holding a melee weapon, left-click hits any mob inside the swing area\neven if the crosshair is not on it.\nOnly monsters and mobs already targeting you are picked; pets and villagers stay safe.\nDoes not take over while the crosshair is on a block and you are mining. Off by default.",
   "spacejoy_mod.config.meleeAssistAngle": "Aim assist angle",
-  "spacejoy_mod.config.meleeAssistAngle.tip": "How many degrees to either side of your view a mob can be locked on.\nDefault 90, range 30 to 120.",
+  "spacejoy_mod.config.meleeAssistAngle.tip": "How many degrees to either side of your view a mob can be locked on.\nDefault 60, range 30 to 120.",
   "spacejoy_mod.config.meleeAssistAngle.value": "%s°",
   "spacejoy_mod.config.meleeAssistRange": "Aim assist range",
   "spacejoy_mod.config.meleeAssistRange.tip": "How far away a mob can be locked on. Default 3 blocks, range 2 to 6.\nThe weapon's own reach still applies, so a larger value does not hit farther.",

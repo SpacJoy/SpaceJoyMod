@@ -103,7 +103,7 @@
   "spacejoy_mod.config.meleeAssist": "近战辅助瞄准",
   "spacejoy_mod.config.meleeAssist.tip": "拿着近战武器左键时，怪只要在挥击范围内就算打中，\n准星不用压在它身上。\n只认怪物和正盯着你的生物，不会误伤宠物村民。\n准星指着方块且正在挖时不抢。默认关。",
   "spacejoy_mod.config.meleeAssistAngle": "辅助瞄准角度",
-  "spacejoy_mod.config.meleeAssistAngle.tip": "以视线为中心，左右各多少度以内的怪能被锁定。\n默认 90，可调 30~120。",
+  "spacejoy_mod.config.meleeAssistAngle.tip": "以视线为中心，左右各多少度以内的怪能被锁定。\n默认 60，可调 30~120。",
   "spacejoy_mod.config.meleeAssistAngle.value": "%s 度",
   "spacejoy_mod.config.meleeAssistRange": "辅助瞄准距离",
   "spacejoy_mod.config.meleeAssistRange.tip": "怪离你多远以内能被锁定，默认 3 格，可调 2~6。\n实际还会被武器攻击距离卡住，调大不会打得更远。",

@@ -182,7 +182,7 @@ public final class SpaceJoyConfig {
      * <p>它改的是近战手感，玩原版剑法的人不一定会喜欢；默认关，想用的人自己去开。
      */
     public static final boolean DEFAULT_MELEE_ASSIST = false;
-    public static final int DEFAULT_MELEE_ASSIST_ANGLE = 90;
+    public static final int DEFAULT_MELEE_ASSIST_ANGLE = 60;
     public static final int MIN_MELEE_ASSIST_ANGLE = 30;
     public static final int MAX_MELEE_ASSIST_ANGLE = 120;
     public static final int DEFAULT_MELEE_ASSIST_RANGE = 3;
