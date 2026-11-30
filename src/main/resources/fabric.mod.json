@@ -3,7 +3,7 @@
   "id": "spacejoy_mod",
   "version": "${version}",
   "name": "SpaceJoyMod",
-  "description": "整合包兼容性修复与便利功能的集合：polymer 配方编码修复（JEI 合成页空掉 / TACZ 配方丢失的根因）、修复 Unbound 的 Create 兼容配方字段失配导致的注册表加载失败、让 ProjectEF 能给 Unbound / Create / TaCZ 的物品算 EMC、Jade 显示生物可掉落的能力、给带能力的生物加头顶标签（走原版命名牌渲染，天然处理遮挡与光影）、BuffMobs 精英生物必掉高稀有度能力图腾、补齐 Iris 漏掉的描边管线映射、按维度切换 Iris 光影包。每一项都能在 ModMenu 配置界面单独开关；缺哪个前置，对应功能会自动禁用并在界面上置灰说明。",
+  "description": "整合包兼容性修复与便利功能的集合：polymer 配方编码修复（JEI 合成页空掉 / TACZ 配方丢失的根因）、修复 Unbound 的 Create 兼容配方字段失配导致的注册表加载失败、让 ProjectEF 能给 Unbound / Create / TaCZ 的物品算 EMC、Jade 显示生物可掉落的能力、给带能力的生物加头顶标签（走原版命名牌渲染，天然处理遮挡与光影）、BuffMobs 精英生物必掉高稀有度能力图腾、按维度切换 Iris 光影包。每一项都能在 ModMenu 配置界面单独开关；缺哪个前置，对应功能会自动禁用并在界面上置灰说明。",
   "authors": ["SpaceJoy"],
   "license": "MIT",
   "icon": "assets/spacejoy_mod/icon.png",

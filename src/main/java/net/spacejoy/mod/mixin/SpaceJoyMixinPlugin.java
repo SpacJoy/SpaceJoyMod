@@ -19,8 +19,6 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  */
 public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
     private static final Set<String> IRIS_MIXINS = Set.of(
-            "net.spacejoy.mod.mixin.IrisPipelinesMixin",
-            "net.spacejoy.mod.mixin.IrisLoggingMixin",
             "net.spacejoy.mod.mixin.MixinMinecraftIrisDimSwitch",
             "net.spacejoy.mod.mixin.MixinPipelineManagerRebuildGuard"
     );

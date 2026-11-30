@@ -37,7 +37,6 @@ public final class SpaceJoyConfig {
     public static final boolean DEFAULT_DEBUG_LOG = true;
     public static final boolean DEFAULT_POLYMER_RECIPE_FIX = true;
     public static final boolean DEFAULT_TACZ_CONCURRENCY_FIX = true;
-    public static final boolean DEFAULT_IRIS_OUTLINE_FIX = false;
     public static final boolean DEFAULT_JADE_ABILITY_DISPLAY = true;
     public static final boolean DEFAULT_MOB_LABEL = true;
     /**
@@ -215,7 +214,6 @@ public final class SpaceJoyConfig {
     private static boolean debugLog = DEFAULT_DEBUG_LOG;
     private static boolean polymerRecipeFix = DEFAULT_POLYMER_RECIPE_FIX;
     private static boolean taczConcurrencyFix = DEFAULT_TACZ_CONCURRENCY_FIX;
-    private static boolean irisOutlineFix = DEFAULT_IRIS_OUTLINE_FIX;
     private static boolean jadeAbilityDisplay = DEFAULT_JADE_ABILITY_DISPLAY;
     private static boolean mobLabel = DEFAULT_MOB_LABEL;
     /** 头顶标签的可见距离（格）。超出就不画，也不进缓存。 */
@@ -317,7 +315,6 @@ public final class SpaceJoyConfig {
             debugLog = readBool(root, "debugLog", debugLog);
             polymerRecipeFix = readBool(root, "polymerRecipeFix", polymerRecipeFix);
             taczConcurrencyFix = readBool(root, "taczConcurrencyFix", taczConcurrencyFix);
-            irisOutlineFix = readBool(root, "irisOutlineFix", irisOutlineFix);
             jadeAbilityDisplay = readBool(root, "jadeAbilityDisplay", jadeAbilityDisplay);
             mobLabel = readBool(root, "mobLabel", mobLabel);
             mobLabelDistance = clampMobLabelDistance(readInt(root, "mobLabelDistance", mobLabelDistance));
@@ -373,7 +370,6 @@ public final class SpaceJoyConfig {
         root.addProperty("debugLog", debugLog);
         root.addProperty("polymerRecipeFix", polymerRecipeFix);
         root.addProperty("taczConcurrencyFix", taczConcurrencyFix);
-        root.addProperty("irisOutlineFix", irisOutlineFix);
         root.addProperty("jadeAbilityDisplay", jadeAbilityDisplay);
         root.addProperty("mobLabel", mobLabel);
         root.addProperty("mobLabelDistance", mobLabelDistance);
@@ -555,25 +551,6 @@ public final class SpaceJoyConfig {
     public static void setTaczConcurrencyFix(boolean value) {
         ensureLoaded();
         taczConcurrencyFix = value;
-    }
-
-    /**
-     * 修复：补齐 Iris 漏掉的 outline 渲染管线映射，并静音 entity_outline 后处理链的假报错。
-     *
-     * <p><b>默认关闭。</b>带能力生物的效果已经改成走原版命名牌渲染，不依赖描边，所以这项只在
-     * 确实想用原版发光效果（光灵箭、{@code /glowing}、队伍颜色）时才需要打开。
-     * 打开后 Iris 才会把两条 outline 管线映射进光影管线表，并静音 {@code entity_outline}
-     * 后处理链那几条假报错；关着的话 Iris 会照旧打 {@code Missing program ... outline_cull}
-     * 的 fatal 日志，开光影时原版发光描边也退回原版管线。
-     */
-    public static boolean isIrisOutlineFix() {
-        ensureLoaded();
-        return irisOutlineFix;
-    }
-
-    public static void setIrisOutlineFix(boolean value) {
-        ensureLoaded();
-        irisOutlineFix = value;
     }
 
     /** 功能：Jade 里显示生物可掉落的能力。 */

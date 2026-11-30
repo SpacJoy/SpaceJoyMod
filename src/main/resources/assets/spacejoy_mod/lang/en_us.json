@@ -68,8 +68,6 @@
   "spacejoy_mod.config.iris.trackDiscoveredDimensions.tip": "Record every dimension you enter in discovered.json;\nthe rules editor relies on it to list dimensions.",
   "spacejoy_mod.config.irisDimensionShaders": "Dimension shaders",
   "spacejoy_mod.config.irisDimensionShaders.tip": "Master switch for per-dimension shaders. Off keeps the rules but stops touching Iris.",
-  "spacejoy_mod.config.irisOutlineFix": "Map the missing outline pipelines in Iris",
-  "spacejoy_mod.config.irisOutlineFix.tip": "Fill in one outline pipeline Iris skips.\nOnly needed for vanilla glowing (glowing arrows, scoreboard glow).\nRarely needed; off by default.",
   "spacejoy_mod.config.jadeAbilityDisplay": "Show droppable abilities in Jade",
   "spacejoy_mod.config.jadeAbilityDisplay.tip": "When Jade points at a mob, its tooltip lists the abilities it can drop.\nNothing is shown for mobs without abilities. Client side only.",
   "spacejoy_mod.config.missing.iris": "Iris is not installed, so per-dimension shader switching stays off.",

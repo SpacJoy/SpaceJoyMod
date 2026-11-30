@@ -95,7 +95,7 @@ public final class SpaceJoyConfigScreen {
         buildKeys(builder.getOrCreateCategory(Component.translatable(K + "tab.keys")), eb);
 
         ConfigCategory compat = builder.getOrCreateCategory(Component.translatable(K + "tab.compat"));
-        buildFixes(compat, eb, iris);
+        buildFixes(compat, eb);
         buildIntegration(compat, eb, ea);
 
         buildServer(builder.getOrCreateCategory(Component.translatable(K + "tab.server")), eb);
@@ -210,7 +210,7 @@ public final class SpaceJoyConfigScreen {
     // 修复
     // -------------------------------------------------------------------------------------
 
-    private static void buildFixes(ConfigCategory category, ConfigEntryBuilder eb, boolean iris) {
+    private static void buildFixes(ConfigCategory category, ConfigEntryBuilder eb) {
         // 按「修的是哪一类问题」分三组，而不是按前置模组：TaCZ 的并发修复和弹药堆叠
         // 一个是性能一个是数值，塞进同一个「TaCZ」组里反而更难找。每组只在至少装了一个
         // 相关前置时才出现，默认折叠；一个前置都没装的组整组不显示，不再在页尾堆
@@ -228,15 +228,6 @@ public final class SpaceJoyConfigScreen {
         // ---- 渲染 ----
         SubCategoryBuilder rendering = eb.startSubCategory(Component.translatable(K + "section.compat.rendering"))
                 .setExpanded(false);
-        if (iris) {
-            rendering.add(gate(eb.startBooleanToggle(
-                            Component.translatable(K + "irisOutlineFix"),
-                            SpaceJoyConfig.isIrisOutlineFix())
-                    .setDefaultValue(SpaceJoyConfig.DEFAULT_IRIS_OUTLINE_FIX)
-                    .setSaveConsumer(SpaceJoyConfig::setIrisOutlineFix)
-                    .setTooltip(Component.translatable(K + "irisOutlineFix.tip"))
-                    .build(), iris));
-        }
         if (sodium) {
             rendering.add(gate(eb.startBooleanToggle(
                             Component.translatable(K + "sodiumNvidiaWorkaroundRemoval"),

@@ -5,8 +5,6 @@
   "compatibilityLevel": "JAVA_25",
   "plugin": "net.spacejoy.mod.mixin.SpaceJoyMixinPlugin",
   "client": [
-    "IrisPipelinesMixin",
-    "IrisLoggingMixin",
     "MixinMinecraftIrisDimSwitch",
     "MixinPipelineManagerRebuildGuard",
     "PolymerJeiCompatibilityMixin",

@@ -15,7 +15,6 @@
 | 静音 polymer 的空物品表报错 | polymer-core + JEI | 服务器没发 polymer 物品时 JEI 会收到空表并抛 `ingredients must not be empty`，改成直接跳过 |
 | TaCZ 并发崩溃修复 | TaCZ | TaCZ 存生物数据的表是裸 `HashMap`，服务端 tick 和实体存档读写会同时碰它，装了 c2me 这类多线程区块模组就会撞出 `ConcurrentModificationException` 崩游戏。换成线程安全的表，行为不变 |
 | BuffMobs 状态表裁剪 | BuffMobs | BuffMobs 每只生物存一份状态、只在生物死亡时删，条目只涨不降。一万九千多条的存档冷启动要在解码上卡满 60 秒，被服务端 Watchdog 判成卡死强杀。开服前把表裁到上限内（默认 6000 条）；运行中每 10 秒看一次，涨到上限的 4 倍才一次性裁回上限；被命名牌命名过的生物先登记 UUID，整批跳过 |
-| 补齐 Iris 的描边管线映射 | Iris | 把 `OUTLINE_CULL` / `OUTLINE_NO_CULL` 补进 Iris 的管线表，并静音 `entity_outline` 后处理链的假报错（原版发光效果本身要用） |
 | Jade 显示可掉落能力 | Jade + Everlasting Abilities | 准星指着生物时多一行「可掉落能力」 |
 | 标记带能力的生物 | Everlasting Abilities | 在带能力掉落的生物头顶显示它能掉什么，走原版命名牌渲染，遮挡与光影天然正确。标签固定挂在名字下方那一行，不占名字的位置，任何生物的名字都不改 |
 | 副手火把保留 | 无 | 副手那摞火把剩到保留数（默认 1 支）就不再从副手放置，永远留得住最后几支照明；红石火把不受影响 |
@@ -80,11 +79,10 @@
 
 ## 头顶标签：为什么不用发光描边
 
-早期版本走的是原版发光描边（拦 `Minecraft#shouldEntityAppearGlowing`，再自己打射线判遮挡）。三个问题都绕不过去：
+早期版本走的是原版发光描边（拦 `Minecraft#shouldEntityAppearGlowing`，再自己打射线判遮挡）。两个问题绕不过去：
 
 1. **原版描边不参与深度测试** —— 隔着山、隔着墙也能看见。
 2. **描边只画轮廓，不看别的实体** —— 被另一只生物挡住的那部分照样亮。想补上「被实体遮挡也要剔除」等于重写整套描边渲染，代价和收益完全不匹配。
-3. **开了光影还得单独补管线映射** —— 就是 `irisOutlineFix` 那件事，本质上是在替 Iris 擦屁股。
 
 现在是**头顶标签**，走原版命名牌那条渲染通道：
 
@@ -136,27 +134,6 @@ manager.addIngredientsAtRuntime(VanillaTypes.ITEM_STACK, stacks);   // 空表就
 `CompatUtils.iterateItems` 只收集 polymer 往创造模式物品栏注入的条目（`polymer$getStacksGroup` / `polymer$getStacksSearch`），**不含原版物品**。单人游戏或服务器没发 polymer 自定义物品时它返回空表，JEI 的 `IngredientManager.addIngredientsAtRuntime` 在入口 `ErrorUtil.checkNotEmpty` 抛 `IllegalArgumentException: ingredients must not be empty.`，被 polymer 自己的 `catch (Throwable)` 吞掉打一行 STDERR —— 不崩游戏，但这次运行时注册整批作废。
 
 修法是 `PolymerJeiCompatibilityMixin` 用 `@WrapOperation` 拦这个调用点：集合为空就不调，非空照常转发。语义上「没有要加的条目」本来就不该调 `addIngredientsAtRuntime`。
-
-## Iris 为什么要补 outline 管线
-
-MC 26.3 的实体发光描边走 `RenderPipelines.OUTLINE_CULL` / `OUTLINE_NO_CULL`（`RenderTypes.lambda$static$0` 按是否剔除二选一），`entity_outline` 后处理链还会在运行时造出 `minecraft:entity_outline/0..3` 四条 pass 管线。Iris 1.11.7 的 `IrisPipelines` 静态块里**一条 outline 映射都没有**（`git log --all -S "OUTLINE_CULL"` 全历史零命中），于是 `MixinShaderManager_Overrides` 查表拿到 null，走到：
-
-```java
-if (renderPipeline.getLocation().getNamespace().equals("minecraft")) {
-    Iris.logger.fatal("Missing program " + renderPipeline.getLocation() + " in override list. This is likely an Iris bug!!!", new Throwable());
-}
-```
-
-`missingShaders` 是去重集合，所以每条管线每次启动只报一次。日志里那 6 条（`entity_outline/0`–`/3`、`pipeline/outline_no_cull`、`pipeline/outline_cull`）就是全部。
-
-修法分两半：
-
-- **真的有映射**：`IrisPipelinesMixin` 在 `getPipeline` 的 HEAD 调 `IrisCompat.ensureOutlinePipelines()`，幂等地把两条 outline 管线 `assignPipeline` 到 `ShaderKey.TEXTURED_COLOR` —— 这个 key 的顶点格式 `POSITION_TEX_COLOR`、alpha 测试 `ONE_TENTH_ALPHA` 与 `OUTLINE_SNIPPET` 完全对得上（`ShaderKey.LINES` 用的是 `POSITION_COLOR_NORMAL_LINE_WIDTH`，格式不符，会把描边画歪）。Iris 自己以后补了同名映射的话，`assignPipeline` 抛 `IllegalStateException`，这里接住并放弃，不覆盖上游。
-- **补不了的部分**：`entity_outline/0..3` 是后处理 pass，跑的是 `core/screenquad` 全屏着色器，塞进三维管线表只会把画面搞花。所以 `IrisLoggingMixin` 拦 `fatal(String, Throwable)`，只对 `Missing program minecraft:entity_outline/` 开头的消息取消输出。其余 `minecraft:` 命名空间的缺失照常 fatal，不掩盖以后真正的 Iris 回归。
-
-注入点选 `getPipeline` 的 HEAD 而不是 `IrisPipelines` 静态块 TAIL：静态块执行期间补表会牵扯 `IrisCompat` 自身的类初始化顺序，而 `getPipeline` 只可能在静态块跑完之后才被调用。
-
-这一项**默认关闭**。带能力生物现在靠头顶标签标记，不依赖描边；开着它只对原版发光效果（光灵箭、`/glowing`、队伍颜色）在光影下是否画对有意义。关着时那 6 条 `Missing program` 会回来，属于预期。
 
 ## TaCZ 数据表为什么要换成并发容器
 
@@ -265,7 +242,6 @@ net.spacejoy.mod
 ├── client/SpaceJoyKeys         快捷键：小键盘 8 配置界面、规则编辑器与自由相机默认不绑
 ├── client/ClientMobLabel        能力标签文本：EA 能力缓存 + 按 id 缓存结果
 ├── compat/EACompat             EA 的全部接触面，EA 缺失时这个类不会被加载
-├── compat/IrisCompat           Iris 的唯一接触面：补 outline 管线、判定要静音的 fatal
 ├── compat/MobGlow              服务端只负责清掉老版本遗留的无限时长 GLOWING
 ├── compat/EliteMobCompat       BuffMobs 的唯一只读接触面（判精英，不碰它的数据）
 ├── compat/BuffMobsStateGuard   BuffMobs 状态表裁剪：开服前裁磁盘 + 运行期超触发线一次性裁回上限
@@ -293,7 +269,7 @@ net.spacejoy.mod
                                 + MixinChatComponentHistory（聊天记录上限）
                                 + tacz/ TaCZ 数据表换并发容器
                                 + buffmobs/ BuffMobs 状态表访问器（自带 mixin config）
-                                + IrisPipelinesMixin / IrisLoggingMixin / PolymerJeiCompatibilityMixin
+                                + PolymerJeiCompatibilityMixin
                                 + MixinMinecraftIrisDimSwitch（抢在 Iris 前换包）
                                 + MixinPipelineManagerRebuildGuard（吞掉 Iris 多余的管线销毁）
                                 + SpaceJoyMixinPlugin（按前置决定上不上）

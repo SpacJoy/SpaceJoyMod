@@ -68,8 +68,6 @@
   "spacejoy_mod.config.iris.trackDiscoveredDimensions.tip": "把进过的维度记进 discovered.json，\n规则编辑器靠它列维度。",
   "spacejoy_mod.config.irisDimensionShaders": "按维度切换光影",
   "spacejoy_mod.config.irisDimensionShaders.tip": "维度光影总开关。关掉后规则还在，但不再操作 Iris。",
-  "spacejoy_mod.config.irisOutlineFix": "补齐 Iris 的描边管线映射",
-  "spacejoy_mod.config.irisOutlineFix.tip": "补齐 Iris 漏掉的一种描边渲染，\n原版发光效果（光灵箭头、记分板发光）才需要开。\n平时用不着，默认关。",
   "spacejoy_mod.config.jadeAbilityDisplay": "Jade 显示可掉落能力",
   "spacejoy_mod.config.jadeAbilityDisplay.tip": "用 Jade 指着生物时，在提示里列出它能掉的能力。\n生物没有能力时不显示。纯客户端。",
   "spacejoy_mod.config.missing.iris": "没装 Iris，按维度切换光影保持关闭。",
