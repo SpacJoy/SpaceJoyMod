@@ -81,9 +81,14 @@ public final class EmcCompat {
         if (!CompatFlags.PROJECTE_LOADED) {
             return "ProjectEF 未安装";
         }
-        if (!SpaceJoyConfig.isProjecteEmcCompat()) {
+        boolean unbound = SpaceJoyConfig.isUnboundEmc();
+        boolean create = SpaceJoyConfig.isCreateEmc();
+        if (!unbound && !create) {
             return "已在配置中关闭";
         }
-        return "启用中";
+        if (unbound && create) {
+            return "启用中（Unbound + Create）";
+        }
+        return unbound ? "启用中（仅 Unbound）" : "启用中（仅 Create）";
     }
 }

@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.registries.Registries;
+import org.jetbrains.annotations.Nullable;
 import net.spacejoy.mod.CompatFlags;
 import net.spacejoy.mod.compat.SwthbCompat;
 import net.spacejoy.mod.config.SpaceJoyServerConfig;
@@ -33,7 +34,7 @@ import net.spacejoy.mod.network.SpaceJoyPackets.WaypointC2S;
  *
  * <p>安全模型：配置改动 {[@code ConfigC2S]} 在服务端用 {@code PlayerList.isOp} 重新鉴权，
  * 客户端 GUI 的置灰只是显示；{@code /sjwp} 不放 OP，但只在「坐标已登记过」时才传送，
- * 非 OP 手敲任意坐标也传不了（表里没有）。
+ * 非 OP 手敲任意坐标也传不了（表里没有）。OP 不受登记表约束：他们本来就有 {@code /tp}。
  */
 public final class SpaceJoyNetwork {
     private SpaceJoyNetwork() {
@@ -159,35 +160,65 @@ public final class SpaceJoyNetwork {
         }
         String[] parts = StringArgumentType.getString(ctx, "coords").trim().split("\\s+");
         if (parts.length < 3) {
-            player.sendSystemMessage(Component.literal("§c用法：/sjwp <x> <y> <z> [yaw]"));
+            player.sendSystemMessage(Component.literal("§c用法：/sjwp <x> <y> <z> [yaw] [维度]"));
             return 0;
         }
         double x;
         double y;
         double z;
         float yaw = player.getYRot();
+        String explicitDim = null;
         try {
             x = Double.parseDouble(parts[0]);
             y = Double.parseDouble(parts[1]);
             z = Double.parseDouble(parts[2]);
+            // 第 4 段是 yaw、第 5 段是维度；也允许省掉 yaw 把维度直接写在第 4 段。
             if (parts.length >= 4) {
-                yaw = Float.parseFloat(parts[3]);
+                if (isNumber(parts[3])) {
+                    yaw = Float.parseFloat(parts[3]);
+                    if (parts.length >= 5) {
+                        explicitDim = parts[4];
+                    }
+                } else {
+                    explicitDim = parts[3];
+                }
             }
         } catch (NumberFormatException e) {
             player.sendSystemMessage(Component.literal("§c坐标不是数字"));
             return 0;
         }
         String currentDim = player.level().dimension().identifier().toString();
-        // 先按当前维度查，再按「不限维度」查一次：登记时拿不到维度会写成通配。
-        String targetDim = SpaceJoyServerConfig.findWaypointDimension(
-                player.getUUID().toString(), currentDim, x, y, z);
-        if (targetDim == null) {
+        boolean op = isOp(src.getServer(), player);
+        String targetDim;
+        if (explicitDim != null) {
+            // 指定维度等于跳过登记表，只有 OP 能这么用。
+            if (!op) {
+                player.sendSystemMessage(Component.literal("§c只有管理员能指定传送维度"));
+                return 0;
+            }
+            targetDim = normalizeDimension(explicitDim);
+            if (targetDim == null) {
+                player.sendSystemMessage(Component.literal("§c无效的维度：" + explicitDim));
+                return 0;
+            }
+        } else {
+            // 先按当前维度查，再按「不限维度」查一次：登记时拿不到维度会写成通配。
             targetDim = SpaceJoyServerConfig.findWaypointDimension(
-                    player.getUUID().toString(), null, x, y, z);
-        }
-        if (targetDim == null) {
-            player.sendSystemMessage(Component.literal("§c这个坐标没有登记过的路径点（先在地图上建一个路径点）"));
-            return 0;
+                    player.getUUID().toString(), currentDim, x, y, z);
+            if (targetDim == null) {
+                targetDim = SpaceJoyServerConfig.findWaypointDimension(
+                        player.getUUID().toString(), null, x, y, z);
+            }
+            if (targetDim == null) {
+                // OP 本来就有 /tp，登记表对他们只是「省事的入口」，不该反过来变成限制。
+                if (!op) {
+                    player.sendSystemMessage(Component.literal("§c这个坐标没有登记过的路径点（先在地图上建一个路径点）"));
+                    return 0;
+                }
+                // 表外坐标没有维度信息，只能落在当前维度。
+                targetDim = currentDim;
+                player.sendSystemMessage(Component.literal("§7该坐标未登记，以管理员权限直接传送"));
+            }
         }
         // 目标世界：同维度就留在原地，否则跨维度传送。
         ResourceKey<Level> targetKey = ResourceKey.create(Registries.DIMENSION,
@@ -213,5 +244,45 @@ public final class SpaceJoyNetwork {
             onArrived.run();
         }
         return 1;
+    }
+
+    private static boolean isNumber(String s) {
+        try {
+            Float.parseFloat(s);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+    /**
+     * 把命令里写的维度变成完整 id，允许 {@code overworld}/{@code nether}/{@code end} 简写。
+     *
+     * @return 合法 id；写坏了返回 {@code null}
+     */
+    private static @Nullable String normalizeDimension(String raw) {
+        String s = raw.trim();
+        String lower = s.toLowerCase(java.util.Locale.ROOT);
+        switch (lower) {
+            case "overworld", "主世界" -> {
+                return Level.OVERWORLD.identifier().toString();
+            }
+            case "nether", "下界" -> {
+                return Level.NETHER.identifier().toString();
+            }
+            case "end", "末地" -> {
+                return Level.END.identifier().toString();
+            }
+            default -> {
+            }
+        }
+        if (lower.indexOf(':') < 0) {
+            s = "minecraft:" + lower;
+        }
+        try {
+            return Identifier.parse(s).toString();
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 }

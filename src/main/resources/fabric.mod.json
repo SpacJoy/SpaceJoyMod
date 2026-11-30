@@ -33,7 +33,8 @@
     },
     "spacejoy_mod.tacz.mixins.json",
     "spacejoy_mod.buffmobs.mixins.json",
-    "spacejoy_mod.create.mixins.json"
+    "spacejoy_mod.create.mixins.json",
+    "spacejoy_mod.ea.mixins.json"
   ],
   "custom": {
     "projecte:recipe_type_mappers": [
@@ -41,10 +42,12 @@
       "net.spacejoy.mod.compat.emc.TaczGunSmithTableRecipeMapper"
     ],
     "projecte:data_component_processors": [
-      "net.spacejoy.mod.compat.emc.ExperienceBottleEmcProcessor"
+      "net.spacejoy.mod.compat.emc.ExperienceBottleEmcProcessor",
+      "net.spacejoy.mod.compat.emc.AbilityBottleEmcProcessor"
     ],
     "projecte:emc_mappers": [
-      "net.spacejoy.mod.compat.emc.ExperienceBottleEmcOffMapper"
+      "net.spacejoy.mod.compat.emc.ExperienceBottleEmcOffMapper",
+      "net.spacejoy.mod.compat.emc.SpaceJoySeedEmcMapper"
     ]
   },
   "depends": {

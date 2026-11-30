@@ -20,9 +20,10 @@ import net.spacejoy.mod.feature.totem.TotemBottleRegistries;
  * 「不带组件的基础值」，<b>基础值也是 0 时直接 return 0，处理器根本不会被调用</b>。
  * 所以数据包先给经验瓶本体种一个 1 的底价，剩下的全交给这里算。
  *
- * <h2>为什么不是 currentEMC + 经验价</h2>
- * 那个 1 只是用来放行处理器的占位，加起来会得到 10001 这种难看且随底价漂移的数字。
- * 有经验时直接用「经验 × 比例」覆盖，没有经验（空瓶）时保持底价。
+ * <h2>价格 = 瓶子本体价 + 经验价</h2>
+ * 只返回经验价会让「装满经验的瓶子」和「经验被取空的瓶子」差出一个玻璃瓶的钱，
+ * 而那个 1 正好就是玻璃瓶在 ProjectEF 里的价格（3 玻璃 → 3 瓶），所以直接加上它。
+ * 空瓶没有经验可折时保持底价。
  */
 @DataComponentProcessor(requiredMods = "projecte")
 public final class ExperienceBottleEmcProcessor implements IDataComponentProcessor {
@@ -47,16 +48,19 @@ public final class ExperienceBottleEmcProcessor implements IDataComponentProcess
 	}
 
 	/**
-	 * 只读本模组自己的开关，不看物品是否已注册。
+	 * 只读本模组自己的总开关，不看物品是否已注册。
 	 *
 	 * <p>ProjectEF 在 mapping.toml 里生成的 {@code enabled} 默认值来自这里，而它的初始化
 	 * 早于本模组的物品注册，此时 {@code experienceBottle} 还是 null；一旦因此返回 false，
 	 * 这个 false 会被写进玩家的 mapping.toml 并且永远不再重算。所以这里不许依赖注册状态，
 	 * 物品是否已就绪交给 {@link #recalculateEMC} 自己判。
+	 *
+	 * <p>也不跟 Unbound / Create 的种子值开关联动：经验瓶是本模组自己的物品，
+	 * 没装那两个模组时它照样该有 EMC。
 	 */
 	@Override
 	public boolean isAvailable() {
-		return SpaceJoyConfig.isProjecteEmcCompat();
+		return SpaceJoyConfig.isEnabled();
 	}
 
 	@Override
@@ -71,7 +75,8 @@ public final class ExperienceBottleEmcProcessor implements IDataComponentProcess
 		}
 		// multiplyExact 的溢出必须往上抛：ProjectEF 捕获算术异常后按「无 EMC」处理，
 		// 远比悄悄回绕成一个负数或者小得离谱的价格安全。
-		return Math.multiplyExact(xp.longValue(), (long) SpaceJoyConfig.getExperienceBottleEmcPerXp());
+		// currentEMC 是瓶子本体的价（数据包种的玻璃瓶底价），能力价叠在上面。
+		return Math.addExact(currentEMC, Math.multiplyExact(xp.longValue(), (long) SpaceJoyConfig.getExperienceBottleEmcPerXp()));
 	}
 
 	/**

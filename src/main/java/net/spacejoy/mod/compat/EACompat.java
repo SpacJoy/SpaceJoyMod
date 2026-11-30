@@ -94,8 +94,17 @@ public final class EACompat {
      * <p>空图腾（没写能力数据）返回 0，调用方据此拒绝合成，避免刷出 0 经验的瓶子。
      */
     public static int getTotemExperience(ItemStack totem) {
+        return getItemExperience(totem);
+    }
+
+    /**
+     * 任意 EA 能力容器（图腾、能力瓶）里所有能力折算成的总经验。
+     *
+     * <p>图腾和能力瓶用的是同一个能力存储组件，所以两者共用这一套口径。
+     */
+    public static int getItemExperience(ItemStack stack) {
         var helpers = EverlastingAbilitiesInstance.MOD.getAbilityHelpers();
-        return helpers.getItemAbilityStore(totem)
+        return helpers.getItemAbilityStore(stack)
                 .map(store -> store.getAbilities().stream()
                         .filter(ability -> !ability.isEmpty())
                         .mapToInt(helpers::getExperience)

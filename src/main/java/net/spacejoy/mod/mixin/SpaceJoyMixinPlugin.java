@@ -70,6 +70,11 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
      * Diorama 传送命令接管：目标是 Diorama 的 {@code dev.diorama.waypoint.Waypoints}，没装必须跳过。整包一起判。
      */
     private static final String DIORAMA_MIXIN_PACKAGE = "net.spacejoy.mod.mixin.diorama.";
+    /**
+     * Everlasting Abilities 的图腾取能力逻辑：没装 EA 时 {@code ContainerAbilityContainer} 不存在，
+     * 混入必须跳过。整包一起判，同包新增混入不用再改这里。
+     */
+    private static final String EA_MIXIN_PACKAGE = "net.spacejoy.mod.mixin.ea.";
 
 
     @Override
@@ -113,6 +118,9 @@ public final class SpaceJoyMixinPlugin implements IMixinConfigPlugin {
         }
         if (mixinClassName.startsWith(CREATE_GUARD_PACKAGE)) {
             return FabricLoader.getInstance().isModLoaded("create");
+        }
+        if (mixinClassName.startsWith(EA_MIXIN_PACKAGE)) {
+            return FabricLoader.getInstance().isModLoaded("everlastingabilities");
         }
         if (UNBOUND_CREATE_RECIPE_FIX_MIXIN.equals(mixinClassName)) {
             // 注入目标 RegistryLoadTask 是原版类，永远存在；真正决定有没有意义的是数据来源，

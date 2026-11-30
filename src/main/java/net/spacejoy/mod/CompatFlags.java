@@ -29,6 +29,8 @@ public final class CompatFlags {
     public static final boolean PUNCHY_LOADED = FabricLoader.getInstance().isModLoaded("punchy");
     /** Punchy Moves：近战辅助瞄准按它的攻击动画名选拼击形状。 */
     public static final boolean PUNCHY_MOVES_LOADED = FabricLoader.getInstance().isModLoaded("punchy_moves");
+    /** GGTU（mod id resolutionscaler）：手部插帧平滑要把 Punchy 的手臂姿态喂给它。 */
+    public static final boolean GGTU_LOADED = FabricLoader.getInstance().isModLoaded("resolutionscaler");
 
     private CompatFlags() {
     }

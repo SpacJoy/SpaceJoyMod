@@ -22,6 +22,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.spacejoy.mod.SpaceJoyMod;
+import net.spacejoy.mod.config.SpaceJoyConfig;
 
 /**
  * 让 ProjectEF 能给 Create / Unbound 的机器配方算 EMC。
@@ -94,7 +95,15 @@ public class SpaceJoyRecipeTypeMapper implements IRecipeTypeMapper {
     @Override
     public boolean canHandle(RecipeType<?> recipeType) {
         Identifier id = BuiltInRegistries.RECIPE_TYPE.getKey(recipeType);
-        return id != null && HANDLED_TYPES.contains(id.toString());
+        if (id == null || !HANDLED_TYPES.contains(id.toString())) {
+            return false;
+        }
+        // 跟着 Unbound / Create 各自的开关走，玩家关掉哪一边就只接管另一边。
+        return switch (id.getNamespace()) {
+            case "create" -> SpaceJoyConfig.isCreateEmc();
+            case "unbound" -> SpaceJoyConfig.isUnboundEmc();
+            default -> false;
+        };
     }
 
     @Override

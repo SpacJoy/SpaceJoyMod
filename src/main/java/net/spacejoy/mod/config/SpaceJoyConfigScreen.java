@@ -204,6 +204,15 @@ public final class SpaceJoyConfigScreen {
                 .setSaveConsumer(SpaceJoyConfig::setChatHistoryLength)
                 .setTooltip(Component.translatable(K + "chatHistoryLength.tip"))
                 .build());
+
+        // ---- 通知 ----
+        category.addEntry(section(eb, K + "section.notification"));
+        category.addEntry(toggle(eb, K + "hideProgressToasts", SpaceJoyConfig.isHideProgressToasts(),
+                SpaceJoyConfig.DEFAULT_HIDE_PROGRESS_TOASTS,
+                SpaceJoyConfig::setHideProgressToasts, K + "hideProgressToasts.tip"));
+        category.addEntry(toggle(eb, K + "hideSystemToasts", SpaceJoyConfig.isHideSystemToasts(),
+                SpaceJoyConfig.DEFAULT_HIDE_SYSTEM_TOASTS,
+                SpaceJoyConfig::setHideSystemToasts, K + "hideSystemToasts.tip"));
     }
 
     // -------------------------------------------------------------------------------------
@@ -222,6 +231,7 @@ public final class SpaceJoyConfigScreen {
         boolean create = CompatFlags.CREATE_LOADED;
         boolean sodium = CompatFlags.SODIUM_LOADED;
         boolean punchy = CompatFlags.PUNCHY_LOADED;
+        boolean ggtu = CompatFlags.GGTU_LOADED;
         boolean projecte = CompatFlags.PROJECTE_LOADED;
         boolean canEdit = SpaceJoyServerConfig.canEdit();
 
@@ -236,6 +246,16 @@ public final class SpaceJoyConfigScreen {
                     .setSaveConsumer(SpaceJoyConfig::setSodiumNvidiaWorkaroundRemoval)
                     .setTooltip(Component.translatable(K + "sodiumNvidiaWorkaroundRemoval.tip"))
                     .build(), sodium));
+        }
+        if (punchy && ggtu) {
+            // Punchy 的手臂姿态转给 GGTU 做手部插帧：没有 GGTU 就无从转，没有 Punchy 就没有东西可转。
+            rendering.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "punchyGgtuHandSmooth"),
+                            SpaceJoyConfig.isPunchyGgtuHandSmooth())
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_PUNCHY_GGTU_HAND_SMOOTH)
+                    .setSaveConsumer(SpaceJoyConfig::setPunchyGgtuHandSmooth)
+                    .setTooltip(Component.translatable(K + "punchyGgtuHandSmooth.tip"))
+                    .build(), punchy && ggtu));
         }
         if (!rendering.isEmpty()) {
             category.addEntry(rendering.build());
@@ -333,14 +353,21 @@ public final class SpaceJoyConfigScreen {
                     .build(), create));
         }
         if (projecte) {
-            // EMC 兼容：把 Create / Unbound 的机器配方教给 ProjectEF，再补基础材料的种子值。
+            // EMC 种子值：Unbound / Create 各一条，对应模组没装时那条默认关、也置灰。
             items.add(gate(eb.startBooleanToggle(
-                            Component.translatable(K + "projecteEmcCompat"),
-                            SpaceJoyConfig.isProjecteEmcCompat())
-                    .setDefaultValue(SpaceJoyConfig.DEFAULT_PROJECTE_EMC_COMPAT)
-                    .setSaveConsumer(SpaceJoyConfig::setProjecteEmcCompat)
-                    .setTooltip(Component.translatable(K + "projecteEmcCompat.tip"))
-                    .build(), projecte));
+                            Component.translatable(K + "unboundEmc"),
+                            SpaceJoyConfig.isUnboundEmc())
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_UNBOUND_EMC)
+                    .setSaveConsumer(SpaceJoyConfig::setUnboundEmc)
+                    .setTooltip(tooltip(K + "unboundEmc.tip", unbound, "Unbound"))
+                    .build(), projecte && unbound));
+            items.add(gate(eb.startBooleanToggle(
+                            Component.translatable(K + "createEmc"),
+                            SpaceJoyConfig.isCreateEmc())
+                    .setDefaultValue(SpaceJoyConfig.DEFAULT_CREATE_EMC)
+                    .setSaveConsumer(SpaceJoyConfig::setCreateEmc)
+                    .setTooltip(tooltip(K + "createEmc.tip", create, "Create"))
+                    .build(), projecte && create));
             // TaCZ 弹药 EMC：单独一条，想让子弹一文不值时只关这个。
             if (tacz) {
                 items.add(gate(eb.startBooleanToggle(

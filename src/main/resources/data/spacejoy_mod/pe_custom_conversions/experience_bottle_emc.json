@@ -1,6 +1,6 @@
 {
   "replace": false,
-  "comment": "SpaceJoyMod: base EMC for the ability experience bottle. This value is only a placeholder that lets ProjectEF reach our data component processor (DataComponentManager#getEmcValue bails out with 0 before running any processor when the item has no component-less value). The real price comes from ExperienceBottleEmcProcessor: xp * configured rate.",
+  "comment": "SpaceJoyMod: base EMC for the ability experience bottle. Two roles: (1) ProjectEF bails out with 0 before running any data component processor when an item has no component-less value, so this value is what lets ExperienceBottleEmcProcessor run at all; (2) it doubles as the bottle's own price, which the processor adds on top of the experience value (a vanilla glass bottle is worth 1 EMC: 3 glass -> 3 bottles). Real price = this value + xp * configured rate.",
   "values": {
     "before": [
       {

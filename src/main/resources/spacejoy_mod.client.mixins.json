@@ -30,7 +30,8 @@
     "recipebook.RecipeBookScreenAccessor",
     "recipebook.MixinRecipeBookPageScroll",
     "recipebook.MixinRecipeBookComponentScroll",
-    "recipebook.MixinAbstractContainerScreenRecipeBookScroll"
+    "recipebook.MixinAbstractContainerScreenRecipeBookScroll",
+    "toast.MixinToastManagerHideToasts"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -8,6 +8,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.fabricmc.loader.api.FabricLoader;
+import net.spacejoy.mod.CompatFlags;
 import net.spacejoy.mod.SpaceJoyMod;
 
 /**
@@ -71,6 +72,21 @@ public final class SpaceJoyConfig {
     public static final boolean DEFAULT_SPECTATOR_TELEPORT = false;
     public static final boolean DEFAULT_RECIPE_BOOK_SCROLL = true;
     public static final boolean DEFAULT_CHAT_HISTORY = true;
+    /**
+     * 屏蔽右上角的进度达成 / 解锁新配方通知，默认开。
+     *
+     * <p>默认开是因为这两类通知在装了大整合包之后几乎停不下来：合成表一多，随手做点东西就
+     * 「解锁了新配方」；成就一多，随便走走就弹一条。想看的玩家可以在进度界面和配方书里翻，
+     * 弹出来那一下只是打断视线。
+     */
+    public static final boolean DEFAULT_HIDE_PROGRESS_TOASTS = true;
+    /**
+     * 屏蔽右上角的系统提示 / 新手引导通知，默认开。
+     *
+     * <p>和进度那条分开：系统提示里偶尔有真需要看的东西（存档失败之类），
+     * 想单独留着的玩家可以只关这一条，不影响上面那条。
+     */
+    public static final boolean DEFAULT_HIDE_SYSTEM_TOASTS = true;
     /** 隐藏 ProjectEF 盔甲：纯客户端渲染开关，默认关。 */
     public static final boolean DEFAULT_HIDE_PROJECTE_ARMOR = false;
     /**
@@ -81,16 +97,24 @@ public final class SpaceJoyConfig {
      */
     public static final boolean DEFAULT_UNBOUND_CREATE_RECIPE_FIX = true;
     /**
-     * 给 Unbound / Create / TaCZ 补 EMC，默认开。
+     * 给 Unbound 补 EMC 种子值，默认「装了 Unbound 才开」。
      *
-     * <p>这条自己会再判一次「ProjectEF 装没装」，没装时界面置灰、代码不碰任何东西。
+     * <p>默认值跟着模组走而不是写死 true：没装 Unbound 时那份种子表里的每一条
+     * 都会在加载时被 ProjectEF 判成「注册表里没有这个物品」并刷一条 ERROR，
+     * 一次进世界六百多条。缺省回落成「模组在不在」，玩家就不用手动关。
      */
-    public static final boolean DEFAULT_PROJECTE_EMC_COMPAT = true;
+    public static final boolean DEFAULT_UNBOUND_EMC = CompatFlags.UNBOUND_LOADED;
+    /**
+     * 给 Create 补 EMC 种子值，默认「装了 Create 才开」。
+     *
+     * <p>理由同 {@link #DEFAULT_UNBOUND_EMC}。
+     */
+    public static final boolean DEFAULT_CREATE_EMC = CompatFlags.CREATE_LOADED;
     /**
      * 是否给 TaCZ 的弹药按型号加 EMC，默认开。
      *
-     * <p>与 {@link #DEFAULT_PROJECTE_EMC_COMPAT} 分开：那条管的是 Create / Unbound 的
-     * 机器配方和种子值，这条只管 TaCZ。有人想让子弹在转换桌里一文不值（枪战服常见），
+     * <p>与 {@link #DEFAULT_UNBOUND_EMC} / {@link #DEFAULT_CREATE_EMC} 分开：那两条管的是
+     * Unbound / Create 的种子值，这条只管 TaCZ。有人想让子弹在转换桌里一文不值（枪战服常见），
      * 关掉这条即可，不必连 Create 的 EMC 一起关。
      *
      * <p>关掉后弹药的 EMC 映射完全不参与，子弹在转换桌里保持"无 EMC"。
@@ -174,6 +198,14 @@ public final class SpaceJoyConfig {
      * 双持还要扫两遍。去掉只是省 CPU，不改变判定结果。
      */
     public static final boolean DEFAULT_PUNCHY_BLACKLIST_PRUNE = true;
+    /**
+     * 把 Punchy 的手臂姿态喂给 GGTU 的手部插帧，默认开。
+     *
+     * <p>GGTU 抓的是原版 {@code submitArmWithItem} 里的手臂姿态，而 Punchy 在那里取消了原版手臂、
+     * 改在 {@code submitHandsWithItems} 里自绘，于是 GGTU 一帧都抓不到，插帧生成的那些帧里手部停在
+     * 真实帧的位置上，看起来就是手在卡。开了之后由这里把 Punchy 当帧画出来的矩阵转给 GGTU。
+     */
+    public static final boolean DEFAULT_PUNCHY_GGTU_HAND_SMOOTH = true;
 
     /**
      * 近战辅助瞄准默认关。
@@ -270,12 +302,17 @@ public final class SpaceJoyConfig {
     private static boolean chatHistory = DEFAULT_CHAT_HISTORY;
     private static int chatHistoryLength = DEFAULT_CHAT_HISTORY_LENGTH;
 
+    // ---- 右上角通知 ----
+    private static boolean hideProgressToasts = DEFAULT_HIDE_PROGRESS_TOASTS;
+    private static boolean hideSystemToasts = DEFAULT_HIDE_SYSTEM_TOASTS;
+
     // ---- 隐藏 ProjectEF 盔甲 ----
     private static boolean hideProjectEArmor = DEFAULT_HIDE_PROJECTE_ARMOR;
 
     // ---- 配方兼容 / EMC 兼容 ----
     private static boolean unboundCreateRecipeFix = DEFAULT_UNBOUND_CREATE_RECIPE_FIX;
-    private static boolean projecteEmcCompat = DEFAULT_PROJECTE_EMC_COMPAT;
+    private static boolean unboundEmc = DEFAULT_UNBOUND_EMC;
+    private static boolean createEmc = DEFAULT_CREATE_EMC;
     private static boolean taczAmmoEmc = DEFAULT_TACZ_AMMO_EMC;
     private static boolean taczAmmoStackOverride = DEFAULT_TACZ_AMMO_STACK_OVERRIDE;
     private static int taczAmmoStackSize = DEFAULT_TACZ_AMMO_STACK_SIZE;
@@ -285,6 +322,7 @@ public final class SpaceJoyConfig {
     private static boolean createEntryNullGuard = DEFAULT_CREATE_ENTRY_NULL_GUARD;
     private static boolean sodiumNvidiaWorkaroundRemoval = DEFAULT_SODIUM_NVIDIA_WORKAROUND_REMOVAL;
     private static boolean punchyBlacklistPrune = DEFAULT_PUNCHY_BLACKLIST_PRUNE;
+    private static boolean punchyGgtuHandSmooth = DEFAULT_PUNCHY_GGTU_HAND_SMOOTH;
 
     // ---- 近战辅助瞄准（移植自 BetterCombat 的命中几何）----
     private static boolean meleeAssist = DEFAULT_MELEE_ASSIST;
@@ -338,9 +376,12 @@ public final class SpaceJoyConfig {
             recipeBookScroll = readBool(root, "recipeBookScroll", recipeBookScroll);
             chatHistory = readBool(root, "chatHistory", chatHistory);
             chatHistoryLength = clampChatHistory(readInt(root, "chatHistoryLength", chatHistoryLength));
+            hideProgressToasts = readBool(root, "hideProgressToasts", hideProgressToasts);
+            hideSystemToasts = readBool(root, "hideSystemToasts", hideSystemToasts);
             hideProjectEArmor = readBool(root, "hideProjectEArmor", hideProjectEArmor);
             unboundCreateRecipeFix = readBool(root, "unboundCreateRecipeFix", unboundCreateRecipeFix);
-            projecteEmcCompat = readBool(root, "projecteEmcCompat", projecteEmcCompat);
+            unboundEmc = readBool(root, "unboundEmc", unboundEmc);
+            createEmc = readBool(root, "createEmc", createEmc);
             taczAmmoEmc = readBool(root, "taczAmmoEmc", taczAmmoEmc);
             taczAmmoStackOverride = readBool(root, "taczAmmoStackOverride", taczAmmoStackOverride);
             taczAmmoStackSize = clampAmmoStackSize(readInt(root, "taczAmmoStackSize", taczAmmoStackSize));
@@ -350,6 +391,7 @@ public final class SpaceJoyConfig {
             createEntryNullGuard = readBool(root, "createEntryNullGuard", createEntryNullGuard);
             sodiumNvidiaWorkaroundRemoval = readBool(root, "sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
             punchyBlacklistPrune = readBool(root, "punchyBlacklistPrune", punchyBlacklistPrune);
+            punchyGgtuHandSmooth = readBool(root, "punchyGgtuHandSmooth", punchyGgtuHandSmooth);
             meleeAssist = readBool(root, "meleeAssist", meleeAssist);
             meleeAssistAngle = clampMeleeAngle(readInt(root, "meleeAssistAngle", meleeAssistAngle));
             meleeAssistRange = clampMeleeRange(readInt(root, "meleeAssistRange", meleeAssistRange));
@@ -393,9 +435,12 @@ public final class SpaceJoyConfig {
         root.addProperty("recipeBookScroll", recipeBookScroll);
         root.addProperty("chatHistory", chatHistory);
         root.addProperty("chatHistoryLength", chatHistoryLength);
+        root.addProperty("hideProgressToasts", hideProgressToasts);
+        root.addProperty("hideSystemToasts", hideSystemToasts);
         root.addProperty("hideProjectEArmor", hideProjectEArmor);
         root.addProperty("unboundCreateRecipeFix", unboundCreateRecipeFix);
-        root.addProperty("projecteEmcCompat", projecteEmcCompat);
+        root.addProperty("unboundEmc", unboundEmc);
+        root.addProperty("createEmc", createEmc);
         root.addProperty("taczAmmoEmc", taczAmmoEmc);
         root.addProperty("taczAmmoStackOverride", taczAmmoStackOverride);
         root.addProperty("taczAmmoStackSize", taczAmmoStackSize);
@@ -405,6 +450,7 @@ public final class SpaceJoyConfig {
         root.addProperty("createEntryNullGuard", createEntryNullGuard);
         root.addProperty("sodiumNvidiaWorkaroundRemoval", sodiumNvidiaWorkaroundRemoval);
         root.addProperty("punchyBlacklistPrune", punchyBlacklistPrune);
+        root.addProperty("punchyGgtuHandSmooth", punchyGgtuHandSmooth);
         root.addProperty("meleeAssist", meleeAssist);
         root.addProperty("meleeAssistAngle", meleeAssistAngle);
         root.addProperty("meleeAssistRange", meleeAssistRange);
@@ -802,6 +848,28 @@ public final class SpaceJoyConfig {
         chatHistory = value;
     }
 
+    /** 功能：屏蔽右上角的进度达成与解锁新配方通知。 */
+    public static boolean isHideProgressToasts() {
+        ensureLoaded();
+        return enabled && hideProgressToasts;
+    }
+
+    public static void setHideProgressToasts(boolean value) {
+        ensureLoaded();
+        hideProgressToasts = value;
+    }
+
+    /** 功能：屏蔽右上角的系统提示与新手引导通知。 */
+    public static boolean isHideSystemToasts() {
+        ensureLoaded();
+        return enabled && hideSystemToasts;
+    }
+
+    public static void setHideSystemToasts(boolean value) {
+        ensureLoaded();
+        hideSystemToasts = value;
+    }
+
     /** 聊天记录上限。混入只在 {@link #isChatHistory()} 为真时才用它。 */
     public static int getChatHistoryLength() {
         ensureLoaded();
@@ -836,15 +904,26 @@ public final class SpaceJoyConfig {
         unboundCreateRecipeFix = value;
     }
 
-    /** 给 Unbound / Create / TaCZ 补 EMC（需要 ProjectEF）。 */
-    public static boolean isProjecteEmcCompat() {
+    /** 给 Unbound 补 EMC 种子值（需要 ProjectEF）。 */
+    public static boolean isUnboundEmc() {
         ensureLoaded();
-        return enabled && projecteEmcCompat;
+        return enabled && unboundEmc;
     }
 
-    public static void setProjecteEmcCompat(boolean value) {
+    public static void setUnboundEmc(boolean value) {
         ensureLoaded();
-        projecteEmcCompat = value;
+        unboundEmc = value;
+    }
+
+    /** 给 Create 补 EMC 种子值（需要 ProjectEF）。 */
+    public static boolean isCreateEmc() {
+        ensureLoaded();
+        return enabled && createEmc;
+    }
+
+    public static void setCreateEmc(boolean value) {
+        ensureLoaded();
+        createEmc = value;
     }
 
     /**
@@ -968,6 +1047,17 @@ public final class SpaceJoyConfig {
     public static void setPunchyBlacklistPrune(boolean value) {
         ensureLoaded();
         punchyBlacklistPrune = value;
+    }
+
+    /** 把 Punchy 的手臂姿态转给 GGTU 做手部插帧。纯客户端渲染功能，串 {@code enabled}。 */
+    public static boolean isPunchyGgtuHandSmooth() {
+        ensureLoaded();
+        return enabled && punchyGgtuHandSmooth;
+    }
+
+    public static void setPunchyGgtuHandSmooth(boolean value) {
+        ensureLoaded();
+        punchyGgtuHandSmooth = value;
     }
 
     /** 近战辅助瞄准：准星没对准怪也能打到挥击范围内的目标。串 {@code enabled}，默认关。 */
