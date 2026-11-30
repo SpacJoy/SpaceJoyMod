@@ -1,60 +1,80 @@
 package net.spacejoy.mod.mixin.ea;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.cyclops.cyclopscore.inventory.ItemLocation;
+import org.cyclops.cyclopscore.inventory.container.ContainerExtended;
+import org.cyclops.cyclopscore.inventory.container.ItemInventoryContainer;
 import org.cyclops.everlastingabilities.api.Ability;
 import org.cyclops.everlastingabilities.inventory.container.ContainerAbilityContainer;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * 能力图腾取走能力时只消耗一个，而不是把整摞抹掉。
+ * 堆叠的能力图腾：1 级能力照旧一次消耗一个，1 级以上的禁止整摞吸收。
  *
- * <p>EA 的 {@code ContainerAbilityContainer#moveToPlayer} 在能力被抽空后直接
- * {@code itemLocation.setItemStack(player, ItemStack.EMPTY)}。单个图腾时这是对的，
- * 但本模组把图腾堆叠上限放开到 99 之后，整摞会被一起清空。
+ * <p>一摞图腾共用同一份 {@code everlastingabilities:ability_store} 组件，EA 的
+ * {@code moveToPlayer} 会把那一行的等级整份搬给玩家再从组件里扣掉，扣完还直接
+ * {@code setItemStack(player, ItemStack.EMPTY)} 抹掉整个槽位。等级高于 1 时无论怎么补
+ * 都会出问题：补回整摞则等级被白搬（一次拿 N 级），补成「数量 - 1」则等级被一起削低。
+ * 1 级能力没有这个问题——整份就是 1 级，所以照旧用快照写回数量 - 1。
  *
- * <p>修法：抽能力前先留一份整摞的快照，抽完发现槽位被清空就把它按
- * {@code count - 1} 放回去 —— 相当于只消耗最上面那一个，剩下每个都还是原样。
- *
- * <p>只在槽位被清空时补回：EA 若因为玩家能力等级上限只搬走了一部分，
- * 图腾会留着剩余等级、槽位不为空，这时不能补 —— 补了等于白送能力。
+ * <p>{@code player} 与 {@code itemLocation} 都声明在父类上，{@code @Shadow} 解析不到，
+ * 所以走 {@link ContainerExtendedAccessor} / {@link ItemInventoryContainerAccessor}。
  */
 @Mixin(ContainerAbilityContainer.class)
 public abstract class AbilityTotemStackConsumeMixin {
-    @Shadow
-    @Final
-    protected Player player;
-
-    @Shadow
-    protected ItemLocation itemLocation;
-
     @Unique
     private ItemStack spacejoy$stackSnapshot = ItemStack.EMPTY;
 
-    @Inject(method = "moveToPlayer", at = @At("HEAD"))
-    private void spacejoy$captureStack(Ability ability, CallbackInfo ci) {
-        ItemStack stack = itemLocation.getItemStack(player);
-        spacejoy$stackSnapshot = stack.getCount() > 1 ? stack.copy() : ItemStack.EMPTY;
+    @Inject(method = "moveToPlayer", at = @At("HEAD"), cancellable = true)
+    private void spacejoy$guardStackedTransfer(Ability ability, CallbackInfo ci) {
+        spacejoy$stackSnapshot = ItemStack.EMPTY;
+        Player player = spacejoy$player();
+        ItemStack stack = spacejoy$itemLocation().getItemStack(player);
+        if (stack.getCount() <= 1) {
+            return;
+        }
+        if (spacejoy$maxItemAbilityLevel() > 1) {
+            player.sendSystemMessage(Component.translatable("spacejoy_mod.ability_totem.stacked_blocked"));
+            ci.cancel();
+            return;
+        }
+        spacejoy$stackSnapshot = stack.copy();
     }
 
     @Inject(method = "moveToPlayer", at = @At("TAIL"))
-    private void spacejoy$restoreRemainingStack(Ability ability, CallbackInfo ci) {
-        if (spacejoy$stackSnapshot.isEmpty()) {
-            return;
-        }
+    private void spacejoy$consumeOne(Ability ability, CallbackInfo ci) {
         ItemStack snapshot = spacejoy$stackSnapshot;
-        spacejoy$stackSnapshot = ItemStack.EMPTY;
-        // 槽位还在说明 EA 没销毁图腾（部分转移），保持原样，绝不补回。
-        if (!itemLocation.getItemStack(player).isEmpty()) {
+        if (snapshot.isEmpty()) {
             return;
         }
-        itemLocation.setItemStack(player, snapshot.copyWithCount(snapshot.getCount() - 1));
+        spacejoy$stackSnapshot = ItemStack.EMPTY;
+        Player player = spacejoy$player();
+        spacejoy$itemLocation().setItemStack(player, snapshot.copyWithCount(snapshot.getCount() - 1));
+    }
+
+    @Unique
+    private int spacejoy$maxItemAbilityLevel() {
+        int max = 0;
+        for (Ability ability : ((ContainerAbilityContainer) (Object) this).getItemAbilities()) {
+            max = Math.max(max, ability.getLevel());
+        }
+        return max;
+    }
+
+    @Unique
+    private Player spacejoy$player() {
+        return ((ContainerExtendedAccessor) (ContainerExtended) (Object) this).spacejoy$getPlayer();
+    }
+
+    @Unique
+    private ItemLocation spacejoy$itemLocation() {
+        return ((ItemInventoryContainerAccessor) (ItemInventoryContainer<?>) (Object) this)
+                .spacejoy$getItemLocation();
     }
 }

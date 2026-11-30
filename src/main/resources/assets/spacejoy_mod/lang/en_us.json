@@ -281,6 +281,7 @@
   "spacejoy_mod.free_camera.enabled": "Free camera enabled",
   "spacejoy_mod.jade.mob_abilities": "Droppable abilities",
   "spacejoy_mod.offhand_torch.blocked": "Off-hand torches down to %s, kept",
+  "spacejoy_mod.ability_totem.stacked_blocked": "This stack holds an ability above level 1; absorbing it whole would move every level at once. Split it into singles first",
   "spacejoy_mod.sodium.modName": "SpaceJoyMod",
   "spacejoy_mod.sodium.rules": "Shader rules",
   "spacejoy_mod.config.tab.server": "Server",

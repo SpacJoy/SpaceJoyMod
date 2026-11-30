@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_25",
   "plugin": "net.spacejoy.mod.mixin.SpaceJoyMixinPlugin",
   "mixins": [
-    "AbilityTotemStackConsumeMixin"
+    "AbilityTotemStackConsumeMixin",
+    "ContainerExtendedAccessor",
+    "ItemInventoryContainerAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

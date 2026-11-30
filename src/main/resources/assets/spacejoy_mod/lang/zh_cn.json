@@ -281,6 +281,7 @@
   "spacejoy_mod.free_camera.disabled": "自由相机已关闭",
   "spacejoy_mod.free_camera.enabled": "自由相机已开启",
   "spacejoy_mod.offhand_torch.blocked": "副手火把只剩 %s 支，已保留",
+  "spacejoy_mod.ability_totem.stacked_blocked": "这摞图腾装着 1 级以上的能力，整摞吸收会一口气把等级全搬走，先拆成单个再用",
   "spacejoy_mod.sodium.modName": "SpaceJoyMod",
   "spacejoy_mod.sodium.rules": "光影规则",
   "spacejoy_mod.config.tab.server": "服务端",
